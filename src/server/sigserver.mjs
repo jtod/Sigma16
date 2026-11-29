@@ -751,12 +751,14 @@ function clearPersistent () {
 //------------------------------------------------------------------
 
 export function logMsg (txt) {
+    console.log (`logMsg ${txt}`);
+    
     //    console.log (logPrefix + txt);
-    if (S16_RUN_ENV === 'Render') {
-        logPersistent (txt);
-    } else {
-        console.log (txt);
-    }
+//     if (S16_RUN_ENV === 'Render') {
+//         logPersistent (txt);
+//     } else {
+//         console.log (txt);
+//    }
 }
 
 async function appendToFile(filePath, data) {
