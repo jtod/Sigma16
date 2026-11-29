@@ -436,10 +436,11 @@ function substituteVersion (v) { return v }
 // Provide response headers and send the file
 
 function finish (req, res, loc) {
-    res.set ('Cross-Origin-Embedder-Policy', 'require-corp')
-    res.set ('Cross-Origin-Opener-Policy', 'same-origin')
-    //    console.log (loc)
-    res.sendFile (loc)
+    res.set ('Cross-Origin-Embedder-Policy', 'require-corp');
+    res.set ('Cross-Origin-Opener-Policy', 'same-origin');
+    console.log (`finish: res=${res} loc=${loc}`);
+    res.sendFile (loc);
+    console.log (`finish is finished`);
 }
 
 // Launch Sigma16
