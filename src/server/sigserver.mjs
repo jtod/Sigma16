@@ -451,8 +451,8 @@ app.get('/Sigma16.html', (req, res) => {
     console.log ('Server responding to /Sigma16.html')
     const raw_v = req.params.version
     const v = substituteVersion (raw_v)
-    //    const loc = path.join (findBuild (raw_v), 'Sigma16.html')
-    const loc = 'Sigma16.html';
+    const loc = path.join (findBuild (raw_v), 'Sigma16.html')
+//    const loc = 'Sigma16.html';
     const reqInfo = {
         date: new Date (),
         app: 'Sigma16',
