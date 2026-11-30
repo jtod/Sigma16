@@ -115,7 +115,7 @@ let S16_BUILD_DIR
 // relative to build/release and the server translates them all to
 // build/3.4.2 (or whatever the current release version is).
 
-console.log ('301');
+console.log ('303');
 
 //------------------------------------------------------------------
 // Packages
@@ -415,8 +415,9 @@ app.get ('/sigma16/status/latest/:callerversion/:callerplatform', (req,res) => {
 // theURL used to launch the app.  findBuild maps the S16_RUN_ENV and
 // version to the file path.
 
-function findBuild (v) { // v is no longer needed, deprecated
+function findBuild (v) { // v may be dev or release
     let loc;
+    console.log (`findBuild  ${v}`);
     if (S16_RUN_ENV === 'Render') { // Internet server
             loc = appRoot;
     } else if (S16_RUN_ENV === 'Local') { // Source on local machine
@@ -425,7 +426,7 @@ function findBuild (v) { // v is no longer needed, deprecated
     }  else {
         console.log (`findBuild S16_RUN_ENV error ${S16_RUN_ENV}`)
     }
-    console.log (`findBuild RUN_ENV=${S16_RUN_ENV} return loc=${loc}`)
+    console.log (`findBuild RUN_ENV=${S16_RUN_ENV} v={v} returning loc=${loc}`)
     return loc;
 }
 
@@ -438,7 +439,7 @@ function substituteVersion (v) { return v }
 function finish (req, res, loc) {
     res.set ('Cross-Origin-Embedder-Policy', 'require-corp');
     res.set ('Cross-Origin-Opener-Policy', 'same-origin');
-    console.log (`finish: res=${res} loc=${loc}`);
+    console.log (`finish: loc=${loc}`);
     res.sendFile (loc);
     console.log (`finish is finished`);
 }
@@ -450,8 +451,9 @@ function finish (req, res, loc) {
 app.get('/Sigma16.html', (req, res) => {
     console.log ('Server responding to /Sigma16.html')
     const raw_v = req.params.version
-    const v = substituteVersion (raw_v)
-    const loc = path.join (findBuild (raw_v), 'Sigma16.html')
+    const v = substituteVersion (raw_v) // release or dev
+    //    const loc = path.join (findBuild (raw_v), 'Sigma16.html')
+    const loc = path.join (findBuild (v), 'Sigma16.html')    
 //    const loc = 'Sigma16.html';
     const reqInfo = {
         date: new Date (),
@@ -464,7 +466,7 @@ app.get('/Sigma16.html', (req, res) => {
         platform: S16_RUN_ENV
     }
     logMsg (JSON.stringify (reqInfo));
-//    console.log (`launching ${raw_v}->${v} at location ${loc}`)
+    console.log (`launching ${raw_v}->${v} at location ${loc}`)
     finish (req, res, loc)
 })
 
