@@ -418,15 +418,19 @@ app.get ('/sigma16/status/latest/:callerversion/:callerplatform', (req,res) => {
 // v should be dev or release; defaults to release
 function findBuild (v) {
     let loc;
-    console.log (`findBuild  ${v} appRoot = ${appRoot} `);
+    //    console.log (`findBuild  ${v} appRoot = ${appRoot} `);
+    console.log (`findBuild appRoot = ${appRoot} `);    
     if (S16_RUN_ENV === 'Render') { // Internet server
-        loc = `${appRoot}/Sigma16/${v}`;
+        //        loc = `${appRoot}/Sigma16/${v}`;
+        loc = `${appRoot}/Sigma16}`;        
     } else if (S16_RUN_ENV === 'Local') { // Source on local machine
-        loc = `${appRoot}/Sigma16/${v}`;
+        //        loc = `${appRoot}/Sigma16/${v}`;
+        loc = `${appRoot}/Sigma16`;        
     }  else {
         console.log (`findBuild S16_RUN_ENV error ${S16_RUN_ENV}`)
     }
-    console.log (`findBuild RUN_ENV=${S16_RUN_ENV} appRoot=${appRoot} v={v} -> loc=${loc}`)
+    //    console.log (`findBuild RUN_ENV=${S16_RUN_ENV} appRoot=${appRoot} v={v} -> loc=${loc}`)
+    console.log (`findBuild RUN_ENV=${S16_RUN_ENV} appRoot=${appRoot} -> loc=${loc}`)    
     return loc;
 }
 
@@ -450,23 +454,25 @@ function finish (req, res, loc) {
 // app.get('/sigma16/build/:version/Sigma16/Sigma16.html', (req, res) => {
 // app.get('/Sigma16.html', (req, res) => {
 // app.get('/Sigma16/:version/Sigma16.html', (req, res) => {
-app.get('/Sigma16/:versionSigma16.html', (req, res) => {
-    const raw_v = req.params.version
+app.get('/Sigma16/Sigma16.html', (req, res) => {
+//    const raw_v = req.params.version
     console.log (`Server responding to /Sigma16.html ${raw_v}`)
-    const v = raw_v;
-    const loc = path.join (findBuild (v), 'Sigma16.html')
+//    const v = raw_v;
+    //    const loc = path.join (findBuild (v), 'Sigma16.html')
+    const loc = path.join (findBuild (), 'Sigma16.html')    
     const reqInfo = {
         date: new Date (),
         app: 'Sigma16',
         action: `launch`,
         URL: req.path,
-        raw_v: raw_v,
-        v: v,
+//        raw_v: raw_v,
+//        v: v,
         loc: loc,
         platform: S16_RUN_ENV
     }
     logMsg (JSON.stringify (reqInfo));
-    console.log (`launching ${v} at location ${loc}`)
+    //    console.log (`launching ${v} at location ${loc}`)
+    console.log (`launching at location ${loc}`)    
     finish (req, res, loc)
 })
 //    console.log (`launching ${raw_v}->${v} at location ${loc}`)
