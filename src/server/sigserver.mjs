@@ -245,18 +245,6 @@ if (S16_RUN_ENV === 'Render') {
     S16_BUILD_DIR = path.join (appRoot)
     console.log (`Render S16_BUILD_DIR = ${S16_BUILD_DIR}`)
 
-    console.log (`********************`);
-    console.log ('List files in the current directory');
-    fs.readdir(path.resolve(process.cwd()), (err, files) => {
-        if (err) {
-            console.error('Error reading directory:', err);
-            return;
-        }
-        console.log('Files in current directory:');
-        files.forEach(file => console.log('  ' + file));
-    });
-    console.log (`********************`);
-
 } else if (S16_RUN_ENV === 'Local') {
     console.log ('Configure Local')
     S16_BUILD_DIR = S16_RUN_ENV;
@@ -435,7 +423,8 @@ function findBuild (v) {
     console.log (`findBuild v=${v} appRoot=${appRoot}`);
     if (S16_RUN_ENV === 'Render') { // Internet server
         //        loc = `${appRoot}/Sigma16/${v}`;
-        loc = `${appRoot}/Sigma16/src/${v}`;
+        //        loc = `${appRoot}/Sigma16/src/${v}`;
+        loc = `${appRoot}/src/${v}`;        // appRoot is already in Sigma16
         console.log (`findBuild Render appRoot=${appRoot} v=${v} loc=${loc}`);
     } else if (S16_RUN_ENV === 'Local') { // Source on local machine
         //        loc = `${appRoot}/Sigma16/${v}`;
