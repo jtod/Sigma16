@@ -240,6 +240,7 @@ console.log (`platform=${S16_RUN_ENV} appRoot=${appRoot}`);
 
 if (S16_RUN_ENV === 'Render') {    
     console.log ('Configure Render')
+    console.log (`Render appRoot=${appRoot}`);
     //    S16_BUILD_DIR = path.join (appRoot, 'data', 'Sigma16', 'build')
     S16_BUILD_DIR = path.join (appRoot)
     console.log (`Render S16_BUILD_DIR = ${S16_BUILD_DIR}`)
