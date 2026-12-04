@@ -422,6 +422,7 @@ function findBuild (v) {
     if (S16_RUN_ENV === 'Render') { // Internet server
         //        loc = `${appRoot}/Sigma16/${v}`;
         loc = `${appRoot}/Sigma16/src/${v}`;
+        console.log (`findBuild Render appRoot=${appRoot} v=${v} loc=${loc}`);
     } else if (S16_RUN_ENV === 'Local') { // Source on local machine
         //        loc = `${appRoot}/Sigma16/${v}`;
         loc = `${appRoot}/src/${v}`;
