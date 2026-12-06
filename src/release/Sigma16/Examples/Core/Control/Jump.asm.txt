@@ -1,0 +1,13 @@
+; Jump: Demonstrate the unconditional jump instruction.
+; A jump instruction specifies address to go to.
+; Sigma16: https://jtod.github.io/home/Sigma16  John O'Donnell, 2023
+
+; R2 is initialized to 2.  The jump instruction skips over another
+; instruction that changes R2.
+  
+     lea  R1,1[R0]
+     lea  R2,2[R0]
+     jump xyz[R0]
+     lea  R2,13[R0]
+xyz  add  R5,R1,R2    ; expect 3
+     trap R0,R0,R0

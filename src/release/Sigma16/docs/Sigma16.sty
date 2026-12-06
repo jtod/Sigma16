@@ -1,0 +1,188 @@
+% compsys.sty
+% load hyperref, cleverref after this file
+
+\newenvironment{BUILD_ID}
+{\smallskip\par\noindent}
+{\smallskip}
+
+% added in Sigma16 user guide...
+
+% deprecated: produce separate pdf files for tikz figures
+% configure tikz
+% \usepackage{tikz}
+% \usepackage{standalone}
+%\usetikzlibrary{calc}
+
+\usepackage{tcolorbox}
+
+% other packages
+\usepackage{verbatim,framed}
+% \usepackage[style=alphabetic,sorting=nty]{biblatex}
+% \addbibresource{compsys.bib}
+\usepackage{graphicx}
+\usepackage{makeidx} \makeindex
+\usepackage{xcolor}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\usepackage{tcolorbox}
+\usepackage{longtable}
+\tcbuselibrary{listings}
+
+% Typeset title, author, version (more flexible than \maketitle}
+\newcommand{\TitleColor}[0]{black}
+\newenvironment{TitleSection}
+{\centering}
+{}
+\newenvironment{TitleSectionTitle}
+{\par\huge\color{blue}}
+{\vspace{0.5em}}
+\newenvironment{TitleSectionAuthor}
+{\par\large\color{green}}
+{\vspace{0.5em}}
+\newenvironment{TitleSectionVersionDate}
+{\par\large\color{orange}}
+{}
+
+\newenvironment{InstructionTable}
+{}
+{}
+
+\newenvironment{majornote}
+{\begin{tcolorbox}[colframe=red,colback=green!5!white,boxrule=0.6pt]}
+{\end{tcolorbox}}
+
+% \newenvironment{majornote}
+% {\parbox{4cm}Begin majornote}
+% {End majornote}
+
+%-----------------------------------------------------------------------
+% Code listings
+%-----------------------------------------------------------------------
+
+% Code listings.  Use Verbatim, set color for pdf, set div for html,
+% and can match for extract program
+
+% This version is specifically for lwarp, it uses BlockClass
+
+\newtcblisting{CodeListing}{%
+  listing only,
+  colback=green!5!white,
+  colframe=green!5!white}
+
+% \newtcblisting{CodeListing}{listing only,
+%   fit,height=5cm,blank, borderline={1pt}{-2pt},nobeforeafter}
+
+
+% light green color #D2FEE2
+% light blue color #E6FFFF}
+\definecolor{CodeBackgroundColor}{HTML}{E6FFFF}
+
+% \newenvironment{CodeListing}
+% {\color{black}\BlockClass{CodeListing}%
+%   \Verbatim[highlightcolor=blue!5,highlightlines={1-100}]}
+% {\endVerbatim\endBlockClass}
+
+% \newenvironment{CodeListing}
+% {\begin{tcolorbox}[colframe=red!50!white]
+%   \begin{verbatim}}
+% {\end{verbatim}
+%  \end{tcolorbox}}
+
+
+
+% \renewenvironment{CodeListing}[1][CodeBackgroundColor]%
+% {%
+% \definecolor{shadecolor}{named}{#1}%
+% % supress ugly vertical space which is inserted by
+% % environment above and below text:
+% \topsep=0ex\relax
+% \shaded
+% }%
+% {%
+% \endshaded
+% }%
+
+% Deprecated
+% \newenvironment{CodeListing}
+% {\pagecolor{yellow}\bgroup}
+% {\egroup\pagecolor{white}}
+
+\begin{comment}
+\newenvironment{Code}
+{\color{green}}
+{}
+%\renewenvironment{CodeListing}
+%{\color{black}%
+%  \Verbatim[highlightcolor=blue!5,highlightlines={1-100}]}
+%{\endVerbatim}
+\end{comment}
+
+%-----------------------------------------------------------------------
+% Graphics
+%-----------------------------------------------------------------------
+
+% \newcommand{\includesvg}[1]{SVG{#1}}
+% \newcommand{\includesvg}[1]{%
+%   includgraphics{./figures/svg.#1.pdf}}
+
+% Definitions needed for figures/tikz/tikz-book-figures/...
+% Needed for .../fig2.5.tex
+\newcommand{\minus}{\raisebox{0.96pt}{-}}
+
+\newcommand{\sigcode}[1]{\texttt{#1}}
+\newcommand{\codesnippet}[1]{\texttt{#1}}
+
+
+
+%-----------------------------------------------------------------------
+% Asides and notes
+%-----------------------------------------------------------------------
+
+\newcommand{\AsideNote}{{AsideNote}}
+\newenvironment{\AsideNote}
+{}
+{}
+
+%-----------------------------------------------------------------------
+% Exercises and solutions
+%-----------------------------------------------------------------------
+
+
+\newenvironment{exercise}
+  {\textbf{Begin exercise.}}
+  {\textbf{End exercise.}}
+\newenvironment{solution}
+  {\textbf{Begin solution.}}
+  {\textbf{End solution.}}
+
+%-----------------------------------------------------------------------
+% Temporary
+%-----------------------------------------------------------------------
+  
+\newenvironment{code}{\textbf{Begin code}}{\textbf{End code}}
+\newenvironment{essay}{\textbf{Begin essay}}{\textbf{End essay}}
+
+% defs for circuits...
+% temp while getting this to run...
+\newcommand{\fcnname}[1]{fcnname{#1}}
+\newcommand{\newsig}[1]{newsig{#1}}
+\newcommand{\weblink}[1]{\texttt{#1}}
+\newcommand{\stress}[1]{{\textcolor{red}#1}}
+\newcommand{\important}[1]{{\textcolor{red}#1}}
+\newcommand{\alert}[1]{{\textcolor{red}#1}}
+\newcommand{\invgate}[3]{invgate{#1}{#2}{#3}}
+\newcommand{\andtwogate}[3]{invgate{#1}{#2}{#3}}
+\newcommand{\inputlabel}[2]{invgate{#1}{#2}}
+\newcommand{\outputlabel}[2]{invgate{#1}{#2}}
+
+\newenvironment{lemma}{begin lemma}{end lemma}
+\newenvironment{theorem}{begin theorem}{end theorem}
+\newenvironment{proof}{begin proof}{end proof}
+\newcommand{\wassubbottom}[1]{{#1}}
+\newcommand{\wasincludegraphics}[1]{\textbf{#1}}
+
+% load hyperref after the other commands above
+% \usepackage[colorlinks=true]{hyperref}
+% don't need this, use hypersetup
+\hypersetup{colorlinks=true,linkcolor=blue}
+

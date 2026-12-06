@@ -703,7 +703,7 @@ function test_div () {
 export function op_cmp (es,c,a,b) {
     const aint = (es.arch==arch.S32) ? limit32(a) : wordToInt(a);
     const bint = (es.arch==arch.S32) ? limit32(b) : wordToInt(b);
-    console.log (`op_cmp starting a=${showGen(a)} b=${showGen(b)} aint=${showGen(aint)} bint=${showGen(bint)}`)
+//    console.log (`op_cmp starting a=${showGen(a)} b=${showGen(b)} aint=${showGen(aint)} bint=${showGen(bint)}`)
     const ltTc  = aint < bint
     const ltBin = a < b
     const eq    = a === b
@@ -716,6 +716,7 @@ export function op_cmp (es,c,a,b) {
     const t5 = arch.putBitInWordLE (16, t4, arch.bit_ccL, ltBin)
     const cc = t5
 
+/*
     console.log (`op_cmp a=${a} b=${b} aint=${aint} bint=${bint}`)
     console.log (`op_cmp ltBin=${ltBin} gtBin${gtBin}`)
     console.log (`op_cmp ltTc=${ltTc} gtTc${gtTc}`)
@@ -728,7 +729,7 @@ export function op_cmp (es,c,a,b) {
     console.log (`op_cmp ltTc=${ltTc} gtTc${gtTc}`)
     console.log (`op_cmp eq=${eq}`)
     console.log (`op_cmp cc=${cc} showCC(cc)`)
-    
+*/    
     return cc
 }
 //    let aint

@@ -131,6 +131,7 @@ export const initEsCopyable = {
 }
 
 export function showCopyable (x) {
+    return;  // skip all this output; should control with switch
     console.log (`showCopyable`)
     console.log (`breakEnabled = ${x.breakEenabled}`)
     console.log (`breakPCvalue = ${x.breakPCvalue}`)
@@ -1292,9 +1293,9 @@ const rx = (f) => (es) => {
     ab.writeSCB (es, ab.SCB_next_instr_addr, es.nextInstrAddr)
     es.ea = arith.binAdd32 (es.regfile[es.ir_a].get32(), es.instrDisp)
     const indexreg = es.regfile[es.ir_a].get32()
-    console.log (`calculate es.ea index = ${arith.showGen(indexreg)}`)
-    console.log (`calculate es.ea disp = ${arith.showGen(es.instrDisp)}`)
-    console.log (`calculate es.ea ea = ${arith.showGen(es.ea)}`)
+//    console.log (`calculate es.ea index = ${arith.showGen(indexreg)}`)
+//    console.log (`calculate es.ea disp = ${arith.showGen(es.instrDisp)}`)
+//    console.log (`calculate es.ea ea = ${arith.showGen(es.ea)}`)
     es.instrEA = es.ea;
     es.adr.put (es.instrEA);
     com.mode.devlog (`rx ea, disp=${arith.wordToHex4(es.instrDisp)}`);

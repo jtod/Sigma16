@@ -1,0 +1,496 @@
+/* css style for compsys book */
+
+/* Inherit generic lwarp style: uncomment one of the following: */
+/* @import url("lwarp.css") ; */
+/* @import url("lwarp_formal.css") ; */
+/* @import url("lwarp_sagebrush.css") ; */
+
+/* Definitions specifically for the compsys book follow */
+
+
+/* notes.  to center?     display: flex;
+    align-items: center;
+    align: center;
+    color: green;
+*/
+
+/* omits section numbers in section heads, but not in table
+ of contents; need to get num:nil to work */
+/*
+span.section-number-1, span.section-number-2,
+span.section-number-3,span.section-number-4 {
+    display: none;
+}
+*/
+
+
+/* Remove bullets from toc but not from lists in main body */
+div#text-table-of-contents  ul {
+    list-style-type: none;
+}
+
+/* html export produces two copies of the table of contents.  This
+   suppresses the first one. */
+
+#table-of-contents-1 {
+    display: none;
+}
+
+div {
+    overflow: auto;
+}
+
+b {
+    font-weight: bold;
+    color: red;
+}
+
+/* Hide section numbers in section headers */
+
+span.section-number-1, span.section-number-2,
+span.section-number-3, span.section-number-4 {
+    display: none;
+}
+
+/* postamble */
+div#postamble {
+    color: blue;
+}
+
+div#postamble p {
+    margin: 0em;
+    padding: 0em;
+}
+
+/* Hide the validate link in postamble */
+p.validation a {
+    display: none;
+}
+
+.bodywithoutsidetoc {
+}
+
+.sectionnumber {
+    display: none;
+}
+
+.bodycontainer {
+    margin: auto;
+    text-align: center;
+}
+
+body {
+    max-width: 36em;
+    font-family: Verdana, sans-serif;
+    font-size: 100%;
+    line-height: 1.4;
+    margin: 1em;
+    padding-right: 0.5em;
+    padding-left: 0.5em;
+    color: black;
+    background: white;
+}
+
+html body {
+    line-height: 1.4;
+}
+/*     margin: auto;
+    background: #FAF7F4;
+    background: white;    font-size: 12pt;
+                    line-height: 1.2;
+   font-family: Verdana, sans-serif; */
+
+/* To prevent title appearing twice, don't display the default version
+   of the title.  It will be given by the preamble instead. */
+div.content h1.title {
+    display: none;
+    color: orange;
+}
+
+/* emacs.d/init.el sets the preamble to include title, author, and
+   ate, which will precede the table of contents.  These are formatted
+   with div#preamble ... */
+
+code {
+    font-size: 135%;
+    color: red;
+}
+
+div#preamble h1.title {
+    font-family:  Verdana, sans-serif;
+    font-size: 185%;
+    color: blue;
+    text-align: center;
+    border: solid;
+    border-width: thin;
+    border-color: red;
+    margin-top: 0.25em;
+    margin-bottom: 0.35em;
+    padding: 0.25em;
+}
+
+/* lwarp uses h3 for Contents label before toc */
+h2 {
+    font-family:  Verdana, sans-serif;
+    font-size: 160%;
+    font-style: normal;
+    font-weight: normal;
+    color: #0000ff;
+}
+    /*     font-size: 14pt; */
+/*    font-weight: bold; */
+
+h3 {
+    font-family:  Verdana, sans-serif;
+    font-size: 140%;
+    font-weight: normal;
+    font-style: normal;
+    color: #0000ff;
+}
+/*    font-size: 14pt; */
+
+/* lwarp uses h4 for section headers */
+h4 {
+    font-family:  Verdana, sans-serif;
+    font-size: 120%;
+/*    font-size: 18pt; */
+    font-weight: normal;
+    font-style: normal;
+    color: #0000ff;
+}
+
+/* lwarp uses h5 for subsection headers */
+h5 {
+    font-family:  Verdana, sans-serif;
+    font-size: 115%;
+/*    font-size: 16pt; */
+    font-weight: normal;
+    font-style: normal;
+    color: #0000ff;
+}
+
+/* lwarp uses h6 for subsubsection headers */
+h6 {
+    font-family:  Verdana, sans-serif;
+    font-size: 105%;
+/*    font-size: 14pt; */
+    font-weight: normal;
+    font-style: normal;
+    color: #0000ff;
+}
+
+
+div#preamble p.author {
+    font-family:  Verdana, sans-serif;
+    font-size: 115%;
+    color: black;
+    text-align: center;
+    margin-top: 0.35em;
+    margin-bottom: 0em;
+    padding: 0em;
+}
+
+div#preamble p.date {
+    font-family:  Verdana, sans-serif;
+    font-size: 115%;
+    color: black;
+    text-align: center;
+    margin-top: 0.15em;
+    margin-bottom: 0em;
+    padding: 0em;
+}
+
+div#preamble p.runlink {
+    font-family:  Verdana, sans-serif;
+    font-size: 100%;
+    color:black;
+    text-align: center;
+    margin-top: 0.9em;
+    margin-bottom: 0em;
+    padding: 0em;
+}
+
+div#preamble p.sourcelink {
+    font-family:  Verdana, sans-serif;
+    font-size: 100%;
+    color:black;
+    text-align: center;
+    margin-top: 0em;
+    margin-bottom: 0em;
+    padding: 0em;
+}
+
+.TitleSectionTitle {
+    font-family:  Verdana, sans-serif;
+    font-size: 100%;
+    color: blue;
+    border: solid;
+    border-width: thin;
+    border-color: red;
+    margin-top: 0.25em;
+    margin-bottom: 0.35em;
+    padding: 0.25em;
+}
+
+.TitleSectionAuthor {
+    font-family:  Verdana, sans-serif;
+    font-size: 115%;
+    color:green;
+    margin-top: 0.35em;
+    margin-bottom: 0em;
+    padding: 0em;
+}
+
+.TitleSectionVersionDate {
+    font-family:  Verdana, sans-serif;
+    font-size: 115%;
+    color: orange;
+    margin-top: 0.15em;
+    margin-bottom: 0em;
+    padding: 0em;
+}
+
+div.InstrTable table {
+    background-color: #e6ffff;
+    overflow-x: scroll;
+    line-height: 1.0;
+}
+
+
+
+
+.EnvTitle p {
+    font-family:  Verdana, sans-serif;
+    font-size: 175%;
+    color: blue;
+    border: solid;
+    border-width: thin;
+    border-color: red;
+    margin-top: 0.25em;
+    margin-bottom: 0.35em;
+    padding: 0.25em;
+}
+.EnvAuthor p {
+    font-family:  Verdana, sans-serif;
+    font-size: 115%;
+    color: black;
+    margin-top: 0.35em;
+    margin-bottom: 0em;
+    padding: 0em;
+}
+.EnvVersionDate p {
+    font-family:  Verdana, sans-serif;
+    font-size: 115%;
+    color: black;
+    margin-top: 0.15em;
+    margin-bottom: 0em;
+    padding: 0em;
+}
+
+/*    background-color: #e6ffff;  light blue */
+/* flex remove white space before/after code */
+
+pre.src-Sigma16 {
+    background-color: #e6ffff;
+    font-size: 130%;
+    overflow-x: auto;
+}
+
+pre.example {
+    background-color: #C5F9B0;
+    font-size: 130%;
+    overflow-x: auto;
+}
+
+/*
+    font-family: monospace;
+    margin: 0em;
+    white-space: pre;
+    display: flex;
+div.CodeListing {
+    background-color: pink;
+    display: flex;
+    overflow-x: scroll;
+    font-family: monospace;
+    font-size: 130%;
+    white-space: pre;
+    margin: 0em;
+}
+
+div.CodeListing p {
+    margin: 0em;
+    padding-top: 0em;
+    padding-bottom: 0em;
+    white-space: pre;
+}
+*/
+
+/*
+div.CodeListing p:first-letter {
+    color: red;
+}
+*/
+/*
+div.CodeListing p#text {
+    color: red;
+}
+*/
+
+/*
+    margin-top: 0em;
+    margin-bottom: 0em;
+*/
+/* light blue */
+/*
+div.CodeListing pre {
+    background-color: #e6ffff;
+    font-family: 'Cascadia Code', 'Courier New', monospace;
+    font-size: 13pt;
+    color: black;
+    padding: 0em;
+    margin-top: 0em;
+    margin-bottom: 0em;
+}
+*/
+
+/*
+.CodeListing {
+    background-color: #e6ffff;  light blue 
+    display: flex;  removes white space before and after the code 
+    font-family: monospace;
+    font-size: 130%;
+    white-space: pre;
+    syle: "overflow-x: auto";
+}
+*/
+
+ /* remove white space from the <p> element */ 
+
+
+/* Code blocks     display: inline;
+    white-space: pre-wrap;
+ */
+
+/* not working, want to indent toc subsection */
+a.tocsubsection span {
+    color: green;
+    font-weight: bold;
+    padding-left: 5em;
+}
+
+/* Omit name and logo header provided by lwarp */
+header {
+    display: none;
+}
+
+/* Omit the generated toc, this will be produced after TitleSection
+div #table-of-contents {
+    display: none;
+}  */
+/* Document title at top */
+
+div.vspaceSmall {
+    margin-top: 0.3em;
+}
+
+div.vspace {
+    margin-top: 0.8em;
+}
+
+div.title, h1 {
+    font-family:  Verdana, sans-serif;
+    font-size: 22pt;
+    font-weight: normal;
+    font-style: normal;
+    text-align: center;
+    color: #0000ff;
+/*    
+    border: solid;
+    border-width: thin;
+    border-color: red;
+*/
+    padding-top: 0.3em;
+    padding-bottom: 0.3em;
+}
+
+div.author, div.date, div.titledate {
+    font-family:  Verdana, sans-serif;
+    font-size: 14pt;
+    font-weight: normal;
+    font-style: normal;
+    text-align: center;
+    color: #0000ff;
+    padding-top: 0em;
+    padding-bottom: 0em;
+    margin-top: 0em;
+    margin-bottom: 0em;
+}
+
+div.author, div.date, div.titledate {
+    font-family:  Verdana, sans-serif;
+    font-size: 11pt;
+    font-weight: normal;
+    font-style: normal;
+    text-align: center;
+    color: #0000ff;
+    padding-top: 0em;
+    padding-bottom: 0em;
+    margin-top: 0em;
+    margin-bottom: 0em;
+}
+
+
+
+/* Adjust toc section from lwarp.css: font-size was unspecified */
+a.tocsection {display: inline-block ; margin-left: 1em ;
+              font-size:13pt;
+              text-indent: -.5em ; font-weight: bold ; }
+
+/* Increase toc indentation from lwarp.css: margin-left was 2em*/
+a.tocsubsection {display: inline-block ; margin-left: 3em ;
+    text-indent: -.5em ; }
+/* Increase toc indentation from lwarp.css: margin-left was 3em*/
+a.tocsubsubsection {display: inline-block ; margin-left: 5em ;
+    text-indent: -.5em ; }
+/* Increase toc indentation from lwarp.css: margin-left was 4em*/
+a.tocparagraph {display: inline-block ; margin-left: 7em ;
+    text-indent: -.5em ; }
+/* Increase toc indentation from lwarp.css: margin-left was 5em*/
+a.tocsubparagraph {display: inline-block ; margin-left: 9em ;
+    text-indent: -.5em ; }
+
+
+tr {
+}
+
+/* Anchors and links */
+
+a:link {
+    color: #0000ff;
+    text-decoration: none;
+}
+a:visited {
+    color: #6666ff;
+}
+a:hover {
+    background-color: #33cc33;
+    color: black;
+    text-decoration: none;
+}
+a:active {
+    color: black;
+    background-color: yellow;
+    text-decoration: none;
+}
+
+div.majornote, div.tcolorbox {
+    margin-top: 0.5em;
+    padding-top: 0em;
+    padding-right: 1em;
+    padding-left: 1em;
+    color: black;
+/*     font-style: italic; */
+    border: solid;
+    border-width: thin;
+    border-color: red;
+}

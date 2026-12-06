@@ -426,14 +426,15 @@ function findBuild (v) {
     let loc;
     if (S16_RUN_ENV === 'Render') { // Render Internet server
         // Render launches with appRoot in Sigma16 directory
-        loc = `${appRoot}/src/${v}`;
+        loc = `${appRoot}/src/${v}/Sigma16`;
     } else if (S16_RUN_ENV === 'Local') { // Source on local machine: localhost
         // Run node in Sigma16 directory: node src/server/sigserver.mjs
-        loc = `${appRoot}/src/${v}`;
+        loc = `${appRoot}/src/${v}/Sigma16`;
     }  else {
         console.log (`findBuild error ${S16_RUN_ENV}`)
     }
-    console.log (`findBuild RUN_ENV=${S16_RUN_ENV} appRoot=${appRoot} v={v} -> loc=${loc}`)
+    //     console.log (`findBuild RUN_ENV=${S16_RUN_ENV} appRoot=${appRoot} v={v} -> loc=${loc}`)
+//    console.log (`findBuild loc=${loc}`)
     return loc;
 }
 
@@ -446,9 +447,9 @@ function substituteVersion (v) { return v }
 function finish (req, res, loc) {
     res.set ('Cross-Origin-Embedder-Policy', 'require-corp');
     res.set ('Cross-Origin-Opener-Policy', 'same-origin');
-    console.log (`finish: loc=${loc}`);
+//    console.log (`finish: loc=${loc}`);
     res.sendFile (loc);
-    console.log (`finish is finished`);
+//    console.log (`finish is finished`);
 }
 
 // Launch Sigma16
