@@ -1,4 +1,25 @@
+#+OPTIONS: toc:nil
+#+OPTIONS: num:nil
+
 * Sigma16
+
+** Quick start
+
+- For full documentation, see
+  [[file:src/dev/docs/UserGuide/Sigma16UserGuide.html]].
+- Sigma16 runs in a browser: Chrome, Edge, Opera, and other
+  Chromium browsers.  It doesn't work on Safari or Firefox.
+- To run Sigma16 on Internet server (no download or installation
+  needed), visit the Sigma16 Home Page at
+  [[https://jtod.github.io/home/Sigma16]] and click the prominent
+  *Run* link.
+- To run in a bash shell on a local computer, without Internet
+  access, download the source from
+  [[https://github.com/jtod/Sigma16]], enter *bash
+  localserver.bash*, and visit
+  [[http://localhost:3000/Sigma16/dev/Sigma16.html]].
+
+** Introduction
 
 Sigma16 is a computer architecture designed for research and teaching
 in computer systems.  This application provides a complete environment
@@ -52,6 +73,19 @@ arithmetic on large natural numbers ("bignum"), modules, import and
 export, linking, relocation, pointers, lists, trees, graphs,
 concurrency, mutual exclusion, memory management, and threads and
 processes.
+
+** Running locally without Internet
+
+In the Sigma16 directory, enter this command:
+
+#+BEGIN_EXAMPLE
+bash startlocal.bash
+#+END_EXAMPLE
+
+This will start the server.  Now you can visit
+http://localhost:3000/Sigma16/dev/Sigma16.html in your browser.
+Sigma16 runs on browsers based on the Chromium engine, including
+Edge, Chrome, Opera.  It does not work on Safari or Firefox.
 
 ** Architecture
 

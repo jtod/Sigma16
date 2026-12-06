@@ -336,7 +336,6 @@ collection of examples, an integrated development environment
 (IDE) with a graphical user interface, and a user guide with
 tutorials.
 
-
 ** Running Sigma16
 
 Sigma16 runs in a web browser: you don't need to download or
@@ -8600,6 +8599,9 @@ $ npm install -g wabt
 $ wat2wasm emcore.wat --enable-threads
 #+END_SRC
 
+*** Files
+
+
 ** In case of problems
 
 If you encounter a problem with the app, please file a bug
@@ -8627,6 +8629,8 @@ following information.
   including the registers.
 
 <<projects>>
+
+
 
 
 * Projects with Sigma16
@@ -8910,7 +8914,7 @@ following information.
 
 #+BEGIN_BUILD_ID
 #+BEGIN: update-build-id :format "%Y-%m-%d at %H:%M"
-Build: 2026-11-29 at 09:38
+Build: 2026-12-05 at 10:17
 #+END
 #+END_BUILD_ID
 
@@ -8969,6 +8973,47 @@ Build: 2026-11-29 at 09:38
 
 
 * Development notes :noexport:
+
+Software tools for building and maintaining the system are in
+Sigma16/src/tools
+
+** Dynamic blocks
+
+Used to insert a timestamp and maintain exercise numbers (for
+csbook).
+
+In global init.el file:
+
+#+BEGIN_EXAMPLE
+;; Sigma16
+(defun Sigma16 ()
+  "Visit Sigma16 source and load elisp tools"
+  (interactive)
+  (find-file "~/docs/Sigma/src/Sigma16/build/dev/Sigma16")
+  (load "~/docs/Sigma/src/Sigma16/build/dev/Sigma16/src/tools/Sigma16.el"))
+#+END_EXAMPLE
+
+In ~/docs/Sigma/src/Sigma16/build/dev/Sigma16/src/tools/ file:
+
+#+BEGIN_EXAMPLE
+(defun org-dblock-write:update-build-id (params)
+  (let* ((fmt (or (plist-get params :format) "%d")))
+    (insert "Build: " (format-time-string fmt))))
+
+(defun my-preprocessing-function (backend)
+  "Update dynamic blocks, including build id date"
+  (message "Running my-preprocessing-function")
+  (org-update-all-blocks)
+  )
+#+END_EXAMPLE
+
+** Files
+
+Find size of Sigma16 directory, ignoring .git
+
+#+BEGIN_EXAMPLE
+du -s --exclude "./.*"
+#+END_EXAMPLE
 
 ** Instructions
 
@@ -9141,7 +9186,7 @@ loop  lea  R3,42     ; R3 := 42
 
 
 
-** How to support Sigma16 :noexport:
+** How to support Sigma16                                          :noexport:
 
 - From https://www.theatlantic.com/technology/2026/10/man-who-saved-internet-php-vulnerability/689123/
 
@@ -9155,20 +9200,3 @@ loop  lea  R3,42     ; R3 := 42
   is not sustainable. And it will end up badly if this continues,
   because the people doing the open-source will stop being
   motivated to actually do anything in the end.
-
-
-# Deprecated
-
-#+MACRO: svgfig (eval (if (eq org-export-current-backend 'latex) (concat "\\includesvg\{" $1 "\}") (concat "[[./figures/svg/" $1 ".svg]]")))
-# ----------------------------------------------------------------
-# Figures
-# ----------------------------------------------------------------
-# For figures, use \includegraphics without extension, for
-# latex it should use .pdf and for html it should use .svg.
-# There are tools to build both from .tex using tikz
-
-# #+MACRO: svgfig (eval (if (eq org-export-current-backend 'latex) (concat "\\includesvg\{" $1 "\}") (concat "[[./figures/svg/" $1 ".svg]]")))
-
-# {{{svgfig(./figures/svg/RRRformat)}}}
-# {{{svgfig(RRRformat)}}}
-

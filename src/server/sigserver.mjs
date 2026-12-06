@@ -1,7 +1,21 @@
-// sigserver.mjs
+// sigserver.mjs - web server for Sigma16
 // This file is part of Sigma16: https://jtod.github.io/home/Sigma16/
-// License: GNU GPL Version 3.  See Sigma16/README and LICENSE
+// License: GNU GPL Version 3.  See Sigma16/release/README and LICENSE
 // Copyright (c) 2026 John T. O'Donnell
+
+//------------------------------------------------------------------
+// To run Sigma16 on a local machine (Internet not needed):
+//   - cd Sigma16
+//   - node src/server/sigserver.mjs
+//   - visit http://localhost:3000/Sigma16/release/Sigma16.html
+// To use the Render Internet server:
+//   - visit https://sigma16.onrender.com/Sigma16/release/Sigma16.html
+// To use the Heroku Internet server: (deprecated)
+//   - visit https://sigma16.herokuapp.com
+//       /Sigma16/build/release/Sigma16/Sigma16.html
+//
+// To run development version, replace 'release' by 'dev'
+//------------------------------------------------------------------
 
 // This file is part of Sigma16.  Sigma16 is free software: you
 // can redistribute it and/or modify it under the terms of Version
@@ -13,6 +27,7 @@
 // You should have received a copy of the GNU General Public
 // License along with Sigma16.  If not, see
 // <https://www.gnu.org/licenses/>.
+
 
 // S16_RUN_ENV -> S16_platform
 
@@ -51,12 +66,6 @@
 
 let S16_BUILD_DIR
 
-// To run the server on a local machine:
-//   - execute `node src/server/runserver.mjs'
-//   - visit http://localhost:3000/...(see below)...
-// To use the Internet server:
-//   - visit https://sigma16.herokuapp.com
-//       /Sigma16/build/release/Sigma16/Sigma16.html
 
 //------------------------------------------------------------------
 // URLs
@@ -115,7 +124,7 @@ let S16_BUILD_DIR
 // relative to build/release and the server translates them all to
 // build/3.4.2 (or whatever the current release version is).
 
-console.log ('309');
+console.log ('310');
 
 //------------------------------------------------------------------
 // Packages
@@ -402,42 +411,31 @@ app.get ('/sigma16/status/latest/:callerversion/:callerplatform', (req,res) => {
 
 //------------------------------------------------------------------
 // Request to launch Sigma16
-// URL path: sigma16/build/:version/Sigma16/Sigma16.html
+// URL path: sigma16/:version/Sigma16.html
+// :version is release or dev
 //------------------------------------------------------------------
 
-// Calculate actual version number.  The http request may ask for
-// a specific version (1.2.3) or a symbolically named version
-// (release, dev).  A symbolically named version is substituted
-// with the corresponding version number which is used to find the
-// files.
+// findBuild returns the path to the directory containing the
+// selected version of Sigma16.  This will be either
+// Sigma16/src/dev or Sigma16/src/release, so v should be dev or
+// release.  Although the result (loc) happens to be constructed
+// the same way for Render and Local, they are handled separately
+// since a future server might have a different file structure.
 
-// To run Sigma16, we need to find the Sigma16 directory on the
-// machine that's running the server (called the 'S16_RUN_ENV').  The
-// location depends on the S16_RUN_ENV and the version field in
-// theURL used to launch the app.  findBuild maps the S16_RUN_ENV and
-// version to the file path.
-
-// v should be dev or release; defaults to release
 function findBuild (v) {
     let loc;
-    console.log (`findBuild v=${v} appRoot=${appRoot}`);
-    if (S16_RUN_ENV === 'Render') { // Internet server
-        //        loc = `${appRoot}/Sigma16/${v}`;
-        //        loc = `${appRoot}/Sigma16/src/${v}`;
-        loc = `${appRoot}/src/${v}`;        // appRoot is already in Sigma16
-        console.log (`findBuild Render appRoot=${appRoot} v=${v} loc=${loc}`);
-    } else if (S16_RUN_ENV === 'Local') { // Source on local machine
-        //        loc = `${appRoot}/Sigma16/${v}`;
+    if (S16_RUN_ENV === 'Render') { // Render Internet server
+        // Render launches with appRoot in Sigma16 directory
+        loc = `${appRoot}/src/${v}`;
+    } else if (S16_RUN_ENV === 'Local') { // Source on local machine: localhost
+        // Run node in Sigma16 directory: node src/server/sigserver.mjs
         loc = `${appRoot}/src/${v}`;
     }  else {
-        console.log (`findBuild S16_RUN_ENV error ${S16_RUN_ENV}`)
+        console.log (`findBuild error ${S16_RUN_ENV}`)
     }
     console.log (`findBuild RUN_ENV=${S16_RUN_ENV} appRoot=${appRoot} v={v} -> loc=${loc}`)
     return loc;
 }
-//    console.log (`findBuild RUN_ENV=${S16_RUN_ENV} appRoot=${appRoot} -> loc=${loc}`)    
-//    console.log (`findBuild appRoot = ${appRoot} `);    
-
 
 // dummy, should eliminate calls to this
 function substituteVersion (v) { return v }
@@ -488,21 +486,25 @@ app.get('/Sigma16/:version/Sigma16.html', (req, res) => {
 
 // emwt
 
-app.get('/sigma16/build/:version/Sigma16/emwt.mjs', (req, res) => {
+// app.get('/sigma16/build/:version/Sigma16/emwt.mjs', (req, res) => {
+app.get('/Sigma16/:version/emwt.mjs', (req, res) => {
 //    console.log ('Sigma16/emwt.mjs')
     const raw_v = req.params.version
-    const v = substituteVersion (raw_v)
-    const loc = path.join (findBuild (raw_v), 'src', 'base', 'emwt.mjs')
+    //    const v = substituteVersion (raw_v)
+    const v = raw_v    
+    const loc = path.join (findBuild (v), 'base', 'emwt.mjs')
     finish (req, res, loc)
 })
 
 // emulator core
 
-app.get('/sigma16/build/:version/Sigma16/emcore.wasm', (req, res) => {
+// app.get('/sigma16/build/:version/Sigma16/emcore.wasm', (req, res) => {
+app.get('/Sigma16/:version/emcore.wasm', (req, res) => {
 //    console.log ('responding-emcore.wasm')
     const raw_v = req.params.version
-    const v = substituteVersion (raw_v)
-    const loc = path.join (findBuild (raw_v), 'src', 'base', 'emcore.wasm')
+    //    const v = substituteVersion (raw_v)
+    const v = raw_v
+    const loc = path.join (findBuild (raw_v), 'base', 'emcore.wasm')
 //    console.log (`responding-emcore ${raw_v}->${v} at location ${loc}`)
     res.set ('Access-Control-Allow-Origin', '*')
     finish (req, res, loc)
@@ -519,15 +521,17 @@ app.get('/sigma16/build/:version/Sigma16/emcore.wasm', (req, res) => {
 // Detect when examples are loaded
 
 // e.g. Sigma16/examples/Core/Arrays/ArrayMax.asm.txt
-app.get('/sigma16/build/:version/Sigma16/examples/:a/:b/:c.asm.txt', (req, res) => {
+// app.get('/sigma16/build/:version/Sigma16/examples/:a/:b/:c.asm.txt', (req, res) => {
+app.get('/Sigma16/:version/examples/:a/:b/:c.asm.txt', (req, res) => {
 //    console.log ('Sigma16/examples/:a/:b/:c.asm.txt')
     const raw_v = req.params.version
     const a = req.params.a;  // Core
     const b = req.params.b;  // Arrays
     const c = req.params.c;  // ArrayMax.asm.txt
-    const v = substituteVersion (raw_v)
-    const loc = path.join (findBuild (raw_v),
-                           'examples',
+    //    const v = substituteVersion (raw_v)
+    const v = raw_v
+    const loc = path.join (findBuild (v),
+                           'Examples',
                            req.params.a,
                            req.params.b,
                            (req.params.c + '.asm.txt'));
@@ -547,16 +551,18 @@ app.get('/sigma16/build/:version/Sigma16/examples/:a/:b/:c.asm.txt', (req, res) 
 })
 
 // e.g. Sigma16/examples/Standard/Testing/LinkTestA/LinkAMain.asm.txt
-app.get('/sigma16/build/:version/Sigma16/examples/:a/:b/:c/:d.asm.txt', (req, res) => {
+// app.get('/sigma16/build/:version/Sigma16/examples/:a/:b/:c/:d.asm.txt', (req, res) => {
+app.get('/Sigma16/:version/Examples/:a/:b/:c/:d.asm.txt', (req, res) => {
 //    console.log ('Sigma16/examples/:a/:b/:c.asm.txt')
     const raw_v = req.params.version
     const a = req.params.a;  // Standard
     const b = req.params.b;  // Testing
     const c = req.params.c;  // LinkTestA
     const d = req.params.d;  // LinkAMain.asm.txt
-    const v = substituteVersion (raw_v)
-    const loc = path.join (findBuild (raw_v),
-                           'examples',
+    //    const v = substituteVersion (raw_v)
+    const v = raw_v
+    const loc = path.join (findBuild (v),
+                           'Examples',
                            req.params.a,
                            req.params.b,
                            req.params.c,
@@ -579,7 +585,8 @@ app.get('/sigma16/build/:version/Sigma16/examples/:a/:b/:c/:d.asm.txt', (req, re
 
 // Generic files - example files have already been detected above
 
-app.get('/sigma16/build/:version/Sigma16/:a/:b/:c/:d/:e', (req, res) => {
+// app.get('/sigma16/build/:version/Sigma16/:a/:b/:c/:d/:e', (req, res) => {
+app.get('/Sigma16/:version/:a/:b/:c/:d/:e', (req, res) => {
 //    console.log ('Sigma16/:a/:b/:c/:d/:e')
     const raw_v = req.params.version
     const a = req.params.a;
@@ -588,7 +595,8 @@ app.get('/sigma16/build/:version/Sigma16/:a/:b/:c/:d/:e', (req, res) => {
     const d = req.params.d;
     const e = req.params.e;
     const bn = path.basename (req.path) // don't use this?
-    const v = substituteVersion (req.params.version)
+    //    const v = substituteVersion (req.params.version)
+    const v = raw_v
     //    const loc = path.join (S16_BUILD_DIR, v, 'Sigma16',
     const loc = path.join (findBuild (raw_v),
                            req.params.a,
@@ -599,7 +607,8 @@ app.get('/sigma16/build/:version/Sigma16/:a/:b/:c/:d/:e', (req, res) => {
 //    console.log (`a=${a} b=${b} c=${c} d=${d} e = ${e} bn=${bn} v=${v} loc=${loc}`)
     finish (req, res, loc)
 })
-app.get('/sigma16/build/:version/Sigma16/:a/:b/:c/:d', (req, res) => {
+// app.get('/sigma16/build/:version/Sigma16/:a/:b/:c/:d', (req, res) => {
+app.get('/Sigma16/:version/:a/:b/:c/:d', (req, res) => {
 //    console.log ('Sigma16/:a/:b/:c/:d')
     const raw_v = req.params.version
     const a = req.params.a;
@@ -607,7 +616,8 @@ app.get('/sigma16/build/:version/Sigma16/:a/:b/:c/:d', (req, res) => {
     const c = req.params.c;
     const d = req.params.d;
     const bn = path.basename (req.path) // don't use this
-    const v = substituteVersion (req.params.version)
+    //    const v = substituteVersion (req.params.version)
+    const v = raw_v
     const loc = path.join (findBuild (raw_v),
                            req.params.a,
                            req.params.b,
@@ -617,14 +627,16 @@ app.get('/sigma16/build/:version/Sigma16/:a/:b/:c/:d', (req, res) => {
     finish (req, res, loc)
 })
 
-app.get('/sigma16/build/:version/Sigma16/:a/:b/:c', (req, res) => {
+// app.get('/sigma16/build/:version/Sigma16/:a/:b/:c', (req, res) => {
+app.get('/Sigma16/:version/:a/:b/:c', (req, res) => {
 //    console.log ('Sigma16/:a/:b/:c')
     const raw_v = req.params.version
     const a = req.params.a;
     const b = req.params.b;
     const c = req.params.c;
     const bn = path.basename (req.path) // don't use this
-    const v = substituteVersion (req.params.version)
+    //     const v = substituteVersion (req.params.version)
+    const v = raw_v
     const loc = path.join (findBuild (raw_v),
                            req.params.a,
                            req.params.b,
@@ -633,13 +645,15 @@ app.get('/sigma16/build/:version/Sigma16/:a/:b/:c', (req, res) => {
     finish (req, res, loc)
 })
 
-app.get('/sigma16/build/:version/Sigma16/:a/:b', (req, res) => {
+// app.get('/sigma16/build/:version/Sigma16/:a/:b', (req, res) => {
+app.get('/Sigma16/:version/:a/:b', (req, res) => {
 //    console.log ('Sigma16/:a/:b')
     const raw_v = req.params.version
     const a = req.params.a;
     const b = req.params.b;
     const bn = path.basename (req.path) // don't use this
-    const v = substituteVersion (req.params.version)
+    //    const v = substituteVersion (req.params.version)
+    const v = raw_v
     const loc = path.join (findBuild (raw_v),
                            req.params.a,
                            req.params.b);
@@ -656,14 +670,17 @@ app.get('/sigma16/build/:version/Sigma16/:a/:b', (req, res) => {
 
 // :a will be common.mjs, emulator.mjs, arrbuf.mjs
 
-app.get('/sigma16/build/:version/Sigma16/:a', (req, res) => {
+// app.get('/sigma16/build/:version/Sigma16/:a', (req, res) => {
+app.get('/Sigma16/:version/:a', (req, res) => {
 //    console.log ('For emwt: Sigma16/:a')
     const raw_v = req.params.version
     const a = req.params.a;
     const bn = path.basename (req.path) // don't use this
-    const v = substituteVersion (req.params.version)
+    //    const v = substituteVersion (req.params.version)
+    const v = raw_v
     const loc = path.join (findBuild (raw_v),
-                           'src', 'base',
+                           //                           'src', 'base',
+                           'base',                           
                            req.params.a);
 //    console.log (`For emwt: a=${a} bn=${bn} v=${v} loc=${loc}`)
     finish (req, res, loc)
@@ -1000,4 +1017,10 @@ console.log ('*** Finished loading sigserver.mjs')
 //     console.log (`3.5.0   - ${findBuild ('3.5.0')}`);
 //     console.log (`src     - ${findBuild ('src')}`);
 // }
+
+//    console.log (`findBuild RUN_ENV=${S16_RUN_ENV} appRoot=${appRoot} -> loc=${loc}`)    
+//    console.log (`findBuild appRoot = ${appRoot} `);    
+
+//    console.log (`findBuild v=${v} appRoot=${appRoot}`);
+//        console.log (`findBuild Render appRoot=${appRoot} v=${v} loc=${loc}`);
 

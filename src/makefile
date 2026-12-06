@@ -18,7 +18,9 @@
 # Quick start
 # ----------------------------------------------------------------
 
-# See also ~/docs/Sigma/src/SigServer/notes.org
+# makefile is indended for building Sigma16/src/dev.  It should
+# not change anything in Sigma16/src/release, which should remain
+# immutable.
 
 # To change version
 #   1. visit Sigma16/src/package.json and edit the "version" line
