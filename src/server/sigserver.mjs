@@ -124,7 +124,7 @@ let S16_BUILD_DIR
 // relative to build/release and the server translates them all to
 // build/3.4.2 (or whatever the current release version is).
 
-console.log ('310');
+console.log ('311');
 
 //------------------------------------------------------------------
 // Packages
@@ -524,7 +524,7 @@ app.get('/Sigma16/:version/emcore.wasm', (req, res) => {
 // e.g. Sigma16/examples/Core/Arrays/ArrayMax.asm.txt
 // app.get('/sigma16/build/:version/Sigma16/examples/:a/:b/:c.asm.txt', (req, res) => {
 app.get('/Sigma16/:version/examples/:a/:b/:c.asm.txt', (req, res) => {
-//    console.log ('Sigma16/examples/:a/:b/:c.asm.txt')
+    console.log ('Sigma16/examples/:a/:b/:c.asm.txt')
     const raw_v = req.params.version
     const a = req.params.a;  // Core
     const b = req.params.b;  // Arrays
@@ -554,7 +554,7 @@ app.get('/Sigma16/:version/examples/:a/:b/:c.asm.txt', (req, res) => {
 // e.g. Sigma16/examples/Standard/Testing/LinkTestA/LinkAMain.asm.txt
 // app.get('/sigma16/build/:version/Sigma16/examples/:a/:b/:c/:d.asm.txt', (req, res) => {
 app.get('/Sigma16/:version/Examples/:a/:b/:c/:d.asm.txt', (req, res) => {
-//    console.log ('Sigma16/examples/:a/:b/:c.asm.txt')
+    console.log ('Sigma16/examples/:a/:b/:c/:d.asm.txt')
     const raw_v = req.params.version
     const a = req.params.a;  // Standard
     const b = req.params.b;  // Testing

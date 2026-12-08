@@ -859,6 +859,7 @@ const showPane = (gst) => (p) => {
         highlightPaneButton (gst, "Welcome_Pane_Button")
         break;
     case ExamplesPane: ;
+        console.log ('show ExamplesPane');
         gst.currentKeyMap = examplesKeyMap
         highlightPaneButton (gst, "Examples_Pane_Button")
         break;
@@ -1415,8 +1416,10 @@ function handleTextBufferKeyDown (e) {
 
 function examplesHome() {
     com.mode.devlog ("examplesHome");
+    console.log ("examplesHome");
     document.getElementById("ExamplesIframeId").src =
-	"./examples/index.html";
+        //	"./examples/index.html";
+    "<h1>Testing examples index</h1><p>hello</p>"
 }
 
 function examplesBack () {
