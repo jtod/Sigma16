@@ -328,6 +328,8 @@
 
 * Introduction
 
+601
+
 Sigma16 is a computer architecture designed for research and
 teaching in computer systems.  This application provides a
 complete environment for experimenting with the architecture.

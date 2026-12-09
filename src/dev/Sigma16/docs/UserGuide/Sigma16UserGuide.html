@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-06 Sun 17:36 -->
+<!-- 2026-12-08 Tue 19:58 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sigma16 User Guide</title>
@@ -230,409 +230,423 @@
 </script>
 </head>
 <body>
+<div id="preamble" class="status">
+<h1 class="title">Sigma16 User Guide</h1>
+          <p class="author">John T. O'Donnell</p>
+          <p class="date">Version 4.0.11, December 2026</p>
+          <p class="runlink">Run:
+            <a href="https://jtod.github.io/home/Sigma16"
+               target="_blank">
+               https://jtod.github.io/home/Sigma16
+            </a></p>
+          <p class="sourcelink">Source:
+            <a href="https://github.com/jtod/Sigma16" target="_blank">
+              https://github.com/jtod/Sigma16
+            </a></p>
+</div>
 <div id="content" class="content">
 <h1 class="title">Sigma16 User Guide</h1>
 <div id="table-of-contents-1" role="doc-toc">
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents-1" role="doc-toc">
 <ul>
-<li><a href="#org43df88a">1. Introduction</a>
+<li><a href="#org73be16f">1. Introduction</a>
 <ul>
-<li><a href="#org2d2fd43">1.1. Running Sigma16</a></li>
-<li><a href="#org864a24d">1.2. Browser compatibility</a></li>
-<li><a href="#orgc4cb0f0">1.3. Copyright and license</a></li>
-<li><a href="#orge3500d3">1.4. Organization</a></li>
+<li><a href="#org1859902">1.1. Running Sigma16</a></li>
+<li><a href="#orgd5f3aa4">1.2. Browser compatibility</a></li>
+<li><a href="#orgce9faa9">1.3. Copyright and license</a></li>
+<li><a href="#orga02960d">1.4. Organization</a></li>
 </ul>
 </li>
-<li><a href="#org70ec675">2. Core architecture tutorials</a>
+<li><a href="#org245bff4">2. Core architecture tutorials</a>
 <ul>
-<li><a href="#org7ef3e17">2.1. Hello, world!</a></li>
-<li><a href="#org660f990">2.2. A quick tour</a></li>
-<li><a href="#org0345f43">2.3. Registers, constants, and arithmetic</a>
+<li><a href="#org06a9860">2.1. Hello, world!</a></li>
+<li><a href="#orgaa09a06">2.2. A quick tour</a></li>
+<li><a href="#orga48aade">2.3. Registers, constants, and arithmetic</a>
 <ul>
-<li><a href="#orgda8f0de">2.3.1. Running an example program</a></li>
+<li><a href="#org3d44f45">2.3.1. Running an example program</a></li>
 </ul>
 </li>
-<li><a href="#org68bd93e">2.4. Keeping variables in memory</a>
+<li><a href="#org80c1fa3">2.4. Keeping variables in memory</a>
 <ul>
-<li><a href="#orgaf2f819">2.4.1. load and store</a></li>
-<li><a href="#org237682c">2.4.2. The data statement</a></li>
-<li><a href="#orgbff557d">2.4.3. Relationship between arrays, registers, memory</a></li>
+<li><a href="#orgdaf5f5c">2.4.1. load and store</a></li>
+<li><a href="#org370ca93">2.4.2. The data statement</a></li>
+<li><a href="#orgc60c54c">2.4.3. Relationship between arrays, registers, memory</a></li>
 </ul>
 </li>
-<li><a href="#orgfd1e741">2.5. Assembly language</a></li>
-<li><a href="#orgd01ec42">2.6. The Editor</a></li>
-<li><a href="#orgfddafc1">2.7. Jumps and conditionals</a></li>
-<li><a href="#orgab93685">2.8. Loops</a></li>
-<li><a href="#org577819f">2.9. Machine language</a>
+<li><a href="#org04fd7a9">2.5. Assembly language</a></li>
+<li><a href="#orgaad7213">2.6. The Editor</a></li>
+<li><a href="#org4a597ea">2.7. Jumps and conditionals</a></li>
+<li><a href="#orgb23ae40">2.8. Loops</a></li>
+<li><a href="#orgddc7e89">2.9. Machine language</a>
 <ul>
-<li><a href="#org0c0064e">2.9.1. RRR instructions</a></li>
-<li><a href="#orgcb749a9">2.9.2. RX instructions</a></li>
-<li><a href="#org90d7f04">2.9.3. Pseudoinstructions</a></li>
+<li><a href="#orga91b453">2.9.1. RRR instructions</a></li>
+<li><a href="#org0d200d2">2.9.2. RX instructions</a></li>
+<li><a href="#org6777469">2.9.3. Pseudoinstructions</a></li>
 </ul>
 </li>
-<li><a href="#orgfabc0fe">2.10. A strange program</a>
+<li><a href="#org4f72811">2.10. A strange program</a>
 <ul>
-<li><a href="#orgd2e179b">2.10.1. The problem</a></li>
-<li><a href="#org4fc6c6c">2.10.2. Solution</a></li>
+<li><a href="#orga27ff6f">2.10.1. The problem</a></li>
+<li><a href="#org714fe46">2.10.2. Solution</a></li>
 </ul>
 </li>
-<li><a href="#org2f01348">2.11. Breakpoints</a>
+<li><a href="#org71268e9">2.11. Breakpoints</a>
 <ul>
-<li><a href="#orga7f90c3">2.11.1. Trap break</a></li>
-<li><a href="#org80f5015">2.11.2. External break</a></li>
+<li><a href="#orgeaec8a5">2.11.1. Trap break</a></li>
+<li><a href="#orgc629ba9">2.11.2. External break</a></li>
 </ul>
 </li>
-<li><a href="#org31b3ecb">2.12. Review of Core instructions</a></li>
+<li><a href="#org87b043c">2.12. Review of Core instructions</a></li>
 </ul>
 </li>
-<li><a href="#org485a61b">3. Standard architecture tutorials</a>
+<li><a href="#orgf5f6b75">3. Standard architecture tutorials</a>
 <ul>
-<li><a href="#org1cfa531">3.1. Common logic operations</a>
+<li><a href="#org9925865">3.1. Common logic operations</a>
 <ul>
-<li><a href="#orga22ba3f">3.1.1. Word logic</a></li>
-<li><a href="#org49a9c53">3.1.2. Bit logic</a>
+<li><a href="#org8720d46">3.1.1. Word logic</a></li>
+<li><a href="#org2257978">3.1.2. Bit logic</a>
 <ul>
-<li><a href="#org42202f0">3.1.2.1. Bit logic</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><a href="#orga8b1476">3.2. Bit manipulation</a>
-<ul>
-<li><a href="#org0a4305b">3.2.1. Accessing individual bits</a></li>
-<li><a href="#org3fc21f3">3.2.2. Shifting</a></li>
-<li><a href="#orgaf79224">3.2.3. Extracting fields</a></li>
-</ul>
-</li>
-<li><a href="#org0327423">3.3. Saving and restoring contiguous registers</a></li>
-<li><a href="#org72a73db">3.4. Defining symbols with equ</a></li>
-<li><a href="#org7387a8d">3.5. Some notations for convenience</a>
-<ul>
-<li><a href="#org53a69ef">3.5.1. ; before comment is optional if operand field exists</a></li>
-<li><a href="#orge13df5b">3.5.2. [R0] is assumed if it's omitted</a></li>
-</ul>
-</li>
-<li><a href="#org8e50872">3.6. Modules and linking</a></li>
-</ul>
-</li>
-<li><a href="#org2e1f8e9">4. The Sigma16 processor architecture</a>
-<ul>
-<li><a href="#org87c127c">4.1. System control registers</a></li>
-<li><a href="#org6834c59">4.2. Implementations</a></li>
-<li><a href="#org39c97ca">4.3. Subsystems</a></li>
-<li><a href="#org8c4ec74">4.4. Words</a>
-<ul>
-<li><a href="#org8495a41">4.4.1. Bits and fields</a></li>
-<li><a href="#orgd5b9551">4.4.2. Natural numbers</a></li>
-<li><a href="#orga4e6e78">4.4.3. Integers</a></li>
-</ul>
-</li>
-<li><a href="#org2b72e4f">4.5. Memory</a></li>
-<li><a href="#orgfe98209">4.6. Registers</a>
-<ul>
-<li><a href="#org2fe50e4">4.6.1. Register file</a>
-<ul>
-<li><a href="#org49e937c">4.6.1.1. The ordinary general registers: R1 through R14</a></li>
-</ul>
-</li>
-<li><a href="#orgb8de466">4.6.2. Instruction control registers</a>
-<ul>
-<li><a href="#orgac01f29">4.6.2.1. pc &#x2013; program counter</a></li>
-<li><a href="#org678c4cc">4.6.2.2. ir &#x2013; instruction register</a></li>
-<li><a href="#org47f13f2">4.6.2.3. adr &#x2013; address register</a></li>
-<li><a href="#orgfa91a11">4.6.2.4. status &#x2013; system status register</a></li>
+<li><a href="#orgd312788">3.1.2.1. Bit logic</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#org8c2e0aa">4.7. Interrupts</a>
+<li><a href="#org208e832">3.2. Bit manipulation</a>
 <ul>
-<li><a href="#org80be264">4.7.1. mask - interrupt mask register</a></li>
-<li><a href="#org9160961">4.7.2. request - interrupt request register</a></li>
-<li><a href="#org3ca02c8">4.7.3. rstat register</a></li>
-<li><a href="#org182901b">4.7.4. rpc register</a></li>
-<li><a href="#org6605676">4.7.5. vect register</a></li>
+<li><a href="#org33c4ce6">3.2.1. Accessing individual bits</a></li>
+<li><a href="#org60e6cf4">3.2.2. Shifting</a></li>
+<li><a href="#orgdd0cf80">3.2.3. Extracting fields</a></li>
 </ul>
 </li>
-<li><a href="#orgf145b23">4.8. Memory management registers</a></li>
+<li><a href="#org692aa3e">3.3. Saving and restoring contiguous registers</a></li>
+<li><a href="#org070650c">3.4. Defining symbols with equ</a></li>
+<li><a href="#orgc560599">3.5. Some notations for convenience</a>
+<ul>
+<li><a href="#org93da19b">3.5.1. ; before comment is optional if operand field exists</a></li>
+<li><a href="#org95d871d">3.5.2. [R0] is assumed if it's omitted</a></li>
 </ul>
 </li>
-<li><a href="#org72d70fc">5. Sigma16 Instruction set</a>
-<ul>
-<li><a href="#org260a5a7">5.1. Instruction representation</a>
-<ul>
-<li><a href="#orgb9e9bf1">5.1.1. Notation for machine language</a></li>
-<li><a href="#org87521cb">5.1.2. put later and edit - Summary of Sigma16 instruction set</a></li>
-<li><a href="#org5b02154">5.1.3. RRR format</a></li>
-<li><a href="#org0955551">5.1.4. RX format</a></li>
-<li><a href="#orga7d4705">5.1.5. EXP format</a></li>
+<li><a href="#org42e9312">3.6. Modules and linking</a></li>
 </ul>
 </li>
-<li><a href="#orgb0f2364">5.2. Arithmetic</a>
+<li><a href="#orgbc679b8">4. The Sigma16 processor architecture</a>
 <ul>
-<li><a href="#org5deabf2">5.2.1. Addition and subtraction</a>
+<li><a href="#org416aa9d">4.1. System control registers</a></li>
+<li><a href="#org894ac33">4.2. Implementations</a></li>
+<li><a href="#org606d787">4.3. Subsystems</a></li>
+<li><a href="#org82ca418">4.4. Words</a>
 <ul>
-<li><a href="#org711cc4b">5.2.1.1. add</a></li>
-<li><a href="#org5af51ec">5.2.1.2. sub</a></li>
+<li><a href="#org2cfeea0">4.4.1. Bits and fields</a></li>
+<li><a href="#orgaff0a3c">4.4.2. Natural numbers</a></li>
+<li><a href="#org76b8012">4.4.3. Integers</a></li>
 </ul>
 </li>
-<li><a href="#orgc2b34bc">5.2.2. Multiplication and division</a>
+<li><a href="#orgfe7158b">4.5. Memory</a></li>
+<li><a href="#org65499b0">4.6. Registers</a>
 <ul>
-<li><a href="#org6d394c3">5.2.2.1. mul</a></li>
-<li><a href="#orgc48dec3">5.2.2.2. div</a></li>
+<li><a href="#orgaba37a7">4.6.1. Register file</a>
+<ul>
+<li><a href="#orgc99afec">4.6.1.1. The ordinary general registers: R1 through R14</a></li>
 </ul>
 </li>
-<li><a href="#org925b1e9">5.2.3. Comparison</a>
+<li><a href="#org4145a26">4.6.2. Instruction control registers</a>
 <ul>
-<li><a href="#org51828f8">5.2.3.1. cmp</a></li>
-</ul>
-</li>
-<li><a href="#orga770ee0">5.2.4. Extensible natural arithmetic</a>
-<ul>
-<li><a href="#org266f9a5">5.2.4.1. addc</a></li>
-<li><a href="#org9429efc">5.2.4.2. muln</a></li>
-<li><a href="#org15d5472">5.2.4.3. divn</a></li>
+<li><a href="#org16fd1e8">4.6.2.1. pc &#x2013; program counter</a></li>
+<li><a href="#org4275f50">4.6.2.2. ir &#x2013; instruction register</a></li>
+<li><a href="#org2b1ce33">4.6.2.3. adr &#x2013; address register</a></li>
+<li><a href="#orgea4bf1b">4.6.2.4. status &#x2013; system status register</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#org28d10a5">5.3. Accessing memory</a>
+<li><a href="#orgbcdea19">4.7. Interrupts</a>
 <ul>
-<li><a href="#org79376f9">5.3.1. Effective address</a>
-<ul>
-<li><a href="#org8e5d146">5.3.1.1. lea</a></li>
+<li><a href="#org1193934">4.7.1. mask - interrupt mask register</a></li>
+<li><a href="#org2a4f82e">4.7.2. request - interrupt request register</a></li>
+<li><a href="#orgcb5d567">4.7.3. rstat register</a></li>
+<li><a href="#orgef933ae">4.7.4. rpc register</a></li>
+<li><a href="#orgc45a28c">4.7.5. vect register</a></li>
 </ul>
 </li>
-<li><a href="#org755b7ed">5.3.2. Copying between register and memory</a>
+<li><a href="#org7d457e4">4.8. Memory management registers</a></li>
+</ul>
+</li>
+<li><a href="#org9e56934">5. Sigma16 Instruction set</a>
 <ul>
-<li><a href="#org237e74f">5.3.2.1. load</a></li>
-<li><a href="#orgc62c30a">5.3.2.2. store</a></li>
-</ul>
-</li>
-<li><a href="#org968476e">5.3.3. Stacks</a>
+<li><a href="#org834558e">5.1. Instruction representation</a>
 <ul>
-<li><a href="#org4218bc0">5.3.3.1. push</a></li>
-<li><a href="#org6c9537c">5.3.3.2. pop</a></li>
-<li><a href="#orgfe29875">5.3.3.3. top</a></li>
+<li><a href="#org382eb7e">5.1.1. Notation for machine language</a></li>
+<li><a href="#orgdff3280">5.1.2. put later and edit - Summary of Sigma16 instruction set</a></li>
+<li><a href="#orgf7f6063">5.1.3. RRR format</a></li>
+<li><a href="#orgd3d1d44">5.1.4. RX format</a></li>
+<li><a href="#orga5aba77">5.1.5. EXP format</a></li>
 </ul>
 </li>
-<li><a href="#org66fd92a">5.3.4. Stack frames</a>
+<li><a href="#orgf1dfdbe">5.2. Arithmetic</a>
 <ul>
-<li><a href="#orgd4feddd">5.3.4.1. save</a></li>
-<li><a href="#org2a4e57d">5.3.4.2. restore</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><a href="#orgcdf1a24">5.4. Control flow</a>
+<li><a href="#orgdc00626">5.2.1. Addition and subtraction</a>
 <ul>
-<li><a href="#org8c56ec3">5.4.1. Jumps</a>
+<li><a href="#org33606fc">5.2.1.1. add</a></li>
+<li><a href="#org38fe6dc">5.2.1.2. sub</a></li>
+</ul>
+</li>
+<li><a href="#org5d10e96">5.2.2. Multiplication and division</a>
 <ul>
-<li><a href="#orgb62de90">5.4.1.1. jump</a></li>
-<li><a href="#orgb21b921">5.4.1.2. jumpc0</a></li>
-<li><a href="#orgb804ccc">5.4.1.3. jumpc1</a></li>
-<li><a href="#orgd3e8597">5.4.1.4. jumpz, jumpnz</a></li>
-<li><a href="#org56c289a">5.4.1.5. Conditional jump after comparisons</a></li>
-<li><a href="#org1a38139">5.4.1.6. Jump and link</a></li>
-<li><a href="#org389ad83">5.4.1.7. jal</a></li>
+<li><a href="#orgbef0d10">5.2.2.1. mul</a></li>
+<li><a href="#orgbeec4c4">5.2.2.2. div</a></li>
 </ul>
 </li>
-<li><a href="#org640a4e0">5.4.2. Branches (???)</a>
+<li><a href="#org3926825">5.2.3. Comparison</a>
 <ul>
-<li><a href="#orge60be7a">5.4.2.1. brc0, brc1</a></li>
-<li><a href="#orge5a28ba">5.4.2.2. brz, brnz</a></li>
-<li><a href="#orgb68a9f8">5.4.2.3. dispatch</a></li>
+<li><a href="#org47f1d7b">5.2.3.1. cmp</a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li><a href="#org4bdb3e8">5.5. Logic</a>
+<li><a href="#org638cc75">5.2.4. Extensible natural arithmetic</a>
 <ul>
-<li><a href="#orgfceb3ec">5.5.1. General logic functions</a>
+<li><a href="#org0adc181">5.2.4.1. addc</a></li>
+<li><a href="#orgf43b731">5.2.4.2. muln</a></li>
+<li><a href="#org474d4ad">5.2.4.3. divn</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#orgea02858">5.3. Accessing memory</a>
 <ul>
-<li><a href="#org38fda81">5.5.1.1. Field logic</a></li>
-</ul>
-</li>
-<li><a href="#org688603d">5.5.2. Word logic</a></li>
-<li><a href="#org76bb019">5.5.3. Bit logic</a></li>
-</ul>
-</li>
-<li><a href="#org9b1c8c6">5.6. Operations on bits</a>
+<li><a href="#orgb07b45d">5.3.1. Effective address</a>
 <ul>
-<li><a href="#org7194017">5.6.1. Shifting</a></li>
-<li><a href="#orgae58db4">5.6.2. Bit fields</a>
+<li><a href="#orgd22aa98">5.3.1.1. lea</a></li>
+</ul>
+</li>
+<li><a href="#orged50a50">5.3.2. Copying between register and memory</a>
 <ul>
-<li><a href="#orge307699">5.6.2.1. extract</a></li>
+<li><a href="#org939c423">5.3.2.1. load</a></li>
+<li><a href="#org6c82a8b">5.3.2.2. store</a></li>
 </ul>
 </li>
-<li><a href="#orgaa6adb7">5.6.3. Bit manipulation</a></li>
+<li><a href="#org47d1f41">5.3.3. Stacks</a>
+<ul>
+<li><a href="#orga236bd5">5.3.3.1. push</a></li>
+<li><a href="#org8ac4b52">5.3.3.2. pop</a></li>
+<li><a href="#org40b12d0">5.3.3.3. top</a></li>
 </ul>
 </li>
-<li><a href="#org4f0b91f">5.7. System control</a>
+<li><a href="#org78d7873">5.3.4. Stack frames</a>
+<ul>
+<li><a href="#orgb415bd3">5.3.4.1. save</a></li>
+<li><a href="#org291d55d">5.3.4.2. restore</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#org1d897b1">5.4. Control flow</a>
+<ul>
+<li><a href="#org5029083">5.4.1. Jumps</a>
+<ul>
+<li><a href="#orgd54e01d">5.4.1.1. jump</a></li>
+<li><a href="#orgff9db48">5.4.1.2. jumpc0</a></li>
+<li><a href="#orgf02d36d">5.4.1.3. jumpc1</a></li>
+<li><a href="#org41ee88c">5.4.1.4. jumpz, jumpnz</a></li>
+<li><a href="#org7a133f4">5.4.1.5. Conditional jump after comparisons</a></li>
+<li><a href="#org100fd59">5.4.1.6. Jump and link</a></li>
+<li><a href="#org98d140f">5.4.1.7. jal</a></li>
+</ul>
+</li>
+<li><a href="#org74e09b3">5.4.2. Branches (???)</a>
+<ul>
+<li><a href="#orga805eef">5.4.2.1. brc0, brc1</a></li>
+<li><a href="#org34bb5c2">5.4.2.2. brz, brnz</a></li>
+<li><a href="#org1390547">5.4.2.3. dispatch</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#org879a599">5.5. Logic</a>
+<ul>
+<li><a href="#org17b51d2">5.5.1. General logic functions</a>
+<ul>
+<li><a href="#org9a34825">5.5.1.1. Field logic</a></li>
+</ul>
+</li>
+<li><a href="#org70a2a1f">5.5.2. Word logic</a></li>
+<li><a href="#orgeac44ad">5.5.3. Bit logic</a></li>
+</ul>
+</li>
+<li><a href="#org6b2a454">5.6. Operations on bits</a>
+<ul>
+<li><a href="#org19b52ec">5.6.1. Shifting</a></li>
+<li><a href="#org0999aca">5.6.2. Bit fields</a>
+<ul>
+<li><a href="#org99c2e84">5.6.2.1. extract</a></li>
+</ul>
+</li>
+<li><a href="#org98dbef5">5.6.3. Bit manipulation</a></li>
+</ul>
+</li>
+<li><a href="#orgda9cd35">5.7. System control</a>
 <ul>
 <li>
 <ul>
-<li><a href="#orgdbc2396">5.7.0.1. trap</a></li>
-<li><a href="#org5b7a0e9">5.7.0.2. getctl</a></li>
-<li><a href="#orgaeb26df">5.7.0.3. putctl</a></li>
+<li><a href="#org2a12bf2">5.7.0.1. trap</a></li>
+<li><a href="#orgf1ecbdb">5.7.0.2. getctl</a></li>
+<li><a href="#org6f23a9f">5.7.0.3. putctl</a></li>
 </ul>
 </li>
-<li><a href="#org126f132">5.7.1. Mutual exclusion</a>
+<li><a href="#org7b915a5">5.7.1. Mutual exclusion</a>
 <ul>
-<li><a href="#orgec036f7">5.7.1.1. testset</a></li>
+<li><a href="#org2b5495b">5.7.1.1. testset</a></li>
 </ul>
 </li>
-<li><a href="#orga82a931">5.7.2. Accessing control registers</a>
+<li><a href="#org1b46b88">5.7.2. Accessing control registers</a>
 <ul>
-<li><a href="#org450afe8">5.7.2.1. getctl, putctl</a></li>
+<li><a href="#orge7f8b42">5.7.2.1. getctl, putctl</a></li>
 </ul>
 </li>
-<li><a href="#orgecb20ca">5.7.3. Context switching</a>
+<li><a href="#org972a49f">5.7.3. Context switching</a>
 <ul>
-<li><a href="#org0c65abf">5.7.3.1. resume</a></li>
+<li><a href="#orgd1d85fe">5.7.3.1. resume</a></li>
 </ul>
 </li>
-<li><a href="#orgd9be7c4">5.7.4. Timer</a>
+<li><a href="#org7f3e00d">5.7.4. Timer</a>
 <ul>
-<li><a href="#orgc3a27d6">5.7.4.1. timeron, timeroff</a></li>
+<li><a href="#org3adbc61">5.7.4.1. timeron, timeroff</a></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#orgc7f5f9f">6. Instruction reference tables</a>
+<li><a href="#orgdc51584">6. Instruction reference tables</a>
 <ul>
-<li><a href="#org0a79b1d">6.1. RRR instruction reference</a></li>
-<li><a href="#orgd7625e8">6.2. RX instruction reference</a></li>
-<li><a href="#org85c3c01">6.3. EXP instructions</a></li>
-<li><a href="#org58b1103">6.4. Pseudoinstructions</a></li>
+<li><a href="#org859f7b6">6.1. RRR instruction reference</a></li>
+<li><a href="#org9e8d669">6.2. RX instruction reference</a></li>
+<li><a href="#orgb910db5">6.3. EXP instructions</a></li>
+<li><a href="#orgcdc90e0">6.4. Pseudoinstructions</a></li>
 </ul>
 </li>
-<li><a href="#org5a67884">7. Assembly language</a>
+<li><a href="#orgd24792a">7. Assembly language</a>
 <ul>
-<li><a href="#org86f26a0">7.1. Assembly language statement format</a></li>
-<li><a href="#org6dcfe78">7.2. Programs, modules, and files</a>
+<li><a href="#org42cf29b">7.1. Assembly language statement format</a></li>
+<li><a href="#org67c91b6">7.2. Programs, modules, and files</a>
 <ul>
-<li><a href="#org6eb7d31">7.2.1. Standalone programs</a></li>
-<li><a href="#org10f3a91">7.2.2. Modules</a>
+<li><a href="#orgfabff4c">7.2.1. Standalone programs</a></li>
+<li><a href="#orgb38ca18">7.2.2. Modules</a>
 <ul>
-<li><a href="#orgae82fc7">7.2.2.1. Creating a module</a></li>
-<li><a href="#org96fefb7">7.2.2.2. Selecting a module</a></li>
-<li><a href="#org068682a">7.2.2.3. Changing a module</a></li>
-<li><a href="#orgd3bb65a">7.2.2.4. Closing a module</a></li>
+<li><a href="#orgfd26277">7.2.2.1. Creating a module</a></li>
+<li><a href="#org188e681">7.2.2.2. Selecting a module</a></li>
+<li><a href="#orgbb25178">7.2.2.3. Changing a module</a></li>
+<li><a href="#orgf4f46cc">7.2.2.4. Closing a module</a></li>
 </ul>
 </li>
-<li><a href="#org3146db9">7.2.3. Modules page</a></li>
-<li><a href="#org381b265">7.2.4. Editor page</a></li>
-<li><a href="#orge6e88ee">7.2.5. Files</a></li>
+<li><a href="#org2fbeab7">7.2.3. Modules page</a></li>
+<li><a href="#org5d028b8">7.2.4. Editor page</a></li>
+<li><a href="#orgee752c3">7.2.5. Files</a></li>
 </ul>
 </li>
-<li><a href="#orgf5fc8d1">7.3. Fixed and relocatable values</a>
+<li><a href="#orgd4f20e8">7.3. Fixed and relocatable values</a>
 <ul>
-<li><a href="#orgdb18f58">7.3.1. Expressions</a></li>
-<li><a href="#org76e6404">7.3.2. Location counter</a></li>
-<li><a href="#orgc823c70">7.3.3. Attributes</a></li>
+<li><a href="#org47020a2">7.3.1. Expressions</a></li>
+<li><a href="#orgdc62197">7.3.2. Location counter</a></li>
+<li><a href="#orgcb01f80">7.3.3. Attributes</a></li>
 </ul>
 </li>
-<li><a href="#orgb8a6557">7.4. Code generators</a>
+<li><a href="#org7805a6f">7.4. Code generators</a>
 <ul>
-<li><a href="#orgc410cf2">7.4.1. Instructions</a>
+<li><a href="#org5fe7873">7.4.1. Instructions</a>
 <ul>
-<li><a href="#org82ef449">7.4.1.1. Instruction set</a></li>
+<li><a href="#org6cc6087">7.4.1.1. Instruction set</a></li>
 </ul>
 </li>
-<li><a href="#orgecf1344">7.4.2. data</a></li>
+<li><a href="#org604370d">7.4.2. data</a></li>
 </ul>
 </li>
-<li><a href="#orgbdb1952">7.5. Directive</a>
+<li><a href="#org8a53526">7.5. Directive</a>
 <ul>
-<li><a href="#orge3fc0f1">7.5.1. module</a></li>
-<li><a href="#org402ce0d">7.5.2. import</a></li>
-<li><a href="#orgd89f6a5">7.5.3. export</a></li>
+<li><a href="#orgfdc693a">7.5.1. module</a></li>
+<li><a href="#org2ad5fed">7.5.2. import</a></li>
+<li><a href="#orgd565c83">7.5.3. export</a></li>
 </ul>
 </li>
-<li><a href="#org1828b5e">7.6. Assembly listing</a>
+<li><a href="#org3b3cfee">7.6. Assembly listing</a>
 <ul>
-<li><a href="#org911f4fa">7.6.1. equ</a></li>
-<li><a href="#orgfa81b94">7.6.2. reserve</a></li>
-<li><a href="#org74c5101">7.6.3. org</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><a href="#org03f5442">8. Object code and linker</a>
-<ul>
-<li><a href="#orga5b623d">8.1. Object language</a>
-<ul>
-<li><a href="#orgd5f91df">8.1.1. Object statement syntax</a></li>
-<li><a href="#org276ac9f">8.1.2. module</a></li>
-<li><a href="#orgf500433">8.1.3. org</a></li>
-<li><a href="#org87315b6">8.1.4. data</a></li>
-<li><a href="#org511e603">8.1.5. import</a></li>
-<li><a href="#orga5fd61a">8.1.6. export</a></li>
-<li><a href="#orgd409a5f">8.1.7. relocate</a></li>
-</ul>
-</li>
-<li><a href="#org8bd7654">8.2. Module metadata</a></li>
-<li><a href="#orge9bb0af">8.3. Linker</a></li>
-<li><a href="#orgc76679f">8.4. Booter</a>
-<ul>
-<li><a href="#org1c73283">8.4.1. Executable code</a></li>
+<li><a href="#org20ce3f2">7.6.1. equ</a></li>
+<li><a href="#orgbe163e7">7.6.2. reserve</a></li>
+<li><a href="#org617bbc8">7.6.3. org</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#orgacb5946">9. Programming</a>
+<li><a href="#org48ef0e3">8. Object code and linker</a>
 <ul>
-<li><a href="#orgfd24fec">9.1. Structure of a program</a></li>
-<li><a href="#orgc267940">9.2. How to perform commmon tasks</a>
+<li><a href="#orga58665c">8.1. Object language</a>
 <ul>
-<li><a href="#org29dafa6">9.2.1. Using extract</a></li>
-<li><a href="#org03315bc">9.2.2. Copying one register to another</a></li>
+<li><a href="#orgcf4f186">8.1.1. Object statement syntax</a></li>
+<li><a href="#orgbe580dc">8.1.2. module</a></li>
+<li><a href="#orgd5c4987">8.1.3. org</a></li>
+<li><a href="#org7abea34">8.1.4. data</a></li>
+<li><a href="#org68ec0c3">8.1.5. import</a></li>
+<li><a href="#org6b84dea">8.1.6. export</a></li>
+<li><a href="#orgc2a3326">8.1.7. relocate</a></li>
 </ul>
 </li>
-<li><a href="#orga360fd4">9.3. Compilation</a></li>
-<li><a href="#orgcf56862">9.4. Errors: avoiding, finding, and fixing</a></li>
-<li><a href="#org59e79de">9.5. Procedure call and return</a>
+<li><a href="#org6c0f94a">8.2. Module metadata</a></li>
+<li><a href="#org2c0157a">8.3. Linker</a></li>
+<li><a href="#org8a8f715">8.4. Booter</a>
 <ul>
-<li><a href="#org7dbe006">9.5.1. Critical regions</a></li>
-<li><a href="#org9ba3ceb">9.5.2. Robust programming</a></li>
-<li><a href="#orgcd57afa">9.5.3. Error messages</a></li>
-<li><a href="#orgb895f07">9.5.4. Runtime debugging</a></li>
-<li><a href="#org11c38b7">9.5.5. Breakpoints</a></li>
+<li><a href="#orgecc43ca">8.4.1. Executable code</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#org1f3d140">10. Graphical User Interface</a>
+<li><a href="#org9a4fa84">9. Programming</a>
 <ul>
-<li><a href="#org5b3ddd8">10.1. Assembler</a></li>
-<li><a href="#org3423c92">10.2. Settings</a></li>
+<li><a href="#orgdb892f7">9.1. Structure of a program</a></li>
+<li><a href="#org33cb138">9.2. How to perform commmon tasks</a>
+<ul>
+<li><a href="#org30625ef">9.2.1. Using extract</a></li>
+<li><a href="#org868684f">9.2.2. Copying one register to another</a></li>
 </ul>
 </li>
-<li><a href="#orgab60d61">11. Command line tools</a></li>
-<li><a href="#orge004847">12. FAQ: Frequently Asked Questions</a></li>
-<li><a href="#orgbaa3b4e">13. Installation</a>
+<li><a href="#org1495110">9.3. Compilation</a></li>
+<li><a href="#orgfff16f7">9.4. Errors: avoiding, finding, and fixing</a></li>
+<li><a href="#org3505d4b">9.5. Procedure call and return</a>
 <ul>
-<li><a href="#org6f25252">13.1. Command line tools</a>
-<ul>
-<li><a href="#org80e74b9">13.1.1. node and npm</a></li>
-<li><a href="#org05f17eb">13.1.2. Configuring the shell</a></li>
-<li><a href="#org34aca9c">13.1.3. Testing the installation</a></li>
-<li><a href="#orge115a31">13.1.4. Building Sigma16</a></li>
-<li><a href="#org38c4632">13.1.5. Files</a></li>
+<li><a href="#org0167a4e">9.5.1. Critical regions</a></li>
+<li><a href="#orgc5baddf">9.5.2. Robust programming</a></li>
+<li><a href="#org70ceff5">9.5.3. Error messages</a></li>
+<li><a href="#org084d0ae">9.5.4. Runtime debugging</a></li>
+<li><a href="#orgdb43f8c">9.5.5. Breakpoints</a></li>
 </ul>
 </li>
-<li><a href="#orga9ae418">13.2. In case of problems</a></li>
 </ul>
 </li>
-<li><a href="#org0cdd86b">14. Projects with Sigma16</a></li>
-<li><a href="#orgb7cb93a">15. About Sigma16</a>
+<li><a href="#orgc238ef7">10. Graphical User Interface</a>
 <ul>
-<li><a href="#orgf9c4b58">15.1. Copyright and license</a></li>
-<li><a href="#org46a0cc2">15.2. Release notes</a></li>
+<li><a href="#org36dd1c3">10.1. Assembler</a></li>
+<li><a href="#org5199d11">10.2. Settings</a></li>
+</ul>
+</li>
+<li><a href="#orgad7e17d">11. Command line tools</a></li>
+<li><a href="#org8600aab">12. FAQ: Frequently Asked Questions</a></li>
+<li><a href="#org77fb3ad">13. Installation</a>
+<ul>
+<li><a href="#org8e3eb0b">13.1. Command line tools</a>
+<ul>
+<li><a href="#org48ce898">13.1.1. node and npm</a></li>
+<li><a href="#orgd6b7212">13.1.2. Configuring the shell</a></li>
+<li><a href="#orgd2ab9ae">13.1.3. Testing the installation</a></li>
+<li><a href="#org8edf6cd">13.1.4. Building Sigma16</a></li>
+<li><a href="#orge0c0698">13.1.5. Files</a></li>
+</ul>
+</li>
+<li><a href="#org4846efb">13.2. In case of problems</a></li>
+</ul>
+</li>
+<li><a href="#orgc1c337e">14. Projects with Sigma16</a></li>
+<li><a href="#org63050b6">15. About Sigma16</a>
+<ul>
+<li><a href="#org25c709e">15.1. Copyright and license</a></li>
+<li><a href="#orgbf6812a">15.2. Release notes</a></li>
 </ul>
 </li>
 </ul>
@@ -642,124 +656,124 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org43df88a">1. Introduction</a>
+<li><a href="#org73be16f">1. Introduction</a>
 <ul>
-<li><a href="#org2d2fd43">1.1. Running Sigma16</a></li>
-<li><a href="#org864a24d">1.2. Browser compatibility</a></li>
-<li><a href="#orgc4cb0f0">1.3. Copyright and license</a></li>
-<li><a href="#orge3500d3">1.4. Organization</a></li>
+<li><a href="#org1859902">1.1. Running Sigma16</a></li>
+<li><a href="#orgd5f3aa4">1.2. Browser compatibility</a></li>
+<li><a href="#orgce9faa9">1.3. Copyright and license</a></li>
+<li><a href="#orga02960d">1.4. Organization</a></li>
 </ul>
 </li>
-<li><a href="#org70ec675">2. Core architecture tutorials</a>
+<li><a href="#org245bff4">2. Core architecture tutorials</a>
 <ul>
-<li><a href="#org7ef3e17">2.1. Hello, world!</a></li>
-<li><a href="#org660f990">2.2. A quick tour</a></li>
-<li><a href="#org0345f43">2.3. Registers, constants, and arithmetic</a></li>
-<li><a href="#org68bd93e">2.4. Keeping variables in memory</a></li>
-<li><a href="#orgfd1e741">2.5. Assembly language</a></li>
-<li><a href="#orgd01ec42">2.6. The Editor</a></li>
-<li><a href="#orgfddafc1">2.7. Jumps and conditionals</a></li>
-<li><a href="#orgab93685">2.8. Loops</a></li>
-<li><a href="#org577819f">2.9. Machine language</a></li>
-<li><a href="#orgfabc0fe">2.10. A strange program</a></li>
-<li><a href="#org2f01348">2.11. Breakpoints</a></li>
-<li><a href="#org31b3ecb">2.12. Review of Core instructions</a></li>
+<li><a href="#org06a9860">2.1. Hello, world!</a></li>
+<li><a href="#orgaa09a06">2.2. A quick tour</a></li>
+<li><a href="#orga48aade">2.3. Registers, constants, and arithmetic</a></li>
+<li><a href="#org80c1fa3">2.4. Keeping variables in memory</a></li>
+<li><a href="#org04fd7a9">2.5. Assembly language</a></li>
+<li><a href="#orgaad7213">2.6. The Editor</a></li>
+<li><a href="#org4a597ea">2.7. Jumps and conditionals</a></li>
+<li><a href="#orgb23ae40">2.8. Loops</a></li>
+<li><a href="#orgddc7e89">2.9. Machine language</a></li>
+<li><a href="#org4f72811">2.10. A strange program</a></li>
+<li><a href="#org71268e9">2.11. Breakpoints</a></li>
+<li><a href="#org87b043c">2.12. Review of Core instructions</a></li>
 </ul>
 </li>
-<li><a href="#org485a61b">3. Standard architecture tutorials</a>
+<li><a href="#orgf5f6b75">3. Standard architecture tutorials</a>
 <ul>
-<li><a href="#org1cfa531">3.1. Common logic operations</a></li>
-<li><a href="#orga8b1476">3.2. Bit manipulation</a></li>
-<li><a href="#org0327423">3.3. Saving and restoring contiguous registers</a></li>
-<li><a href="#org72a73db">3.4. Defining symbols with equ</a></li>
-<li><a href="#org7387a8d">3.5. Some notations for convenience</a></li>
-<li><a href="#org8e50872">3.6. Modules and linking</a></li>
+<li><a href="#org9925865">3.1. Common logic operations</a></li>
+<li><a href="#org208e832">3.2. Bit manipulation</a></li>
+<li><a href="#org692aa3e">3.3. Saving and restoring contiguous registers</a></li>
+<li><a href="#org070650c">3.4. Defining symbols with equ</a></li>
+<li><a href="#orgc560599">3.5. Some notations for convenience</a></li>
+<li><a href="#org42e9312">3.6. Modules and linking</a></li>
 </ul>
 </li>
-<li><a href="#org2e1f8e9">4. The Sigma16 processor architecture</a>
+<li><a href="#orgbc679b8">4. The Sigma16 processor architecture</a>
 <ul>
-<li><a href="#org87c127c">4.1. System control registers</a></li>
-<li><a href="#org6834c59">4.2. Implementations</a></li>
-<li><a href="#org39c97ca">4.3. Subsystems</a></li>
-<li><a href="#org8c4ec74">4.4. Words</a></li>
-<li><a href="#org2b72e4f">4.5. Memory</a></li>
-<li><a href="#orgfe98209">4.6. Registers</a></li>
-<li><a href="#org8c2e0aa">4.7. Interrupts</a></li>
-<li><a href="#orgf145b23">4.8. Memory management registers</a></li>
+<li><a href="#org416aa9d">4.1. System control registers</a></li>
+<li><a href="#org894ac33">4.2. Implementations</a></li>
+<li><a href="#org606d787">4.3. Subsystems</a></li>
+<li><a href="#org82ca418">4.4. Words</a></li>
+<li><a href="#orgfe7158b">4.5. Memory</a></li>
+<li><a href="#org65499b0">4.6. Registers</a></li>
+<li><a href="#orgbcdea19">4.7. Interrupts</a></li>
+<li><a href="#org7d457e4">4.8. Memory management registers</a></li>
 </ul>
 </li>
-<li><a href="#org72d70fc">5. Sigma16 Instruction set</a>
+<li><a href="#org9e56934">5. Sigma16 Instruction set</a>
 <ul>
-<li><a href="#org260a5a7">5.1. Instruction representation</a></li>
-<li><a href="#orgb0f2364">5.2. Arithmetic</a></li>
-<li><a href="#org28d10a5">5.3. Accessing memory</a></li>
-<li><a href="#orgcdf1a24">5.4. Control flow</a></li>
-<li><a href="#org4bdb3e8">5.5. Logic</a></li>
-<li><a href="#org9b1c8c6">5.6. Operations on bits</a></li>
-<li><a href="#org4f0b91f">5.7. System control</a></li>
+<li><a href="#org834558e">5.1. Instruction representation</a></li>
+<li><a href="#orgf1dfdbe">5.2. Arithmetic</a></li>
+<li><a href="#orgea02858">5.3. Accessing memory</a></li>
+<li><a href="#org1d897b1">5.4. Control flow</a></li>
+<li><a href="#org879a599">5.5. Logic</a></li>
+<li><a href="#org6b2a454">5.6. Operations on bits</a></li>
+<li><a href="#orgda9cd35">5.7. System control</a></li>
 </ul>
 </li>
-<li><a href="#orgc7f5f9f">6. Instruction reference tables</a>
+<li><a href="#orgdc51584">6. Instruction reference tables</a>
 <ul>
-<li><a href="#org0a79b1d">6.1. RRR instruction reference</a></li>
-<li><a href="#orgd7625e8">6.2. RX instruction reference</a></li>
-<li><a href="#org85c3c01">6.3. EXP instructions</a></li>
-<li><a href="#org58b1103">6.4. Pseudoinstructions</a></li>
+<li><a href="#org859f7b6">6.1. RRR instruction reference</a></li>
+<li><a href="#org9e8d669">6.2. RX instruction reference</a></li>
+<li><a href="#orgb910db5">6.3. EXP instructions</a></li>
+<li><a href="#orgcdc90e0">6.4. Pseudoinstructions</a></li>
 </ul>
 </li>
-<li><a href="#org5a67884">7. Assembly language</a>
+<li><a href="#orgd24792a">7. Assembly language</a>
 <ul>
-<li><a href="#org86f26a0">7.1. Assembly language statement format</a></li>
-<li><a href="#org6dcfe78">7.2. Programs, modules, and files</a></li>
-<li><a href="#orgf5fc8d1">7.3. Fixed and relocatable values</a></li>
-<li><a href="#orgb8a6557">7.4. Code generators</a></li>
-<li><a href="#orgbdb1952">7.5. Directive</a></li>
-<li><a href="#org1828b5e">7.6. Assembly listing</a></li>
+<li><a href="#org42cf29b">7.1. Assembly language statement format</a></li>
+<li><a href="#org67c91b6">7.2. Programs, modules, and files</a></li>
+<li><a href="#orgd4f20e8">7.3. Fixed and relocatable values</a></li>
+<li><a href="#org7805a6f">7.4. Code generators</a></li>
+<li><a href="#org8a53526">7.5. Directive</a></li>
+<li><a href="#org3b3cfee">7.6. Assembly listing</a></li>
 </ul>
 </li>
-<li><a href="#org03f5442">8. Object code and linker</a>
+<li><a href="#org48ef0e3">8. Object code and linker</a>
 <ul>
-<li><a href="#orga5b623d">8.1. Object language</a></li>
-<li><a href="#org8bd7654">8.2. Module metadata</a></li>
-<li><a href="#orge9bb0af">8.3. Linker</a></li>
-<li><a href="#orgc76679f">8.4. Booter</a></li>
+<li><a href="#orga58665c">8.1. Object language</a></li>
+<li><a href="#org6c0f94a">8.2. Module metadata</a></li>
+<li><a href="#org2c0157a">8.3. Linker</a></li>
+<li><a href="#org8a8f715">8.4. Booter</a></li>
 </ul>
 </li>
-<li><a href="#orgacb5946">9. Programming</a>
+<li><a href="#org9a4fa84">9. Programming</a>
 <ul>
-<li><a href="#orgfd24fec">9.1. Structure of a program</a></li>
-<li><a href="#orgc267940">9.2. How to perform commmon tasks</a></li>
-<li><a href="#orga360fd4">9.3. Compilation</a></li>
-<li><a href="#orgcf56862">9.4. Errors: avoiding, finding, and fixing</a></li>
-<li><a href="#org59e79de">9.5. Procedure call and return</a></li>
+<li><a href="#orgdb892f7">9.1. Structure of a program</a></li>
+<li><a href="#org33cb138">9.2. How to perform commmon tasks</a></li>
+<li><a href="#org1495110">9.3. Compilation</a></li>
+<li><a href="#orgfff16f7">9.4. Errors: avoiding, finding, and fixing</a></li>
+<li><a href="#org3505d4b">9.5. Procedure call and return</a></li>
 </ul>
 </li>
-<li><a href="#org1f3d140">10. Graphical User Interface</a>
+<li><a href="#orgc238ef7">10. Graphical User Interface</a>
 <ul>
-<li><a href="#org5b3ddd8">10.1. Assembler</a></li>
-<li><a href="#org3423c92">10.2. Settings</a></li>
+<li><a href="#org36dd1c3">10.1. Assembler</a></li>
+<li><a href="#org5199d11">10.2. Settings</a></li>
 </ul>
 </li>
-<li><a href="#orgab60d61">11. Command line tools</a></li>
-<li><a href="#orge004847">12. FAQ: Frequently Asked Questions</a></li>
-<li><a href="#orgbaa3b4e">13. Installation</a>
+<li><a href="#orgad7e17d">11. Command line tools</a></li>
+<li><a href="#org8600aab">12. FAQ: Frequently Asked Questions</a></li>
+<li><a href="#org77fb3ad">13. Installation</a>
 <ul>
-<li><a href="#org6f25252">13.1. Command line tools</a></li>
-<li><a href="#orga9ae418">13.2. In case of problems</a></li>
+<li><a href="#org8e3eb0b">13.1. Command line tools</a></li>
+<li><a href="#org4846efb">13.2. In case of problems</a></li>
 </ul>
 </li>
-<li><a href="#org0cdd86b">14. Projects with Sigma16</a></li>
-<li><a href="#orgb7cb93a">15. About Sigma16</a>
+<li><a href="#orgc1c337e">14. Projects with Sigma16</a></li>
+<li><a href="#org63050b6">15. About Sigma16</a>
 <ul>
-<li><a href="#orgf9c4b58">15.1. Copyright and license</a></li>
-<li><a href="#org46a0cc2">15.2. Release notes</a></li>
+<li><a href="#org25c709e">15.1. Copyright and license</a></li>
+<li><a href="#orgbf6812a">15.2. Release notes</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org43df88a" class="outline-2">
-<h2 id="org43df88a"><span class="section-number-2">1.</span> Introduction</h2>
+<div id="outline-container-org73be16f" class="outline-2">
+<h2 id="org73be16f"><span class="section-number-2">1.</span> Introduction</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 601
@@ -775,8 +789,8 @@ collection of examples, an integrated development environment
 tutorials.
 </p>
 </div>
-<div id="outline-container-org2d2fd43" class="outline-3">
-<h3 id="org2d2fd43"><span class="section-number-3">1.1.</span> Running Sigma16</h3>
+<div id="outline-container-org1859902" class="outline-3">
+<h3 id="org1859902"><span class="section-number-3">1.1.</span> Running Sigma16</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Sigma16 runs in a web browser: you don't need to download or
@@ -784,7 +798,7 @@ install anything.
 </p>
 
 <div style="overflow-x: auto">
-<div class="majornote" id="org52f003e">
+<div class="majornote" id="orga0cf665">
 <p>
 To run Sigma16, visit the Sigma16 Home Page at<br />
 <a href="https://jtod.github.io/home/Sigma16">https://jtod.github.io/home/Sigma16</a><br />
@@ -810,10 +824,10 @@ This is free software, and the source code is available at<br />
 </p>
 </div>
 </div>
-<div id="outline-container-org864a24d" class="outline-3">
-<h3 id="org864a24d"><span class="section-number-3">1.2.</span> Browser compatibility</h3>
+<div id="outline-container-orgd5f3aa4" class="outline-3">
+<h3 id="orgd5f3aa4"><span class="section-number-3">1.2.</span> Browser compatibility</h3>
 <div class="outline-text-3" id="text-1-2">
-<div class="majornote" id="orgabdf54a">
+<div class="majornote" id="org83278c6">
 <p>
 This version of Sigma16 runs on up-to-date versions of
 browsers based on Chromium, including Opera, Chrome, Edge,
@@ -824,8 +838,8 @@ Firefox.
 </div>
 </div>
 </div>
-<div id="outline-container-orgc4cb0f0" class="outline-3">
-<h3 id="orgc4cb0f0"><span class="section-number-3">1.3.</span> Copyright and license</h3>
+<div id="outline-container-orgce9faa9" class="outline-3">
+<h3 id="orgce9faa9"><span class="section-number-3">1.3.</span> Copyright and license</h3>
 <div class="outline-text-3" id="text-1-3">
 <p>
 The architecture, software tools, and documentation were designed,
@@ -857,8 +871,8 @@ Public License along with Sigma16.  If not, see
 </p>
 </div>
 </div>
-<div id="outline-container-orge3500d3" class="outline-3">
-<h3 id="orge3500d3"><span class="section-number-3">1.4.</span> Organization</h3>
+<div id="outline-container-orga02960d" class="outline-3">
+<h3 id="orga02960d"><span class="section-number-3">1.4.</span> Organization</h3>
 <div class="outline-text-3" id="text-1-4">
 <p>
 The architecture is organized into subsets to make it easier
@@ -900,8 +914,8 @@ complexity.
 </div>
 </div>
 </div>
-<div id="outline-container-org70ec675" class="outline-2">
-<h2 id="org70ec675"><span class="section-number-2">2.</span> Core architecture tutorials</h2>
+<div id="outline-container-org245bff4" class="outline-2">
+<h2 id="org245bff4"><span class="section-number-2">2.</span> Core architecture tutorials</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The following short tutorials introduce the system; full
@@ -910,8 +924,8 @@ visible in the right panel while following along with the
 examples in the main panel.
 </p>
 </div>
-<div id="outline-container-org7ef3e17" class="outline-3">
-<h3 id="org7ef3e17"><span class="section-number-3">2.1.</span> Hello, world!</h3>
+<div id="outline-container-org06a9860" class="outline-3">
+<h3 id="org06a9860"><span class="section-number-3">2.1.</span> Hello, world!</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 Let's begin by running a simple example program.  For now, we
@@ -1020,8 +1034,8 @@ be lost and asking you to confirm.
 </p>
 </div>
 </div>
-<div id="outline-container-org660f990" class="outline-3">
-<h3 id="org660f990"><span class="section-number-3">2.2.</span> A quick tour</h3>
+<div id="outline-container-orgaa09a06" class="outline-3">
+<h3 id="orgaa09a06"><span class="section-number-3">2.2.</span> A quick tour</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 This tutorial introduces the main components of the
@@ -1107,8 +1121,8 @@ working area.  It is a toggle that changes to <b>Show User Guide</b>.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org0345f43" class="outline-3">
-<h3 id="org0345f43"><span class="section-number-3">2.3.</span> Registers, constants, and arithmetic</h3>
+<div id="outline-container-orga48aade" class="outline-3">
+<h3 id="orga48aade"><span class="section-number-3">2.3.</span> Registers, constants, and arithmetic</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 Programs do most of their work using the <b>register file</b>, which is
@@ -1406,8 +1420,8 @@ Here is a complete program named ConstArith.  It consists of
 </pre>
 </div>
 </div>
-<div id="outline-container-orgda8f0de" class="outline-4">
-<h4 id="orgda8f0de"><span class="section-number-4">2.3.1.</span> Running an example program</h4>
+<div id="outline-container-org3d44f45" class="outline-4">
+<h4 id="org3d44f45"><span class="section-number-4">2.3.1.</span> Running an example program</h4>
 <div class="outline-text-4" id="text-2-3-1">
 <p>
 You can go to the Editor, and type it in (or copy and paste it
@@ -1524,8 +1538,8 @@ The meaning is <b>R<sub>d</sub> := R<sub>a</sub> op R<sub>b</sub></b>, and the f
 </div>
 </div>
 </div>
-<div id="outline-container-org68bd93e" class="outline-3">
-<h3 id="org68bd93e"><span class="section-number-3">2.4.</span> Keeping variables in memory</h3>
+<div id="outline-container-org80c1fa3" class="outline-3">
+<h3 id="org80c1fa3"><span class="section-number-3">2.4.</span> Keeping variables in memory</h3>
 <div class="outline-text-3" id="text-2-4">
 <p>
 So far we have used registers in the register file to hold
@@ -1573,8 +1587,8 @@ This allows you to refer to a variable by a name (x, sum, count)
 rather than an address (003c, 0104, 00d7).
 </p>
 </div>
-<div id="outline-container-orgaf2f819" class="outline-4">
-<h4 id="orgaf2f819"><span class="section-number-4">2.4.1.</span> load and store</h4>
+<div id="outline-container-orgdaf5f5c" class="outline-4">
+<h4 id="orgdaf5f5c"><span class="section-number-4">2.4.1.</span> load and store</h4>
 <div class="outline-text-4" id="text-2-4-1">
 <p>
 Since we need a lot of variables, they need to be kept in memory.
@@ -1632,8 +1646,8 @@ Solution:
 </div>
 </div>
 </div>
-<div id="outline-container-org237682c" class="outline-4">
-<h4 id="org237682c"><span class="section-number-4">2.4.2.</span> The data statement</h4>
+<div id="outline-container-org370ca93" class="outline-4">
+<h4 id="org370ca93"><span class="section-number-4">2.4.2.</span> The data statement</h4>
 <div class="outline-text-4" id="text-2-4-2">
 <p>
 The variables used in a program need to be defined and given an
@@ -1739,8 +1753,8 @@ just one memory.
 </p>
 </div>
 </div>
-<div id="outline-container-orgbff557d" class="outline-4">
-<h4 id="orgbff557d"><span class="section-number-4">2.4.3.</span> Relationship between arrays, registers, memory</h4>
+<div id="outline-container-orgc60c54c" class="outline-4">
+<h4 id="orgc60c54c"><span class="section-number-4">2.4.3.</span> Relationship between arrays, registers, memory</h4>
 <div class="outline-text-4" id="text-2-4-3">
 <p>
 The register file and the memory are similar in many ways,
@@ -1852,8 +1866,8 @@ and forth between registers and memory.
 </div>
 </div>
 </div>
-<div id="outline-container-orgfd1e741" class="outline-3">
-<h3 id="orgfd1e741"><span class="section-number-3">2.5.</span> Assembly language</h3>
+<div id="outline-container-org04fd7a9" class="outline-3">
+<h3 id="org04fd7a9"><span class="section-number-3">2.5.</span> Assembly language</h3>
 <div class="outline-text-3" id="text-2-5">
 <p>
 The programs we have seen so far are written in <b>assembly
@@ -2151,8 +2165,8 @@ different results as the program structure has changed.
 </p>
 </div>
 </div>
-<div id="outline-container-orgd01ec42" class="outline-3">
-<h3 id="orgd01ec42"><span class="section-number-3">2.6.</span> The Editor</h3>
+<div id="outline-container-orgaad7213" class="outline-3">
+<h3 id="orgaad7213"><span class="section-number-3">2.6.</span> The Editor</h3>
 <div class="outline-text-3" id="text-2-6">
 <p>
 To run an assembly language program, you first need to put it
@@ -2249,8 +2263,8 @@ get bad characters, the assembler will give an error message.
 </p>
 </div>
 </div>
-<div id="outline-container-orgfddafc1" class="outline-3">
-<h3 id="orgfddafc1"><span class="section-number-3">2.7.</span> Jumps and conditionals</h3>
+<div id="outline-container-org4a597ea" class="outline-3">
+<h3 id="org4a597ea"><span class="section-number-3">2.7.</span> Jumps and conditionals</h3>
 <div class="outline-text-3" id="text-2-7">
 <p>
 Conditionals allow a program to decide which statements to
@@ -2540,8 +2554,8 @@ L3: S3
 </div>
 </div>
 </div>
-<div id="outline-container-orgab93685" class="outline-3">
-<h3 id="orgab93685"><span class="section-number-3">2.8.</span> Loops</h3>
+<div id="outline-container-orgb23ae40" class="outline-3">
+<h3 id="orgb23ae40"><span class="section-number-3">2.8.</span> Loops</h3>
 <div class="outline-text-3" id="text-2-8">
 <p>
 Loops are implemented using compilation patterns based on
@@ -2688,8 +2702,8 @@ difficult to get the program to work.
 </p>
 </div>
 </div>
-<div id="outline-container-org577819f" class="outline-3">
-<h3 id="org577819f"><span class="section-number-3">2.9.</span> Machine language</h3>
+<div id="outline-container-orgddc7e89" class="outline-3">
+<h3 id="orgddc7e89"><span class="section-number-3">2.9.</span> Machine language</h3>
 <div class="outline-text-3" id="text-2-9">
 <p>
 The bits representing an instruction (written in hex) (e.g
@@ -2745,8 +2759,8 @@ is a string of bits).
 <li>An RX instruction is represented in two words.</li>
 </ul>
 </div>
-<div id="outline-container-org0c0064e" class="outline-4">
-<h4 id="org0c0064e"><span class="section-number-4">2.9.1.</span> RRR instructions</h4>
+<div id="outline-container-orga91b453" class="outline-4">
+<h4 id="orga91b453"><span class="section-number-4">2.9.1.</span> RRR instructions</h4>
 <div class="outline-text-4" id="text-2-9-1">
 <p>
 Every RRR instruction is represented in one word (16 bits),
@@ -2863,8 +2877,8 @@ exactly the same.
 </p>
 </div>
 </div>
-<div id="outline-container-orgcb749a9" class="outline-4">
-<h4 id="orgcb749a9"><span class="section-number-4">2.9.2.</span> RX instructions</h4>
+<div id="outline-container-org0d200d2" class="outline-4">
+<h4 id="org0d200d2"><span class="section-number-4">2.9.2.</span> RX instructions</h4>
 <div class="outline-text-4" id="text-2-9-2">
 <p>
 We have seen several RX instructions so far:
@@ -3022,8 +3036,8 @@ This is called a "don't care" operand.
 </p>
 </div>
 </div>
-<div id="outline-container-org90d7f04" class="outline-4">
-<h4 id="org90d7f04"><span class="section-number-4">2.9.3.</span> Pseudoinstructions</h4>
+<div id="outline-container-org6777469" class="outline-4">
+<h4 id="org6777469"><span class="section-number-4">2.9.3.</span> Pseudoinstructions</h4>
 <div class="outline-text-4" id="text-2-9-3">
 <p>
 We have seen conditional jump instructions like <b>jumplt
@@ -3060,8 +3074,8 @@ integer comparison:
 </div>
 </div>
 </div>
-<div id="outline-container-orgfabc0fe" class="outline-3">
-<h3 id="orgfabc0fe"><span class="section-number-3">2.10.</span> A strange program</h3>
+<div id="outline-container-org4f72811" class="outline-3">
+<h3 id="org4f72811"><span class="section-number-3">2.10.</span> A strange program</h3>
 <div class="outline-text-3" id="text-2-10">
 <p>
 Consider "Program Strange" below.  You can find the program
@@ -3090,8 +3104,8 @@ solution is given below, but please try first to work it out for
 yourself.
 </p>
 </div>
-<div id="outline-container-orgd2e179b" class="outline-4">
-<h4 id="orgd2e179b"><span class="section-number-4">2.10.1.</span> The problem</h4>
+<div id="outline-container-orga27ff6f" class="outline-4">
+<h4 id="orga27ff6f"><span class="section-number-4">2.10.1.</span> The problem</h4>
 <div class="outline-text-4" id="text-2-10-1">
 <p>
 Run the program with several different initial values of the
@@ -3147,8 +3161,8 @@ y       data   0
 </div>
 </div>
 </div>
-<div id="outline-container-org4fc6c6c" class="outline-4">
-<h4 id="org4fc6c6c"><span class="section-number-4">2.10.2.</span> Solution</h4>
+<div id="outline-container-org714fe46" class="outline-4">
+<h4 id="org714fe46"><span class="section-number-4">2.10.2.</span> Solution</h4>
 <div class="outline-text-4" id="text-2-10-2">
 <p>
 It's best to try answering the questions on your own first,
@@ -3293,7 +3307,7 @@ increased reliability and security.
 </p>
 
 <p>
-<a id="org0d22d28"></a>
+<a id="org2816188"></a>
 Some computers have a facility that allows you to gain the
 power of self modifying code without actually modifying the
 code in memory.  The idea is to have an instruction <b>execute
@@ -3310,8 +3324,8 @@ provide it.
 </div>
 </div>
 </div>
-<div id="outline-container-org2f01348" class="outline-3">
-<h3 id="org2f01348"><span class="section-number-3">2.11.</span> Breakpoints</h3>
+<div id="outline-container-org71268e9" class="outline-3">
+<h3 id="org71268e9"><span class="section-number-3">2.11.</span> Breakpoints</h3>
 <div class="outline-text-3" id="text-2-11">
 <p>
 When you are testing or debugging a program, you may need to
@@ -3360,8 +3374,8 @@ after execution has already started, then an external break
 is better.
 </p>
 </div>
-<div id="outline-container-orga7f90c3" class="outline-4">
-<h4 id="orga7f90c3"><span class="section-number-4">2.11.1.</span> Trap break</h4>
+<div id="outline-container-orgeaec8a5" class="outline-4">
+<h4 id="orgeaec8a5"><span class="section-number-4">2.11.1.</span> Trap break</h4>
 <div class="outline-text-4" id="text-2-11-1">
 <p>
 A trap break is a trap instruction whose first operand
@@ -3427,8 +3441,8 @@ see Examples / Core / Testing / Looper.
 </p>
 </div>
 </div>
-<div id="outline-container-org80f5015" class="outline-4">
-<h4 id="org80f5015"><span class="section-number-4">2.11.2.</span> External break</h4>
+<div id="outline-container-orgc629ba9" class="outline-4">
+<h4 id="orgc629ba9"><span class="section-number-4">2.11.2.</span> External break</h4>
 <div class="outline-text-4" id="text-2-11-2">
 <p>
 An external break tells the emulator to perform a breakpoint
@@ -3470,8 +3484,8 @@ open the breakpoint popup again and click Disable.
 </div>
 </div>
 </div>
-<div id="outline-container-org31b3ecb" class="outline-3">
-<h3 id="org31b3ecb"><span class="section-number-3">2.12.</span> Review of Core instructions</h3>
+<div id="outline-container-org87b043c" class="outline-3">
+<h3 id="org87b043c"><span class="section-number-3">2.12.</span> Review of Core instructions</h3>
 <div class="outline-text-3" id="text-2-12">
 <div style="overflow-x: auto">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
@@ -3621,8 +3635,8 @@ open the breakpoint popup again and click Disable.
 </div>
 </div>
 </div>
-<div id="outline-container-org485a61b" class="outline-2">
-<h2 id="org485a61b"><span class="section-number-2">3.</span> Standard architecture tutorials</h2>
+<div id="outline-container-orgf5f6b75" class="outline-2">
+<h2 id="orgf5f6b75"><span class="section-number-2">3.</span> Standard architecture tutorials</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 The standard architecture provides additional instructions that
@@ -3640,8 +3654,8 @@ modules, linking, and relocation.
 under development and may be changed in future versions.</i>
 </p>
 </div>
-<div id="outline-container-org1cfa531" class="outline-3">
-<h3 id="org1cfa531"><span class="section-number-3">3.1.</span> Common logic operations</h3>
+<div id="outline-container-org9925865" class="outline-3">
+<h3 id="org9925865"><span class="section-number-3">3.1.</span> Common logic operations</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 The Sigma16 architecture provides two general logic
@@ -3661,8 +3675,8 @@ pseudoinstruction, the assembler generates an equivalent
 logicf or logicb instruction.
 </p>
 </div>
-<div id="outline-container-orga22ba3f" class="outline-4">
-<h4 id="orga22ba3f"><span class="section-number-4">3.1.1.</span> Word logic</h4>
+<div id="outline-container-org8720d46" class="outline-4">
+<h4 id="org8720d46"><span class="section-number-4">3.1.1.</span> Word logic</h4>
 <div class="outline-text-4" id="text-3-1-1">
 <p>
 Word logic operations are "bitwise": bit \(i\) of the result
@@ -3716,15 +3730,15 @@ xorw  R1,R2          ; R1 := f000
 </div>
 </div>
 </div>
-<div id="outline-container-org49a9c53" class="outline-4">
-<h4 id="org49a9c53"><span class="section-number-4">3.1.2.</span> Bit logic</h4>
+<div id="outline-container-org2257978" class="outline-4">
+<h4 id="org2257978"><span class="section-number-4">3.1.2.</span> Bit logic</h4>
 <div class="outline-text-4" id="text-3-1-2">
 </div>
-<div id="outline-container-org42202f0" class="outline-5">
-<h5 id="org42202f0"><span class="section-number-5">3.1.2.1.</span> Bit logic</h5>
+<div id="outline-container-orgd312788" class="outline-5">
+<h5 id="orgd312788"><span class="section-number-5">3.1.2.1.</span> Bit logic</h5>
 <div class="outline-text-5" id="text-3-1-2-1">
 <p>
-<a href="#org10a437b">logicb</a>
+<a href="#org4302a39">logicb</a>
 </p>
 
 <p>
@@ -3750,8 +3764,8 @@ R1.3.  Here are some examples:
 </div>
 </div>
 </div>
-<div id="outline-container-orga8b1476" class="outline-3">
-<h3 id="orga8b1476"><span class="section-number-3">3.2.</span> Bit manipulation</h3>
+<div id="outline-container-org208e832" class="outline-3">
+<h3 id="org208e832"><span class="section-number-3">3.2.</span> Bit manipulation</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 There are several instructions that treat a word as just a
@@ -3760,8 +3774,8 @@ individual bits in a word, some operate on fields within a
 word, and some operate on the entire word.
 </p>
 </div>
-<div id="outline-container-org0a4305b" class="outline-4">
-<h4 id="org0a4305b"><span class="section-number-4">3.2.1.</span> Accessing individual bits</h4>
+<div id="outline-container-org33c4ce6" class="outline-4">
+<h4 id="org33c4ce6"><span class="section-number-4">3.2.1.</span> Accessing individual bits</h4>
 <div class="outline-text-4" id="text-3-2-1">
 <p>
 You can set an individual bit in a register at a specified
@@ -3790,12 +3804,12 @@ setb    R4,6          ; R4 := 0040  (R4.6 := 1)
 </div>
 </div>
 </div>
-<div id="outline-container-org3fc21f3" class="outline-4">
-<h4 id="org3fc21f3"><span class="section-number-4">3.2.2.</span> Shifting</h4>
+<div id="outline-container-org60e6cf4" class="outline-4">
+<h4 id="org60e6cf4"><span class="section-number-4">3.2.2.</span> Shifting</h4>
 <div class="outline-text-4" id="text-3-2-2">
 <p>
 There are two shift instructions:
-<a href="#org79a8630">shiftl</a> and <a href="#orgf4a85f9">shiftr</a>.
+<a href="#orgf277359">shiftl</a> and <a href="#org1ef38b7">shiftr</a>.
 They shift the word in Re
 by f bits (to left or right) and place the result into Rd.
 These are logical shifts: the bits that are shifted out are
@@ -3823,8 +3837,8 @@ shiftr R7,R7,11  ; R7 = 0001   0000 0000 0000 0001
 </div>
 </div>
 </div>
-<div id="outline-container-orgaf79224" class="outline-4">
-<h4 id="orgaf79224"><span class="section-number-4">3.2.3.</span> Extracting fields</h4>
+<div id="outline-container-orgdd0cf80" class="outline-4">
+<h4 id="orgdd0cf80"><span class="section-number-4">3.2.3.</span> Extracting fields</h4>
 <div class="outline-text-4" id="text-3-2-3">
 <p>
 A common situation, especially in systems programming, is
@@ -3848,7 +3862,7 @@ of many systems programs.
 
 
 <p>
-Sigma16 provides an instruction <a href="#orgb1e43a2">extract</a> which solves this
+Sigma16 provides an instruction <a href="#org3c3c527">extract</a> which solves this
 problem with just one instruction.  It allows you to extract
 an arbitrary field from a register and put it into an
 arbitrary location in another register.
@@ -3892,7 +3906,7 @@ This instruction is equivalent to the following (although it
 is just one instruction, not four instructions):
 </p>
 
-<pre class="example" id="org04573e0">
+<pre class="example" id="orgc6844b0">
 R2.8  :=  R1.4
 R2.9  :=  R1.5
 R2.10 :=  R1.6
@@ -3900,7 +3914,7 @@ R2.11 :=  R1.7
 </pre>
 
 <p>
-The <a href="#orgb1e43a2">extract</a> instruction modifies only the specified bits in
+The <a href="#org3c3c527">extract</a> instruction modifies only the specified bits in
 the destination register; the other bits remain unchanged.
 Here is an example:
 </p>
@@ -3914,10 +3928,10 @@ extract  R2,R1,8,4,7   ; R2 = 0f00  R2.8:11 := R1.4:7
 </div>
 </div>
 </div>
-<div id="outline-container-org0327423" class="outline-3">
-<h3 id="org0327423"><span class="section-number-3">3.3.</span> Saving and restoring contiguous registers</h3>
+<div id="outline-container-org692aa3e" class="outline-3">
+<h3 id="org692aa3e"><span class="section-number-3">3.3.</span> Saving and restoring contiguous registers</h3>
 <div class="outline-text-3" id="text-3-3">
-<pre class="example" id="org14e9fac">
+<pre class="example" id="orgbc205e5">
 Testing aardvark
 </pre>
 
@@ -3990,10 +4004,10 @@ match each other.
 </p>
 </div>
 </div>
-<div id="outline-container-org72a73db" class="outline-3">
-<h3 id="org72a73db"><span class="section-number-3">3.4.</span> Defining symbols with equ</h3>
+<div id="outline-container-org070650c" class="outline-3">
+<h3 id="org070650c"><span class="section-number-3">3.4.</span> Defining symbols with equ</h3>
 <div class="outline-text-3" id="text-3-4">
-<pre class="example" id="orgd14ffb3">
+<pre class="example" id="orgf9eb9b6">
 Testing aardvark
 </pre>
 
@@ -4101,10 +4115,10 @@ register, use lea:
 </div>
 </div>
 </div>
-<div id="outline-container-org7387a8d" class="outline-3">
-<h3 id="org7387a8d"><span class="section-number-3">3.5.</span> Some notations for convenience</h3>
+<div id="outline-container-orgc560599" class="outline-3">
+<h3 id="orgc560599"><span class="section-number-3">3.5.</span> Some notations for convenience</h3>
 <div class="outline-text-3" id="text-3-5">
-<pre class="example" id="org6e525bb">
+<pre class="example" id="orge22e90e">
 Testing aardvark
 </pre>
 
@@ -4115,8 +4129,8 @@ programs.  But when you're starting out, it's better not to
 use these techniques.
 </p>
 </div>
-<div id="outline-container-org53a69ef" class="outline-4">
-<h4 id="org53a69ef"><span class="section-number-4">3.5.1.</span> ; before comment is optional if operand field exists</h4>
+<div id="outline-container-org93da19b" class="outline-4">
+<h4 id="org93da19b"><span class="section-number-4">3.5.1.</span> ; before comment is optional if operand field exists</h4>
 <div class="outline-text-4" id="text-3-5-1">
 <p>
 It isn't required to have a semicolon ; before every comment.
@@ -4143,13 +4157,13 @@ comment, even where it wouldn't be required.
 </p>
 
 
-<pre class="example" id="org8002cc6">
+<pre class="example" id="org5e46294">
 Testing aardvark
 </pre>
 </div>
 </div>
-<div id="outline-container-orge13df5b" class="outline-4">
-<h4 id="orge13df5b"><span class="section-number-4">3.5.2.</span> [R0] is assumed if it's omitted</h4>
+<div id="outline-container-org95d871d" class="outline-4">
+<h4 id="org95d871d"><span class="section-number-4">3.5.2.</span> [R0] is assumed if it's omitted</h4>
 <div class="outline-text-4" id="text-3-5-2">
 <p>
 In an RX instruction, if you omit the [Reg] after the
@@ -4180,8 +4194,8 @@ exactly the same way.  These are also equivalent:
 </div>
 </div>
 </div>
-<div id="outline-container-org8e50872" class="outline-3">
-<h3 id="org8e50872"><span class="section-number-3">3.6.</span> Modules and linking</h3>
+<div id="outline-container-org42e9312" class="outline-3">
+<h3 id="org42e9312"><span class="section-number-3">3.6.</span> Modules and linking</h3>
 <div class="outline-text-3" id="text-3-6">
 <p>
 A <b>module</b> is a section of a program; it may be the complete
@@ -4203,7 +4217,7 @@ page.
 </p>
 
 
-<pre class="example" id="orgee08195">
+<pre class="example" id="org218931b">
 Testing aardvark
 </pre>
 
@@ -4259,7 +4273,7 @@ the Select buttons in the Modules page.
 </p>
 
 
-<pre class="example" id="org658e988">
+<pre class="example" id="orgb143ee5">
 Testing aardvark
 </pre>
 
@@ -4286,8 +4300,8 @@ chooser dialogue box again.
 </div>
 </div>
 </div>
-<div id="outline-container-org2e1f8e9" class="outline-2">
-<h2 id="org2e1f8e9"><span class="section-number-2">4.</span> The Sigma16 processor architecture</h2>
+<div id="outline-container-orgbc679b8" class="outline-2">
+<h2 id="orgbc679b8"><span class="section-number-2">4.</span> The Sigma16 processor architecture</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Sigma16 contains a set of registers, an arithmetic logic unit
@@ -4297,13 +4311,13 @@ memory, an interrupt system, and an Input/Output controller
 using direct memory access (DMA).
 </p>
 </div>
-<div id="outline-container-org87c127c" class="outline-3">
-<h3 id="org87c127c"><span class="section-number-3">4.1.</span> System control registers</h3>
+<div id="outline-container-org416aa9d" class="outline-3">
+<h3 id="org416aa9d"><span class="section-number-3">4.1.</span> System control registers</h3>
 </div>
 
 
-<div id="outline-container-org6834c59" class="outline-3">
-<h3 id="org6834c59"><span class="section-number-3">4.2.</span> Implementations</h3>
+<div id="outline-container-org894ac33" class="outline-3">
+<h3 id="org894ac33"><span class="section-number-3">4.2.</span> Implementations</h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 The Sigma16 software application contains a complete
@@ -4331,8 +4345,8 @@ these would be provided by I/O hardware.
 </p>
 </div>
 </div>
-<div id="outline-container-org39c97ca" class="outline-3">
-<h3 id="org39c97ca"><span class="section-number-3">4.3.</span> Subsystems</h3>
+<div id="outline-container-org606d787" class="outline-3">
+<h3 id="org606d787"><span class="section-number-3">4.3.</span> Subsystems</h3>
 <div class="outline-text-3" id="text-4-3">
 <p>
 A <b>register</b> is a digital circuit that can retain one word of
@@ -4377,8 +4391,8 @@ computer and the outside world.
 </p>
 </div>
 </div>
-<div id="outline-container-org8c4ec74" class="outline-3">
-<h3 id="org8c4ec74"><span class="section-number-3">4.4.</span> Words</h3>
+<div id="outline-container-org82ca418" class="outline-3">
+<h3 id="org82ca418"><span class="section-number-3">4.4.</span> Words</h3>
 <div class="outline-text-3" id="text-4-4">
 <p>
 In Sigma16, a <b>word</b> is a sequence of 16 bits.  Occasionally
@@ -4451,8 +4465,8 @@ $ is always required for hex constants in assembly language
 programs.
 </p>
 </div>
-<div id="outline-container-org8495a41" class="outline-4">
-<h4 id="org8495a41"><span class="section-number-4">4.4.1.</span> Bits and fields</h4>
+<div id="outline-container-org2cfeea0" class="outline-4">
+<h4 id="org2cfeea0"><span class="section-number-4">4.4.1.</span> Bits and fields</h4>
 <div class="outline-text-4" id="text-4-4-1">
 <p>
 The bits of a word are indexed from right to left, starting
@@ -4495,8 +4509,8 @@ leftmost bits in the field.
 </p>
 </div>
 </div>
-<div id="outline-container-orgd5b9551" class="outline-4">
-<h4 id="orgd5b9551"><span class="section-number-4">4.4.2.</span> Natural numbers</h4>
+<div id="outline-container-orgaff0a3c" class="outline-4">
+<h4 id="orgaff0a3c"><span class="section-number-4">4.4.2.</span> Natural numbers</h4>
 <div class="outline-text-4" id="text-4-4-2">
 <p>
 The natural numbers are \(0, 1, 2, \ldots\), so all natural
@@ -4526,8 +4540,8 @@ arithmetic is performed in binary.
 </p>
 </div>
 </div>
-<div id="outline-container-orga4e6e78" class="outline-4">
-<h4 id="orga4e6e78"><span class="section-number-4">4.4.3.</span> Integers</h4>
+<div id="outline-container-org76b8012" class="outline-4">
+<h4 id="org76b8012"><span class="section-number-4">4.4.3.</span> Integers</h4>
 <div class="outline-text-4" id="text-4-4-3">
 <p>
 Integers are represented using two's complement notation.  If
@@ -4555,8 +4569,8 @@ inverting the bits, obtaining 0000 0101.  Adding 1 gives 0000
 </div>
 </div>
 </div>
-<div id="outline-container-org2b72e4f" class="outline-3">
-<h3 id="org2b72e4f"><span class="section-number-3">4.5.</span> Memory</h3>
+<div id="outline-container-orgfe7158b" class="outline-3">
+<h3 id="orgfe7158b"><span class="section-number-3">4.5.</span> Memory</h3>
 <div class="outline-text-3" id="text-4-5">
 <p>
 The memory is a hardware array of words that are accessed by
@@ -4596,7 +4610,7 @@ described later.
 </p>
 
 
-<pre class="example" id="orgeddf44f">
+<pre class="example" id="org849f0b4">
 Testing aardvark
 </pre>
 
@@ -4604,22 +4618,22 @@ Testing aardvark
 ok
 </p>
 
-<pre class="example" id="org971523b">
+<pre class="example" id="org8f95239">
 Testing aardvark
 </pre>
 </div>
 </div>
-<div id="outline-container-orgfe98209" class="outline-3">
-<h3 id="orgfe98209"><span class="section-number-3">4.6.</span> Registers</h3>
+<div id="outline-container-org65499b0" class="outline-3">
+<h3 id="org65499b0"><span class="section-number-3">4.6.</span> Registers</h3>
 <div class="outline-text-3" id="text-4-6">
-<pre class="example" id="org828b9c9">
+<pre class="example" id="orgab0ecae">
 Testing aardvark
 </pre>
 </div>
-<div id="outline-container-org2fe50e4" class="outline-4">
-<h4 id="org2fe50e4"><span class="section-number-4">4.6.1.</span> Register file</h4>
+<div id="outline-container-orgaba37a7" class="outline-4">
+<h4 id="orgaba37a7"><span class="section-number-4">4.6.1.</span> Register file</h4>
 <div class="outline-text-4" id="text-4-6-1">
-<pre class="example" id="org8430d78">
+<pre class="example" id="orgc5dd0b2">
 Testing aardvark
 </pre>
 
@@ -4629,7 +4643,7 @@ macro below doesn't work. bad
 </p>
 
 
-<pre class="example" id="orge99de47">
+<pre class="example" id="org211a4cf">
 Testing aardvark
 </pre>
 
@@ -4806,7 +4820,7 @@ condition is false.  This is equivalent to jumping if the
 "greater than or equal" condition holds.
 </p>
 
-<pre class="example" id="orgf2245f4">
+<pre class="example" id="org49ba6fa">
 Testing aardvark
 </pre>
 
@@ -5123,8 +5137,8 @@ the register containing the divisor before executing the div
 instruction.
 </p>
 </div>
-<div id="outline-container-org49e937c" class="outline-5">
-<h5 id="org49e937c"><span class="section-number-5">4.6.1.1.</span> The ordinary general registers: R1 through R14</h5>
+<div id="outline-container-orgc99afec" class="outline-5">
+<h5 id="orgc99afec"><span class="section-number-5">4.6.1.1.</span> The ordinary general registers: R1 through R14</h5>
 <div class="outline-text-5" id="text-4-6-1-1">
 <p>
 Registers R1 through R14 have no special properties defined
@@ -5144,8 +5158,8 @@ usage conventions.
 </div>
 </div>
 </div>
-<div id="outline-container-orgb8de466" class="outline-4">
-<h4 id="orgb8de466"><span class="section-number-4">4.6.2.</span> Instruction control registers</h4>
+<div id="outline-container-org4145a26" class="outline-4">
+<h4 id="org4145a26"><span class="section-number-4">4.6.2.</span> Instruction control registers</h4>
 <div class="outline-text-4" id="text-4-6-2">
 <p>
 The instruction control registers enable the processor to
@@ -5156,8 +5170,8 @@ execution of the program, and some instructions use them
 directly.
 </p>
 </div>
-<div id="outline-container-orgac01f29" class="outline-5">
-<h5 id="orgac01f29"><span class="section-number-5">4.6.2.1.</span> pc &#x2013; program counter</h5>
+<div id="outline-container-org16fd1e8" class="outline-5">
+<h5 id="org16fd1e8"><span class="section-number-5">4.6.2.1.</span> pc &#x2013; program counter</h5>
 <div class="outline-text-5" id="text-4-6-2-1">
 <p>
 The PC (program counter) register contains the address of the
@@ -5168,8 +5182,8 @@ Sigma16 sticks with standard terminology.
 </p>
 </div>
 </div>
-<div id="outline-container-org678c4cc" class="outline-5">
-<h5 id="org678c4cc"><span class="section-number-5">4.6.2.2.</span> ir &#x2013; instruction register</h5>
+<div id="outline-container-org4275f50" class="outline-5">
+<h5 id="org4275f50"><span class="section-number-5">4.6.2.2.</span> ir &#x2013; instruction register</h5>
 <div class="outline-text-5" id="text-4-6-2-2">
 <p>
 The IR contains the instruction that is currently executing.
@@ -5180,8 +5194,8 @@ register.
 </p>
 </div>
 </div>
-<div id="outline-container-org47f13f2" class="outline-5">
-<h5 id="org47f13f2"><span class="section-number-5">4.6.2.3.</span> adr &#x2013; address register</h5>
+<div id="outline-container-org2b1ce33" class="outline-5">
+<h5 id="org2b1ce33"><span class="section-number-5">4.6.2.3.</span> adr &#x2013; address register</h5>
 <div class="outline-text-5" id="text-4-6-2-3">
 <p>
 If the instruction currently executing is RRR format, the ADR
@@ -5197,8 +5211,8 @@ calculated and replaces the second word of the instruction.
 </p>
 </div>
 </div>
-<div id="outline-container-orgfa91a11" class="outline-5">
-<h5 id="orgfa91a11"><span class="section-number-5">4.6.2.4.</span> status &#x2013; system status register</h5>
+<div id="outline-container-orgea4bf1b" class="outline-5">
+<h5 id="orgea4bf1b"><span class="section-number-5">4.6.2.4.</span> status &#x2013; system status register</h5>
 <div class="outline-text-5" id="text-4-6-2-4">
 <p>
 The status register contains flags that specify the current
@@ -5272,8 +5286,8 @@ requests are ignored.
 </div>
 </div>
 </div>
-<div id="outline-container-org8c2e0aa" class="outline-3">
-<h3 id="org8c2e0aa"><span class="section-number-3">4.7.</span> Interrupts</h3>
+<div id="outline-container-orgbcdea19" class="outline-3">
+<h3 id="orgbcdea19"><span class="section-number-3">4.7.</span> Interrupts</h3>
 <div class="outline-text-3" id="text-4-7">
 <p>
 An interrupt is a jump performed automatically by the machine
@@ -5442,8 +5456,8 @@ for interrupts does not signicantly slow down the processor
 speed.
 </p>
 </div>
-<div id="outline-container-org80be264" class="outline-4">
-<h4 id="org80be264"><span class="section-number-4">4.7.1.</span> mask - interrupt mask register</h4>
+<div id="outline-container-org1193934" class="outline-4">
+<h4 id="org1193934"><span class="section-number-4">4.7.1.</span> mask - interrupt mask register</h4>
 <div class="outline-text-4" id="text-4-7-1">
 <p>
 The mask register specifies which types of interrupt are
@@ -5454,8 +5468,8 @@ type of interrupt will not occur even if it is requested.
 </p>
 </div>
 </div>
-<div id="outline-container-org9160961" class="outline-4">
-<h4 id="org9160961"><span class="section-number-4">4.7.2.</span> request - interrupt request register</h4>
+<div id="outline-container-org2a4f82e" class="outline-4">
+<h4 id="org2a4f82e"><span class="section-number-4">4.7.2.</span> request - interrupt request register</h4>
 <div class="outline-text-4" id="text-4-7-2">
 <p>
 When an interrupt is requested, the corresponding bit is set
@@ -5465,8 +5479,8 @@ the corresponding mask bit is 1.
 </p>
 </div>
 </div>
-<div id="outline-container-org3ca02c8" class="outline-4">
-<h4 id="org3ca02c8"><span class="section-number-4">4.7.3.</span> rstat register</h4>
+<div id="outline-container-orgcb5d567" class="outline-4">
+<h4 id="orgcb5d567"><span class="section-number-4">4.7.3.</span> rstat register</h4>
 <div class="outline-text-4" id="text-4-7-3">
 <p>
 When an interrupt occurs, the value of the status register is
@@ -5474,8 +5488,8 @@ copied into rstat.
 </p>
 </div>
 </div>
-<div id="outline-container-org182901b" class="outline-4">
-<h4 id="org182901b"><span class="section-number-4">4.7.4.</span> rpc register</h4>
+<div id="outline-container-orgef933ae" class="outline-4">
+<h4 id="orgef933ae"><span class="section-number-4">4.7.4.</span> rpc register</h4>
 <div class="outline-text-4" id="text-4-7-4">
 <p>
 When an interrupt occurs, the value of pc is copied into rpc.
@@ -5484,8 +5498,8 @@ the interrupted program.
 </p>
 </div>
 </div>
-<div id="outline-container-org6605676" class="outline-4">
-<h4 id="org6605676"><span class="section-number-4">4.7.5.</span> vect register</h4>
+<div id="outline-container-orgc45a28c" class="outline-4">
+<h4 id="orgc45a28c"><span class="section-number-4">4.7.5.</span> vect register</h4>
 <div class="outline-text-4" id="text-4-7-5">
 <p>
 The interrupt vector register contains the address of a jump
@@ -5494,8 +5508,8 @@ table.  This is an array of jumps to interrupt handlers.
 </div>
 </div>
 </div>
-<div id="outline-container-orgf145b23" class="outline-3">
-<h3 id="orgf145b23"><span class="section-number-3">4.8.</span> Memory management registers</h3>
+<div id="outline-container-org7d457e4" class="outline-3">
+<h3 id="org7d457e4"><span class="section-number-3">4.8.</span> Memory management registers</h3>
 <div class="outline-text-3" id="text-4-8">
 <p>
 (Will be implemented in future version)
@@ -5503,8 +5517,8 @@ table.  This is an array of jumps to interrupt handlers.
 </div>
 </div>
 </div>
-<div id="outline-container-org72d70fc" class="outline-2">
-<h2 id="org72d70fc"><span class="section-number-2">5.</span> Sigma16 Instruction set</h2>
+<div id="outline-container-org9e56934" class="outline-2">
+<h2 id="org9e56934"><span class="section-number-2">5.</span> Sigma16 Instruction set</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 The Sigma16 system contains a full 16-bit Standard architecture
@@ -5523,11 +5537,11 @@ and Standard parts.
 There are 12 Core instructions:
 </p>
 <ul class="org-ul">
-<li><a href="#org0ab98e5">add</a>, <a href="#orgb6ed014">sub</a>, <a href="#org2dc8169">mul</a>, <a href="#org6ebade8">div</a></li>
-<li><a href="#org6b7ce7e">lea</a>, <a href="#orge4d1474">load</a>, <a href="#orgf58e06b">store</a></li>
-<li><a href="#org83422a3">cmp</a>, <a href="#org715092d">jump</a>, <a href="#org15b4560">jumpc0</a>,
-<a href="#orgca952fc">jumpc1</a></li>
-<li><a href="#org88cd4cf">trap</a></li>
+<li><a href="#org10ee123">add</a>, <a href="#org9ce8ac5">sub</a>, <a href="#org1a4eeb7">mul</a>, <a href="#org85dd08f">div</a></li>
+<li><a href="#orgd6a87d1">lea</a>, <a href="#orgb2bcbcb">load</a>, <a href="#org7700d7d">store</a></li>
+<li><a href="#org070490a">cmp</a>, <a href="#org61bd740">jump</a>, <a href="#org6c0ba39">jumpc0</a>,
+<a href="#orgb425f39">jumpc1</a></li>
+<li><a href="#orgbc3f4c6">trap</a></li>
 </ul>
 <p>
 There are also 6 Core pseudoinstructions to make conditionals
@@ -5535,9 +5549,9 @@ easier:
 </p>
 
 <ul class="org-ul">
-<li><a href="#org8c58f60">jumplt</a>, <a href="#orgb708fcf">jumple</a>,
-<a href="#org8e9910f">jumpeq</a>, <a href="#orgca6cfde">jumpne</a>,
-<a href="#org86a2f60">jumpge</a>, <a href="#org848e6e7">jumpgt</a></li>
+<li><a href="#orgf592596">jumplt</a>, <a href="#org6e8e6a8">jumple</a>,
+<a href="#org5fe0493">jumpeq</a>, <a href="#orgda49daf">jumpne</a>,
+<a href="#org79af720">jumpge</a>, <a href="#org5f2302c">jumpgt</a></li>
 </ul>
 
 <p>
@@ -5553,8 +5567,8 @@ All the other instructions described below are in the Standard
 architecture.
 </p>
 </div>
-<div id="outline-container-org260a5a7" class="outline-3">
-<h3 id="org260a5a7"><span class="section-number-3">5.1.</span> Instruction representation</h3>
+<div id="outline-container-org834558e" class="outline-3">
+<h3 id="org834558e"><span class="section-number-3">5.1.</span> Instruction representation</h3>
 <div class="outline-text-3" id="text-5-1">
 <p>
 Instructions are represented in the memory of the computer using
@@ -5786,7 +5800,7 @@ simulation of the processor circuit, not an ordinary software
 program.
 </p>
 
-<pre class="example" id="org910f630">
+<pre class="example" id="orgcf80a34">
 Fetch an instruction word
 Check OP field
 Case 0 &lt;= OP &lt;= c
@@ -5874,8 +5888,8 @@ language instruction <i>statement formats</i>.  The assembly language
 formats are described later.
 </p>
 </div>
-<div id="outline-container-orgb9e9bf1" class="outline-4">
-<h4 id="orgb9e9bf1"><span class="section-number-4">5.1.1.</span> Notation for machine language</h4>
+<div id="outline-container-org382eb7e" class="outline-4">
+<h4 id="org382eb7e"><span class="section-number-4">5.1.1.</span> Notation for machine language</h4>
 <div class="outline-text-4" id="text-5-1-1">
 <p>
 We usually write instructions in assembly language (sub
@@ -6013,8 +6027,8 @@ e714 52d6
 </div>
 </div>
 </div>
-<div id="outline-container-org87521cb" class="outline-4">
-<h4 id="org87521cb"><span class="section-number-4">5.1.2.</span> put later and edit - Summary of Sigma16 instruction set</h4>
+<div id="outline-container-orgdff3280" class="outline-4">
+<h4 id="orgdff3280"><span class="section-number-4">5.1.2.</span> put later and edit - Summary of Sigma16 instruction set</h4>
 <div class="outline-text-4" id="text-5-1-2">
 <ul class="org-ul">
 <li>The Mnemonic gives the symbolic name of the instruction
@@ -6169,8 +6183,8 @@ Assembly directives
 </ul>
 </div>
 </div>
-<div id="outline-container-org5b02154" class="outline-4">
-<h4 id="org5b02154"><span class="section-number-4">5.1.3.</span> RRR format</h4>
+<div id="outline-container-orgf7f6063" class="outline-4">
+<h4 id="orgf7f6063"><span class="section-number-4">5.1.3.</span> RRR format</h4>
 <div class="outline-text-4" id="text-5-1-3">
 <p>
 The RRR format is used for instructions that perform calculations
@@ -6255,8 +6269,8 @@ operation code that specifies which instruction it is.
 </p>
 </div>
 </div>
-<div id="outline-container-org0955551" class="outline-4">
-<h4 id="org0955551"><span class="section-number-4">5.1.4.</span> RX format</h4>
+<div id="outline-container-orgd3d1d44" class="outline-4">
+<h4 id="orgd3d1d44"><span class="section-number-4">5.1.4.</span> RX format</h4>
 <div class="outline-text-4" id="text-5-1-4">
 <p>
 The RX format is used for instructions that refer to a memory
@@ -6443,8 +6457,8 @@ of -2, into R5.
 </p>
 </div>
 </div>
-<div id="outline-container-orga7d4705" class="outline-4">
-<h4 id="orga7d4705"><span class="section-number-4">5.1.5.</span> EXP format</h4>
+<div id="outline-container-orga5aba77" class="outline-4">
+<h4 id="orga5aba77"><span class="section-number-4">5.1.5.</span> EXP format</h4>
 <div class="outline-text-4" id="text-5-1-5">
 <p>
 The EXP instructions provide more complex operations, and they
@@ -6477,15 +6491,15 @@ depending on the instruction.</li>
 </div>
 </div>
 </div>
-<div id="outline-container-orgb0f2364" class="outline-3">
-<h3 id="orgb0f2364"><span class="section-number-3">5.2.</span> Arithmetic</h3>
+<div id="outline-container-orgf1dfdbe" class="outline-3">
+<h3 id="orgf1dfdbe"><span class="section-number-3">5.2.</span> Arithmetic</h3>
 <div class="outline-text-3" id="text-5-2">
 </div>
-<div id="outline-container-org5deabf2" class="outline-4">
-<h4 id="org5deabf2"><span class="section-number-4">5.2.1.</span> Addition and subtraction</h4>
+<div id="outline-container-orgdc00626" class="outline-4">
+<h4 id="orgdc00626"><span class="section-number-4">5.2.1.</span> Addition and subtraction</h4>
 <div class="outline-text-4" id="text-5-2-1">
 <ul class="org-ul">
-<li>Instructions: <a href="#org0ab98e5">add</a>, <a href="#orgb6ed014">sub</a></li>
+<li>Instructions: <a href="#org10ee123">add</a>, <a href="#org9ce8ac5">sub</a></li>
 </ul>
 
 <p>
@@ -6498,14 +6512,14 @@ overflow for integers and natural numbers.
 </p>
 
 <p>
-<a id="org0ab98e5"></a>
+<a id="org10ee123"></a>
 </p>
 </div>
-<div id="outline-container-org711cc4b" class="outline-5">
-<h5 id="org711cc4b"><span class="section-number-5">5.2.1.1.</span> add</h5>
+<div id="outline-container-org33606fc" class="outline-5">
+<h5 id="org33606fc"><span class="section-number-5">5.2.1.1.</span> add</h5>
 <div class="outline-text-5" id="text-5-2-1-1">
 <p>
-The instruction <a href="#org4b1a2c7"><span class="underline">add</span></a>  has operands <code>Ra</code> and <code>Rb</code>
+The instruction <a href="#org299a916"><span class="underline">add</span></a>  has operands <code>Ra</code> and <code>Rb</code>
 and destination <code>Rd</code>.  It fetches the operands <code>Ra</code> and <code>Rb</code>,
 calculates the sum <code>Ra</code> + <code>Rb</code>, and loads the result into the
 destination <code>Rd</code>.  The effect is <code>Rd := Ra + Rb</code>.  For example,
@@ -6703,15 +6717,15 @@ after the add instruction executes.</li>
 </ul>
 
 <p>
-<a id="orgb6ed014"></a>
+<a id="org9ce8ac5"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-org5af51ec" class="outline-5">
-<h5 id="org5af51ec"><span class="section-number-5">5.2.1.2.</span> sub</h5>
+<div id="outline-container-org38fe6dc" class="outline-5">
+<h5 id="org38fe6dc"><span class="section-number-5">5.2.1.2.</span> sub</h5>
 <div class="outline-text-5" id="text-5-2-1-2">
 <p>
-The <a href="#org419c6f1"><span class="underline">sub</span></a> instruction is similar to add; it calculates R2-R3
+The <a href="#org77d3b34"><span class="underline">sub</span></a> instruction is similar to add; it calculates R2-R3
 and places the result in R1.  The effect on the condition code is
 the same as for add.
 </p>
@@ -6771,7 +6785,7 @@ The sub instruction is RRR format with opcode=1.
 </p>
 
 <div style="overflow-x: auto">
-<pre class="example" id="orgb6ee3e1">
+<pre class="example" id="org90a5071">
 Code    Assembly          Effect
 -----   ----------------  ------------------
 162c    sub R6,R2,R12     ; R6 := R2 - R12
@@ -6787,28 +6801,28 @@ may set a bit in the req register.
 </div>
 </div>
 </div>
-<div id="outline-container-orgc2b34bc" class="outline-4">
-<h4 id="orgc2b34bc"><span class="section-number-4">5.2.2.</span> Multiplication and division</h4>
+<div id="outline-container-org5d10e96" class="outline-4">
+<h4 id="org5d10e96"><span class="section-number-4">5.2.2.</span> Multiplication and division</h4>
 <div class="outline-text-4" id="text-5-2-2">
 <ul class="org-ul">
-<li>Instructions: <a href="#org2dc8169">mul</a>, <a href="#org6ebade8">div</a></li>
+<li>Instructions: <a href="#org1a4eeb7">mul</a>, <a href="#org85dd08f">div</a></li>
 </ul>
 
 <p>
 The mul and div instructions operate on integer operands.  For
-multiplication and division of natural numbers, use the <a href="#orgde7fc15">muln</a> and
-<a href="#org8c27eb6">divn</a>.
+multiplication and division of natural numbers, use the <a href="#org247e32b">muln</a> and
+<a href="#org4d47fd5">divn</a>.
 </p>
 
 <p>
-<a id="org2dc8169"></a>
+<a id="org1a4eeb7"></a>
 </p>
 </div>
-<div id="outline-container-org6d394c3" class="outline-5">
-<h5 id="org6d394c3"><span class="section-number-5">5.2.2.1.</span> mul</h5>
+<div id="outline-container-orgbef0d10" class="outline-5">
+<h5 id="orgbef0d10"><span class="section-number-5">5.2.2.1.</span> mul</h5>
 <div class="outline-text-5" id="text-5-2-2-1">
 <p>
-The <a href="#org3961b00"><span class="underline">mul</span></a> instruction multiplies two integers.  mul Rd,Ra,Rb
+The <a href="#orgf274212"><span class="underline">mul</span></a> instruction multiplies two integers.  mul Rd,Ra,Rb
 calculates the integer (two's complement) product of the operands
 Ra and Rb, and places the result in the destination register Rd.
 The mul instruction does not produce the natural (binary) product.
@@ -6862,15 +6876,15 @@ lower order 16 bits of the product are loaded into Rd.
 </p>
 
 <p>
-<a id="org6ebade8"></a>
+<a id="org85dd08f"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-orgc48dec3" class="outline-5">
-<h5 id="orgc48dec3"><span class="section-number-5">5.2.2.2.</span> div</h5>
+<div id="outline-container-orgbeec4c4" class="outline-5">
+<h5 id="orgbeec4c4"><span class="section-number-5">5.2.2.2.</span> div</h5>
 <div class="outline-text-5" id="text-5-2-2-2">
 <p>
-The <a href="#orga878510"><span class="underline">div</span></a> instruction performs a division and produces the
+The <a href="#orge99cf22"><span class="underline">div</span></a> instruction performs a division and produces the
 </p>
 
 <p>
@@ -6970,22 +6984,22 @@ jump instruction for each division.</li>
 </div>
 </div>
 </div>
-<div id="outline-container-org925b1e9" class="outline-4">
-<h4 id="org925b1e9"><span class="section-number-4">5.2.3.</span> Comparison</h4>
+<div id="outline-container-org3926825" class="outline-4">
+<h4 id="org3926825"><span class="section-number-4">5.2.3.</span> Comparison</h4>
 <div class="outline-text-4" id="text-5-2-3">
 <ul class="org-ul">
-<li>Instruction: <a href="#org83422a3">cmp</a></li>
+<li>Instruction: <a href="#org070490a">cmp</a></li>
 </ul>
 
 <p>
-<a id="org83422a3"></a>
+<a id="org070490a"></a>
 </p>
 </div>
-<div id="outline-container-org51828f8" class="outline-5">
-<h5 id="org51828f8"><span class="section-number-5">5.2.3.1.</span> cmp</h5>
+<div id="outline-container-org47f1d7b" class="outline-5">
+<h5 id="org47f1d7b"><span class="section-number-5">5.2.3.1.</span> cmp</h5>
 <div class="outline-text-5" id="text-5-2-3-1">
 <p>
-The <a href="#orga7dea11"><span class="underline">cmp</span></a> instruction <code>cmp Ra,Rb</code> compares the values
+The <a href="#orga01edbc"><span class="underline">cmp</span></a> instruction <code>cmp Ra,Rb</code> compares the values
 in the operand registers <code>Ra</code> and <code>Rb</code>, and then sets flags in the
 condition code (R15) to indicate the result. The notation R15.i
 means bit <i>i</i> in R15; thus R15.0 is the leftmost bit of R15.  The
@@ -7062,22 +7076,22 @@ jumpgt  abc]R0]    ; if R4 &gt; R9 then goto abc
 </div>
 </div>
 </div>
-<div id="outline-container-orga770ee0" class="outline-4">
-<h4 id="orga770ee0"><span class="section-number-4">5.2.4.</span> Extensible natural arithmetic</h4>
+<div id="outline-container-org638cc75" class="outline-4">
+<h4 id="org638cc75"><span class="section-number-4">5.2.4.</span> Extensible natural arithmetic</h4>
 <div class="outline-text-4" id="text-5-2-4">
 <ul class="org-ul">
-<li>Instructions: <a href="#orga6b7685">addc</a>, <a href="#orgde7fc15">muln</a>, <a href="#org8c27eb6">divn</a></li>
+<li>Instructions: <a href="#org8da702c">addc</a>, <a href="#org247e32b">muln</a>, <a href="#org4d47fd5">divn</a></li>
 </ul>
 
 <p>
-<a id="orga6b7685"></a>
+<a id="org8da702c"></a>
 </p>
 </div>
-<div id="outline-container-org266f9a5" class="outline-5">
-<h5 id="org266f9a5"><span class="section-number-5">5.2.4.1.</span> addc</h5>
+<div id="outline-container-org0adc181" class="outline-5">
+<h5 id="org0adc181"><span class="section-number-5">5.2.4.1.</span> addc</h5>
 <div class="outline-text-5" id="text-5-2-4-1">
 <p>
-The <a href="#orgdf531fe"><span class="underline">addc</span></a> instruction performs a binary addition with
+The <a href="#orgdd30844"><span class="underline">addc</span></a> instruction performs a binary addition with
 carry propagation.  It adds the two operand registers and the
 carry bit in the condition code register, R15.  The sum is loaded
 into the destination register Rd and the carry output is written
@@ -7086,15 +7100,15 @@ is not possible with this instruction.
 </p>
 
 <p>
-<a id="orgde7fc15"></a>
+<a id="org247e32b"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-org9429efc" class="outline-5">
-<h5 id="org9429efc"><span class="section-number-5">5.2.4.2.</span> muln</h5>
+<div id="outline-container-orgf43b731" class="outline-5">
+<h5 id="orgf43b731"><span class="section-number-5">5.2.4.2.</span> muln</h5>
 <div class="outline-text-5" id="text-5-2-4-2">
 <p>
-The <a href="#orgdc32c2d"><span class="underline">muln</span></a> instruction calculates the product of two
+The <a href="#org5439883"><span class="underline">muln</span></a> instruction calculates the product of two
 natural numbers in Ra and Rb.  The result is 32 bits; the leftmost
 16 bits (the most significant part) is loaded into R15, and the
 rightmost 16 bits (the least significant part) is loaded into Rd.
@@ -7141,15 +7155,15 @@ If Rd is R15, the most significant part is discarded.
 </div>
 
 <p>
-<a id="org8c27eb6"></a>
+<a id="org4d47fd5"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-org15d5472" class="outline-5">
-<h5 id="org15d5472"><span class="section-number-5">5.2.4.3.</span> divn</h5>
+<div id="outline-container-org474d4ad" class="outline-5">
+<h5 id="org474d4ad"><span class="section-number-5">5.2.4.3.</span> divn</h5>
 <div class="outline-text-5" id="text-5-2-4-3">
 <p>
-The <a href="#org648492d"><span class="underline">divn</span></a> instruction divides two natural numbers:
+The <a href="#org2f6e79b"><span class="underline">divn</span></a> instruction divides two natural numbers:
 dividend / divisor.  All the numbers &#x2013; numerator, denominator,
 quotient, remainder &#x2013; are natural numbers represented in binary.
 </p>
@@ -7208,8 +7222,8 @@ significant half of the dividend operand</li>
 </div>
 </div>
 </div>
-<div id="outline-container-org28d10a5" class="outline-3">
-<h3 id="org28d10a5"><span class="section-number-3">5.3.</span> Accessing memory</h3>
+<div id="outline-container-orgea02858" class="outline-3">
+<h3 id="orgea02858"><span class="section-number-3">5.3.</span> Accessing memory</h3>
 <div class="outline-text-3" id="text-5-3">
 <p>
 A memory address is a 16-bit binary number.  Instructions
@@ -7237,22 +7251,22 @@ this can be written as "a[R0]".  Since R0 contains the
 constant 0, the effective address is just <b>a</b>.
 </p>
 </div>
-<div id="outline-container-org79376f9" class="outline-4">
-<h4 id="org79376f9"><span class="section-number-4">5.3.1.</span> Effective address</h4>
+<div id="outline-container-orgb07b45d" class="outline-4">
+<h4 id="orgb07b45d"><span class="section-number-4">5.3.1.</span> Effective address</h4>
 <div class="outline-text-4" id="text-5-3-1">
 <ul class="org-ul">
-<li>Instruction: <a href="#org6b7ce7e">lea</a></li>
+<li>Instruction: <a href="#orgd6a87d1">lea</a></li>
 </ul>
 
 <p>
-<a id="org6b7ce7e"></a>
+<a id="orgd6a87d1"></a>
 </p>
 </div>
-<div id="outline-container-org8e5d146" class="outline-5">
-<h5 id="org8e5d146"><span class="section-number-5">5.3.1.1.</span> lea</h5>
+<div id="outline-container-orgd22aa98" class="outline-5">
+<h5 id="orgd22aa98"><span class="section-number-5">5.3.1.1.</span> lea</h5>
 <div class="outline-text-5" id="text-5-3-1-1">
 <p>
-The <a href="#org1dc6174">lea</a> instruction stands for "load effective
+The <a href="#orge546b40">lea</a> instruction stands for "load effective
 address".   <b>lea Rd,disp[Ra]</b>
 calculates the effective address of the operand disp[Ra] and
 places the result in the destination register Rd.  The effective
@@ -7299,22 +7313,22 @@ address is the binary sum disp+Ra.
 </div>
 </div>
 </div>
-<div id="outline-container-org755b7ed" class="outline-4">
-<h4 id="org755b7ed"><span class="section-number-4">5.3.2.</span> Copying between register and memory</h4>
+<div id="outline-container-orged50a50" class="outline-4">
+<h4 id="orged50a50"><span class="section-number-4">5.3.2.</span> Copying between register and memory</h4>
 <div class="outline-text-4" id="text-5-3-2">
 <ul class="org-ul">
-<li>Instructions: <a href="#orge4d1474">load</a>, <a href="#orgf58e06b">store</a></li>
+<li>Instructions: <a href="#orgb2bcbcb">load</a>, <a href="#org7700d7d">store</a></li>
 </ul>
 
 <p>
-<a id="orge4d1474"></a>
+<a id="orgb2bcbcb"></a>
 </p>
 </div>
-<div id="outline-container-org237e74f" class="outline-5">
-<h5 id="org237e74f"><span class="section-number-5">5.3.2.1.</span> load</h5>
+<div id="outline-container-org939c423" class="outline-5">
+<h5 id="org939c423"><span class="section-number-5">5.3.2.1.</span> load</h5>
 <div class="outline-text-5" id="text-5-3-2-1">
 <p>
-The <a href="#org84ff33d">load</a> instruction <b>load Rd,disp[Rx]</b> calculates the
+The <a href="#org444b0f3">load</a> instruction <b>load Rd,disp[Rx]</b> calculates the
 effective address of the operand disp[Rx] and copies the word in
 memory at the effective address into the destination register Rd.
 The effective address is the binary sum disp+Rx.
@@ -7370,15 +7384,15 @@ load  R3,$2b8e[R5]    ; R3 := mem[2b8e+R5]
 </div>
 
 <p>
-<a id="orgf58e06b"></a>
+<a id="org7700d7d"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-orgc62c30a" class="outline-5">
-<h5 id="orgc62c30a"><span class="section-number-5">5.3.2.2.</span> store</h5>
+<div id="outline-container-org6c82a8b" class="outline-5">
+<h5 id="org6c82a8b"><span class="section-number-5">5.3.2.2.</span> store</h5>
 <div class="outline-text-5" id="text-5-3-2-2">
 <p>
-The <a href="#org55e9298">store</a> instruction <b>store Rd,disp[Rx]</b> calculates
+The <a href="#org1a969e0">store</a> instruction <b>store Rd,disp[Rx]</b> calculates
 the effective address of the operand disp[Rx].  The value of the
 destination register Rd is stored into memory at the effective
 address.
@@ -7455,11 +7469,11 @@ store  R6,arrayX[R2]
 </div>
 </div>
 </div>
-<div id="outline-container-org968476e" class="outline-4">
-<h4 id="org968476e"><span class="section-number-4">5.3.3.</span> Stacks</h4>
+<div id="outline-container-org47d1f41" class="outline-4">
+<h4 id="org47d1f41"><span class="section-number-4">5.3.3.</span> Stacks</h4>
 <div class="outline-text-4" id="text-5-3-3">
 <ul class="org-ul">
-<li>Instructions: <a href="#org2d08477">push</a>, <a href="#org52603e0">pop</a>, <a href="#org3d9aa02">top</a></li>
+<li>Instructions: <a href="#org06bafc3">push</a>, <a href="#orgd7441c5">pop</a>, <a href="#org8417545">top</a></li>
 </ul>
 
 <p>
@@ -7517,14 +7531,14 @@ base</i> - 1.
 </p>
 
 <p>
-<a id="org2d08477"></a>
+<a id="org06bafc3"></a>
 </p>
 </div>
-<div id="outline-container-org4218bc0" class="outline-5">
-<h5 id="org4218bc0"><span class="section-number-5">5.3.3.1.</span> push</h5>
+<div id="outline-container-orga236bd5" class="outline-5">
+<h5 id="orga236bd5"><span class="section-number-5">5.3.3.1.</span> push</h5>
 <div class="outline-text-5" id="text-5-3-3-1">
 <p>
-The <a href="#org590bce9">push</a> instruction pushes an element onto a stack.  It is
+The <a href="#org1bb23ef">push</a> instruction pushes an element onto a stack.  It is
 RRR format, and its general form is:
 </p>
 
@@ -7577,15 +7591,15 @@ register.
 </p>
 
 <p>
-<a id="org52603e0"></a>
+<a id="orgd7441c5"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-org6c9537c" class="outline-5">
-<h5 id="org6c9537c"><span class="section-number-5">5.3.3.2.</span> pop</h5>
+<div id="outline-container-org8ac4b52" class="outline-5">
+<h5 id="org8ac4b52"><span class="section-number-5">5.3.3.2.</span> pop</h5>
 <div class="outline-text-5" id="text-5-3-3-2">
 <p>
-The <a href="#org445a43a">pop</a> instruction removes an element onto a stack and
+The <a href="#orga663282">pop</a> instruction removes an element onto a stack and
 returns it.  The instruction is RRR format, and its general
 form is:
 </p>
@@ -7623,15 +7637,15 @@ operational semantics is:
 </div>
 
 <p>
-<a id="org3d9aa02"></a>
+<a id="org8417545"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-orgfe29875" class="outline-5">
-<h5 id="orgfe29875"><span class="section-number-5">5.3.3.3.</span> top</h5>
+<div id="outline-container-org40b12d0" class="outline-5">
+<h5 id="org40b12d0"><span class="section-number-5">5.3.3.3.</span> top</h5>
 <div class="outline-text-5" id="text-5-3-3-3">
 <p>
-The <a href="#orgefde50f">top</a> instruction returns the top element on a stack but
+The <a href="#org5c38d54">top</a> instruction returns the top element on a stack but
 does not remove it.  The instruction is RRR format, and its
 general form is:
 </p>
@@ -7668,11 +7682,11 @@ mask bit is set.  The operational semantics is:
 </div>
 </div>
 </div>
-<div id="outline-container-org66fd92a" class="outline-4">
-<h4 id="org66fd92a"><span class="section-number-4">5.3.4.</span> Stack frames</h4>
+<div id="outline-container-org78d7873" class="outline-4">
+<h4 id="org78d7873"><span class="section-number-4">5.3.4.</span> Stack frames</h4>
 <div class="outline-text-4" id="text-5-3-4">
 <ul class="org-ul">
-<li>Instructions: <a href="#orgee5e191">save</a>, <a href="#orga2000fc">restore</a></li>
+<li>Instructions: <a href="#org8504e37">save</a>, <a href="#orga3aafe5">restore</a></li>
 </ul>
 
 <p>
@@ -7744,14 +7758,14 @@ word of the instruction.
 </p>
 
 <p>
-<a id="orgee5e191"></a>
+<a id="org8504e37"></a>
 </p>
 </div>
-<div id="outline-container-orgd4feddd" class="outline-5">
-<h5 id="orgd4feddd"><span class="section-number-5">5.3.4.1.</span> save</h5>
+<div id="outline-container-orgb415bd3" class="outline-5">
+<h5 id="orgb415bd3"><span class="section-number-5">5.3.4.1.</span> save</h5>
 <div class="outline-text-5" id="text-5-3-4-1">
 <p>
-The <a href="#org31e9ce5">save</a> instruction performs a sequence of stores, which
+The <a href="#orgf135fdf">save</a> instruction performs a sequence of stores, which
 copy the contents of a sequence of registers into consecutive
 memory locations.  It is useful for saving registers on a
 procedure call or interrupt, as well as storing a record from
@@ -7851,15 +7865,15 @@ instructions as in the example.
 </p>
 
 <p>
-<a id="orga2000fc"></a>
+<a id="orga3aafe5"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-org2a4e57d" class="outline-5">
-<h5 id="org2a4e57d"><span class="section-number-5">5.3.4.2.</span> restore</h5>
+<div id="outline-container-org291d55d" class="outline-5">
+<h5 id="org291d55d"><span class="section-number-5">5.3.4.2.</span> restore</h5>
 <div class="outline-text-5" id="text-5-3-4-2">
 <p>
-This <a href="#org03438d5">restore</a> instruction has the same operands as
+This <a href="#orge28b1bf">restore</a> instruction has the same operands as
 <code>save</code>, and it performs a sequence of loads corresponding to the
 stores performed by save.
 </p>
@@ -8009,35 +8023,35 @@ into registers Re, Re+1, &#x2026;, Rf.
 </div>
 </div>
 </div>
-<div id="outline-container-orgcdf1a24" class="outline-3">
-<h3 id="orgcdf1a24"><span class="section-number-3">5.4.</span> Control flow</h3>
+<div id="outline-container-org1d897b1" class="outline-3">
+<h3 id="org1d897b1"><span class="section-number-3">5.4.</span> Control flow</h3>
 <div class="outline-text-3" id="text-5-4">
 </div>
-<div id="outline-container-org8c56ec3" class="outline-4">
-<h4 id="org8c56ec3"><span class="section-number-4">5.4.1.</span> Jumps</h4>
+<div id="outline-container-org5029083" class="outline-4">
+<h4 id="org5029083"><span class="section-number-4">5.4.1.</span> Jumps</h4>
 <div class="outline-text-4" id="text-5-4-1">
 <ul class="org-ul">
 <li>Instructions
 <ul class="org-ul">
-<li>Unconditional: <a href="#org715092d">jump</a></li>
-<li>Conditional: <a href="#org15b4560">jumpc0</a>, <a href="#orgca952fc">jumpc1</a>,
-<a href="#org59a5e65">jumpz</a>, <a href="#org909cdae">jumpnz</a></li>
+<li>Unconditional: <a href="#org61bd740">jump</a></li>
+<li>Conditional: <a href="#org6c0ba39">jumpc0</a>, <a href="#orgb425f39">jumpc1</a>,
+<a href="#orga147bd5">jumpz</a>, <a href="#orgd924c3f">jumpnz</a></li>
 </ul></li>
 <li>Pseudoinstructions:</li>
 
-<li><a href="#org8c58f60">jumplt</a>, <a href="#orgb708fcf">jumple</a>, <a href="#org8e9910f">jumpeq</a>,
-<a href="#orgca6cfde">jumpne</a>, <a href="#org86a2f60">jumpge</a>, <a href="#org848e6e7">jumpgt</a></li>
+<li><a href="#orgf592596">jumplt</a>, <a href="#org6e8e6a8">jumple</a>, <a href="#org5fe0493">jumpeq</a>,
+<a href="#orgda49daf">jumpne</a>, <a href="#org79af720">jumpge</a>, <a href="#org5f2302c">jumpgt</a></li>
 </ul>
 
 <p>
-<a id="org715092d"></a>
+<a id="org61bd740"></a>
 </p>
 </div>
-<div id="outline-container-orgb62de90" class="outline-5">
-<h5 id="orgb62de90"><span class="section-number-5">5.4.1.1.</span> jump</h5>
+<div id="outline-container-orgd54e01d" class="outline-5">
+<h5 id="orgd54e01d"><span class="section-number-5">5.4.1.1.</span> jump</h5>
 <div class="outline-text-5" id="text-5-4-1-1">
 <p>
-A <a href="#orga789f88">jump</a> is a transfer control to another address, rather
+A <a href="#orga85cfe1">jump</a> is a transfer control to another address, rather
 than to the following instruction. The destination address is
 specified as the effective address in the jump instruction.  A
 jump can be used to implement a goto statement.
@@ -8083,15 +8097,15 @@ in the condition code is 0 (for jumpc0) or 1 (for jumpc1), or the value
 </p>
 
 <p>
-<a id="org15b4560"></a>
+<a id="org6c0ba39"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-orgb21b921" class="outline-5">
-<h5 id="orgb21b921"><span class="section-number-5">5.4.1.2.</span> jumpc0</h5>
+<div id="outline-container-orgff9db48" class="outline-5">
+<h5 id="orgff9db48"><span class="section-number-5">5.4.1.2.</span> jumpc0</h5>
 <div class="outline-text-5" id="text-5-4-1-2">
 <p>
-<a href="#org2ee23a0">jumpc0</a> jumps if a specified bit in R15 is 0.  The first
+<a href="#org48b13b5">jumpc0</a> jumps if a specified bit in R15 is 0.  The first
 operand is the index of that bit.  Don't specify R15; the
 condition code bit is always in R15.  The index of the condition
 bit must be specified in the d field of the instruction.  Since
@@ -8118,7 +8132,7 @@ jumpc0 goes to the destination if the specified condition bit is 0.
 
 <div>
 
-<div class="InstructionTable" id="orgf64dbae">
+<div class="InstructionTable" id="orgc64b211">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -8170,15 +8184,15 @@ jumpc0 goes to the destination if the specified condition bit is 0.
 </div>
 
 <p>
-<a id="orgca952fc"></a>
+<a id="orgb425f39"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-orgb804ccc" class="outline-5">
-<h5 id="orgb804ccc"><span class="section-number-5">5.4.1.3.</span> jumpc1</h5>
+<div id="outline-container-orgf02d36d" class="outline-5">
+<h5 id="orgf02d36d"><span class="section-number-5">5.4.1.3.</span> jumpc1</h5>
 <div class="outline-text-5" id="text-5-4-1-3">
 <p>
-<a href="#orga0b871b">jumpc1</a> is similar to jumpc0: it jumps if the specified bit is 1.
+<a href="#org075fe95">jumpc1</a> is similar to jumpc0: it jumps if the specified bit is 1.
 </p>
 
 <div style="overflow-x: auto">
@@ -8231,21 +8245,21 @@ jumpc0 goes to the destination if the specified condition bit is 0.
 
 
 <p>
-<a id="org59a5e65"></a>
-<a id="org909cdae"></a>
+<a id="orga147bd5"></a>
+<a id="orgd924c3f"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-orgd3e8597" class="outline-5">
-<h5 id="orgd3e8597"><span class="section-number-5">5.4.1.4.</span> jumpz, jumpnz</h5>
+<div id="outline-container-org41ee88c" class="outline-5">
+<h5 id="org41ee88c"><span class="section-number-5">5.4.1.4.</span> jumpz, jumpnz</h5>
 <div class="outline-text-5" id="text-5-4-1-4">
 <p>
-The <a href="#orga14e6ee">jumpz</a> instruction jumps to the destination if a specified
+The <a href="#org4bbfe8f">jumpz</a> instruction jumps to the destination if a specified
 register is 0 (i.e. all the bits in that register are 0).
 </p>
 
 <p>
-<a href="#orgaa1667d">jumpnz</a> is similar, but it jumps if the register does
+<a href="#orge9b1905">jumpnz</a> is similar, but it jumps if the register does
 not contain 0.
 </p>
 
@@ -8332,13 +8346,13 @@ that register is 1).
 </div>
 
 <p>
-<a id="org8c58f60"></a> <a id="orgb708fcf"></a> <a id="org8e9910f"></a> <a id="orgca6cfde"></a> <a id="org86a2f60"></a>
-<a id="org848e6e7"></a>
+<a id="orgf592596"></a> <a id="org6e8e6a8"></a> <a id="org5fe0493"></a> <a id="orgda49daf"></a> <a id="org79af720"></a>
+<a id="org5f2302c"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-org56c289a" class="outline-5">
-<h5 id="org56c289a"><span class="section-number-5">5.4.1.5.</span> Conditional jump after comparisons</h5>
+<div id="outline-container-org7a133f4" class="outline-5">
+<h5 id="org7a133f4"><span class="section-number-5">5.4.1.5.</span> Conditional jump after comparisons</h5>
 <div class="outline-text-5" id="text-5-4-1-5">
 <p>
 There are pseudoinstructions for common cases of conditional
@@ -8411,19 +8425,19 @@ jumpc1.
 </p>
 </div>
 </div>
-<div id="outline-container-org1a38139" class="outline-5">
-<h5 id="org1a38139"><span class="section-number-5">5.4.1.6.</span> Jump and link</h5>
+<div id="outline-container-org100fd59" class="outline-5">
+<h5 id="org100fd59"><span class="section-number-5">5.4.1.6.</span> Jump and link</h5>
 <div class="outline-text-5" id="text-5-4-1-6">
 <p>
-<a id="orgb8040c4"></a>
+<a id="orgfc44370"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-org389ad83" class="outline-5">
-<h5 id="org389ad83"><span class="section-number-5">5.4.1.7.</span> jal</h5>
+<div id="outline-container-org98d140f" class="outline-5">
+<h5 id="org98d140f"><span class="section-number-5">5.4.1.7.</span> jal</h5>
 <div class="outline-text-5" id="text-5-4-1-7">
 <p>
-The <a href="#org1c8eb55">jal</a> instruction jumps to a destination, and also
+The <a href="#orgd027443">jal</a> instruction jumps to a destination, and also
 records the location it jumped from.  This is needed for most
 function and procedure calls.
 </p>
@@ -8468,15 +8482,15 @@ function and procedure calls.
 </div>
 </div>
 </div>
-<div id="outline-container-org640a4e0" class="outline-4">
-<h4 id="org640a4e0"><span class="section-number-4">5.4.2.</span> Branches (???)</h4>
+<div id="outline-container-org74e09b3" class="outline-4">
+<h4 id="org74e09b3"><span class="section-number-4">5.4.2.</span> Branches (???)</h4>
 <div class="outline-text-4" id="text-5-4-2">
 <p>
 A branch instruction transfers control to another address,
 rather than to the following instruction. The destination
 address is specified as an offset relative to the value of
 the pc (after the pc has been incremented).  A branch can be
-used to implement a goto statement.  (See also <a href="#org8c56ec3">Jumps</a>.)
+used to implement a goto statement.  (See also <a href="#org5029083">Jumps</a>.)
 </p>
 
 <p>
@@ -8526,15 +8540,15 @@ branch.
 </p>
 
 <p>
-<a id="org17c098c"></a>
-<a id="org58e2f83"></a>
+<a id="orgb3a644e"></a>
+<a id="org91980d4"></a>
 </p>
 </div>
-<div id="outline-container-orge60be7a" class="outline-5">
-<h5 id="orge60be7a"><span class="section-number-5">5.4.2.1.</span> brc0, brc1</h5>
+<div id="outline-container-orga805eef" class="outline-5">
+<h5 id="orga805eef"><span class="section-number-5">5.4.2.1.</span> brc0, brc1</h5>
 <div class="outline-text-5" id="text-5-4-2-1">
 <p>
-<a href="#orgb4cd590">brc0</a> and <a href="#orged4aafa">brc1</a> There are two conditional
+<a href="#orgdf5fb47">brc0</a> and <a href="#orgb7c5875">brc1</a> There are two conditional
 branch instructions that perform a branch based on the value of a
 bit in a register.  For example, brc0 R7,3,xyz means "if bit 3 of
 R7 is 0 then go to xyz".
@@ -8636,16 +8650,16 @@ instructions give the absolute address of the destination.</li>
 </ul>
 
 <p>
-<a id="org662f1c9"></a>
-<a id="org951666c"></a>
+<a id="orgd6667d2"></a>
+<a id="orga58d693"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-orge5a28ba" class="outline-5">
-<h5 id="orge5a28ba"><span class="section-number-5">5.4.2.2.</span> brz, brnz</h5>
+<div id="outline-container-org34bb5c2" class="outline-5">
+<h5 id="org34bb5c2"><span class="section-number-5">5.4.2.2.</span> brz, brnz</h5>
 <div class="outline-text-5" id="text-5-4-2-2">
 <p>
-These <a href="#org9b56a56">brz</a> and <a href="#orgcb67c1b">brnz</a> instructions perform a branch if a specified register
+These <a href="#org4d36391">brz</a> and <a href="#org3e004b6">brnz</a> instructions perform a branch if a specified register
 is either equal to 0 (z), or not equal to 0 (nz).  Equal to 0
 means every bit in the register is 0; not equal to 0 means
 some bit in the register is 1.
@@ -8734,15 +8748,15 @@ brnz is similar, but it branches if the register is not zero
 </div>
 
 <p>
-<a id="org0153808"></a>
+<a id="orgb0336ad"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-orgb68a9f8" class="outline-5">
-<h5 id="orgb68a9f8"><span class="section-number-5">5.4.2.3.</span> dispatch</h5>
+<div id="outline-container-org1390547" class="outline-5">
+<h5 id="org1390547"><span class="section-number-5">5.4.2.3.</span> dispatch</h5>
 <div class="outline-text-5" id="text-5-4-2-3">
 <p>
-The <a href="#orga302580">dispatch</a> instruction implements a branch table.  It
+The <a href="#org0da9a11">dispatch</a> instruction implements a branch table.  It
 provides an efficient way to implement a case statement using
 a binary code.
 </p>
@@ -8791,8 +8805,8 @@ branch instructions, either brf or brb.</li>
 </div>
 </div>
 </div>
-<div id="outline-container-org4bdb3e8" class="outline-3">
-<h3 id="org4bdb3e8"><span class="section-number-3">5.5.</span> Logic</h3>
+<div id="outline-container-org879a599" class="outline-3">
+<h3 id="org879a599"><span class="section-number-3">5.5.</span> Logic</h3>
 <div class="outline-text-3" id="text-5-5">
 <p>
 Sigma16 provides two logic instructions that can evaluate
@@ -8841,8 +8855,8 @@ represented, and the following sections describe each logic
 instruction followed by its pseudoinstructions.
 </p>
 </div>
-<div id="outline-container-orgfceb3ec" class="outline-4">
-<h4 id="orgfceb3ec"><span class="section-number-4">5.5.1.</span> General logic functions</h4>
+<div id="outline-container-org17b51d2" class="outline-4">
+<h4 id="org17b51d2"><span class="section-number-4">5.5.1.</span> General logic functions</h4>
 <div class="outline-text-4" id="text-5-5-1">
 <p>
 The commonest Boolean operators are <code>inv</code>, <code>and2</code>, <code>or2</code>, and
@@ -9106,14 +9120,14 @@ Now, instead of specifying a logic function as (for example)
 </p>
 
 <p>
-<a id="orgd459a61"></a>
+<a id="orgbafe28e"></a>
 </p>
 </div>
-<div id="outline-container-org38fda81" class="outline-5">
-<h5 id="org38fda81"><span class="section-number-5">5.5.1.1.</span> Field logic</h5>
+<div id="outline-container-org9a34825" class="outline-5">
+<h5 id="org9a34825"><span class="section-number-5">5.5.1.1.</span> Field logic</h5>
 <div class="outline-text-5" id="text-5-5-1-1">
 <p>
-The <a href="#org6b1a0ed">logicf</a> instruction performs a bitwise logic
+The <a href="#org1fbd6fb">logicf</a> instruction performs a bitwise logic
 operation on fields within two words.  The fields may be in
 different registers, but each field must be at the same position:
 their start and end indices must be the same.  Each bit of the
@@ -9134,7 +9148,7 @@ register.  The notation Rd.f:g means bits f through g in
 register Rd.
 </p>
 
-<pre class="example" id="orgd7d10c4">
+<pre class="example" id="org0818bbe">
 ; logicf  Rd,Re,f,g,h
 ;   Rd = first operand  and destination
 ;   Re = second operand register
@@ -9162,16 +9176,16 @@ logicf  R1,R2,8,11,xor ; R1 := 3671
 </div>
 
 <p>
-<a id="orgb587f8a"></a>
-<a id="org5d21126"></a>
-<a id="orge49ab28"></a>
-<a id="org31407b3"></a>
+<a id="orgcdd6022"></a>
+<a id="org9f22e6d"></a>
+<a id="org7631e57"></a>
+<a id="org22a6f9a"></a>
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-org688603d" class="outline-4">
-<h4 id="org688603d"><span class="section-number-4">5.5.2.</span> Word logic</h4>
+<div id="outline-container-org70a2a1f" class="outline-4">
+<h4 id="org70a2a1f"><span class="section-number-4">5.5.2.</span> Word logic</h4>
 <div class="outline-text-4" id="text-5-5-2">
 <p>
 A field can comprise all the bits in a word, so logic on words can
@@ -9189,7 +9203,7 @@ calculate the logical <i>and</i> of two fields.  This can be done
 with the general logicf instruction:
 </p>
 
-<pre class="example" id="org4647935">
+<pre class="example" id="orgc24e742">
 logicf Rd,Re,f,g,1
 </pre>
 
@@ -9198,7 +9212,7 @@ Alternatively, you can indicate the logic function in the
 mnemonic and omit the function operand:
 </p>
 
-<pre class="example" id="org9dc9083">
+<pre class="example" id="org06e6cda">
 andf Rd,Re,f,g
 </pre>
 
@@ -9208,7 +9222,7 @@ functions (the comment shows the actual machine instruction
 generated by the assembler):
 </p>
 
-<pre class="example" id="org42fbd9a">
+<pre class="example" id="org6bfd87a">
 ;    invf   Rd,f,g        ; logicf Rd,R0,f,g,12
 ;    andf   Rd,Re,f,g     ; logicf Rd,Re,f,g,1
 ;    orf    Rd,Re,f,g     ; logicf Rd,Re,f,g,2
@@ -9266,15 +9280,15 @@ numeric code:
 </div>
 
 <p>
-<a id="orge730221"></a>
+<a id="orgf7add93"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-org76bb019" class="outline-4">
-<h4 id="org76bb019"><span class="section-number-4">5.5.3.</span> Bit logic</h4>
+<div id="outline-container-orgeac44ad" class="outline-4">
+<h4 id="orgeac44ad"><span class="section-number-4">5.5.3.</span> Bit logic</h4>
 <div class="outline-text-4" id="text-5-5-3">
 <p>
-The bit logic instruction <a href="#org10a437b">logicb</a> specifies two
+The bit logic instruction <a href="#org4302a39">logicb</a> specifies two
 operand bits, which may be in any register at any index.  It
 applies a specified logic function to these bits and puts the
 result bit back into the first operand, overwriting the previous
@@ -9288,7 +9302,7 @@ in just one register.
 The general form is:
 </p>
 
-<pre class="example" id="org0b7124a">
+<pre class="example" id="org7806eb7">
 ;    logicb  Rd,Re,f,g,h
 ;      effect: Rd.f := h (Rd.f, Re.g)
 ;      format: EXP
@@ -9322,14 +9336,14 @@ logicb R2,R7,9,13,xor ; R2 := 0b00
 </div>
 
 <p>
-<a id="orgf1ec2ea"></a>
-<a id="org631ad09"></a>
-<a id="org7333a86"></a>
-<a id="org24d6a74"></a>
+<a id="org5fb4af8"></a>
+<a id="orgf7c93f2"></a>
+<a id="org1defb3b"></a>
+<a id="org62772be"></a>
 </p>
 
 <p>
-<a id="orgdd869d7"></a>
+<a id="org42c0086"></a>
 There are pseudoinstructions for the commonest logic functions:
 </p>
 
@@ -9351,12 +9365,12 @@ bit indices.
 </div>
 </div>
 </div>
-<div id="outline-container-org9b1c8c6" class="outline-3">
-<h3 id="org9b1c8c6"><span class="section-number-3">5.6.</span> Operations on bits</h3>
+<div id="outline-container-org6b2a454" class="outline-3">
+<h3 id="org6b2a454"><span class="section-number-3">5.6.</span> Operations on bits</h3>
 <div class="outline-text-3" id="text-5-6">
 </div>
-<div id="outline-container-org7194017" class="outline-4">
-<h4 id="org7194017"><span class="section-number-4">5.6.1.</span> Shifting</h4>
+<div id="outline-container-org19b52ec" class="outline-4">
+<h4 id="org19b52ec"><span class="section-number-4">5.6.1.</span> Shifting</h4>
 <div class="outline-text-4" id="text-5-6-1">
 <p>
 The shift instructions treat the operand as a string of bits,
@@ -9364,8 +9378,8 @@ and move each bit a fixed distance to the left or right.
 </p>
 
 <p>
-<a id="org72d5ae3"></a>
-The instruction <a href="#org79a8630">shiftl</a> <code>Rd,Re,h</code> shifts the value in the
+<a id="org56b612a"></a>
+The instruction <a href="#orgf277359">shiftl</a> <code>Rd,Re,h</code> shifts the value in the
 operand register Ra by h bits to the left, and the result is
 placed in the destination register Rd.  The operand Re is not
 modified.  The leftmost h bits of the operand are discarded
@@ -9373,7 +9387,7 @@ and the rightmost h bits of the result become 0.  The general
 form is
 </p>
 
-<pre class="example" id="org12bf446">
+<pre class="example" id="orga535e75">
 ;  shiftl Rd,Re,h
 ;    effect:  Rd := Re shl h
 ;    Rd = first operand register and destination register
@@ -9388,8 +9402,8 @@ form is
 </pre>
 
 <p>
-<a id="orgac2bce6"></a>
-The instruction <a href="#orgf4a85f9">shiftr</a> <code>Rd,Re,h</code> shifts the value in the
+<a id="org3794d02"></a>
+The instruction <a href="#org1ef38b7">shiftr</a> <code>Rd,Re,h</code> shifts the value in the
 operand register Re by h bits to the right, and the result is
 placed in the destination register Rd.  The operand Re is not
 modified.  During the shift, the rightmost k bits of the
@@ -9397,7 +9411,7 @@ value are discarded and the leftmost k bits become 0.  The
 general form is
 </p>
 
-<pre class="example" id="orgd93e29d">
+<pre class="example" id="orgbaa2fcc">
 ;    shiftr Rd,Re,h
 ;      effect:  Rd := Re shr h
 ;      Rd = first operand register and destination register
@@ -9421,18 +9435,18 @@ R3 is not changed.
 </div>
 </div>
 </div>
-<div id="outline-container-orgae58db4" class="outline-4">
-<h4 id="orgae58db4"><span class="section-number-4">5.6.2.</span> Bit fields</h4>
+<div id="outline-container-org0999aca" class="outline-4">
+<h4 id="org0999aca"><span class="section-number-4">5.6.2.</span> Bit fields</h4>
 <div class="outline-text-4" id="text-5-6-2">
 <p>
-<a id="org9885fb4"></a>
+<a id="org4253137"></a>
 </p>
 </div>
-<div id="outline-container-orge307699" class="outline-5">
-<h5 id="orge307699"><span class="section-number-5">5.6.2.1.</span> extract</h5>
+<div id="outline-container-org99c2e84" class="outline-5">
+<h5 id="org99c2e84"><span class="section-number-5">5.6.2.1.</span> extract</h5>
 <div class="outline-text-5" id="text-5-6-2-1">
 <p>
-The <a href="#orgb1e43a2">extract</a> instruction copies a field within a register to
+The <a href="#org3c3c527">extract</a> instruction copies a field within a register to
 another register.  The extract instruction copies an
 arbitrary field of bits from a source register and inserts
 them into an arbitrary position in a destination
@@ -9708,16 +9722,16 @@ design problem.</li>
 </ul>
 
 <p>
-<a id="orgab1121b"></a>
-<a id="org06e6b12"></a>
-<a id="org47b243d"></a>
-<a id="org6a39282"></a>
+<a id="orgeb82d09"></a>
+<a id="orge855383"></a>
+<a id="orgc96c786"></a>
+<a id="orgd2f64e4"></a>
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgaa6adb7" class="outline-4">
-<h4 id="orgaa6adb7"><span class="section-number-4">5.6.3.</span> Bit manipulation</h4>
+<div id="outline-container-org98dbef5" class="outline-4">
+<h4 id="org98dbef5"><span class="section-number-4">5.6.3.</span> Bit manipulation</h4>
 <div class="outline-text-4" id="text-5-6-3">
 <p>
 The bit logic instructions have some useful special cases that don't
@@ -9748,67 +9762,67 @@ copybi R4,R12,7,5   ; R4.7 := inv R12.5
 </div>
 </div>
 </div>
-<div id="outline-container-org4f0b91f" class="outline-3">
-<h3 id="org4f0b91f"><span class="section-number-3">5.7.</span> System control</h3>
+<div id="outline-container-orgda9cd35" class="outline-3">
+<h3 id="orgda9cd35"><span class="section-number-3">5.7.</span> System control</h3>
 <div class="outline-text-3" id="text-5-7">
 <ul class="org-ul">
-<li>Instructions: <a href="#org88cd4cf">trap</a>, <a href="#orge79ecc6">getctl</a>,
-<a href="#org18716f5">putctl</a></li>
+<li>Instructions: <a href="#orgbc3f4c6">trap</a>, <a href="#org9436073">getctl</a>,
+<a href="#org1fdb883">putctl</a></li>
 </ul>
 
 <p>
-<a id="org88cd4cf"></a>
+<a id="orgbc3f4c6"></a>
 </p>
 </div>
-<div id="outline-container-orgdbc2396" class="outline-5">
-<h5 id="orgdbc2396"><span class="section-number-5">5.7.0.1.</span> trap</h5>
+<div id="outline-container-org2a12bf2" class="outline-5">
+<h5 id="org2a12bf2"><span class="section-number-5">5.7.0.1.</span> trap</h5>
 <div class="outline-text-5" id="text-5-7-0-1">
 <p>
-The <a href="#org8063029"><span class="underline">trap</span></a> instruction provides a way for a user program
+The <a href="#org2b1add1"><span class="underline">trap</span></a> instruction provides a way for a user program
 to make a request to the operating system.
 </p>
 
 <p>
-<a id="org0c7c9cc"></a>
+<a id="org05e25ad"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-org5b7a0e9" class="outline-5">
-<h5 id="org5b7a0e9"><span class="section-number-5">5.7.0.2.</span> getctl</h5>
+<div id="outline-container-orgf1ecbdb" class="outline-5">
+<h5 id="orgf1ecbdb"><span class="section-number-5">5.7.0.2.</span> getctl</h5>
 <div class="outline-text-5" id="text-5-7-0-2">
 <p>
-The <a href="#orge718d0c">getctl</a> instruction
+The <a href="#org9fc2bdb">getctl</a> instruction
 </p>
 
 <p>
-<a id="org8fe6f19"></a>
+<a id="orgc5da3e0"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-orgaeb26df" class="outline-5">
-<h5 id="orgaeb26df"><span class="section-number-5">5.7.0.3.</span> putctl</h5>
+<div id="outline-container-org6f23a9f" class="outline-5">
+<h5 id="org6f23a9f"><span class="section-number-5">5.7.0.3.</span> putctl</h5>
 <div class="outline-text-5" id="text-5-7-0-3">
 <p>
-The <a href="#org77c8869">putctl</a> instruction
+The <a href="#org5de2ea3">putctl</a> instruction
 </p>
 </div>
 </div>
-<div id="outline-container-org126f132" class="outline-4">
-<h4 id="org126f132"><span class="section-number-4">5.7.1.</span> Mutual exclusion</h4>
+<div id="outline-container-org7b915a5" class="outline-4">
+<h4 id="org7b915a5"><span class="section-number-4">5.7.1.</span> Mutual exclusion</h4>
 <div class="outline-text-4" id="text-5-7-1">
 <ul class="org-ul">
-<li>Instruction <a href="#orgba56fff">testset</a></li>
+<li>Instruction <a href="#orgc45c690">testset</a></li>
 </ul>
 
 <p>
-<a id="orgba56fff"></a>
+<a id="orgc45c690"></a>
 </p>
 </div>
-<div id="outline-container-orgec036f7" class="outline-5">
-<h5 id="orgec036f7"><span class="section-number-5">5.7.1.1.</span> testset</h5>
+<div id="outline-container-org2b5495b" class="outline-5">
+<h5 id="org2b5495b"><span class="section-number-5">5.7.1.1.</span> testset</h5>
 <div class="outline-text-5" id="text-5-7-1-1">
 <p>
-The <a href="#org38fa843">testset</a> instruction supports mutual exclusion.
+The <a href="#orgf32a892">testset</a> instruction supports mutual exclusion.
 </p>
 
 <div style="overflow-x: auto">
@@ -9851,80 +9865,80 @@ The <a href="#org38fa843">testset</a> instruction supports mutual exclusion.
 </div>
 </div>
 </div>
-<div id="outline-container-orga82a931" class="outline-4">
-<h4 id="orga82a931"><span class="section-number-4">5.7.2.</span> Accessing control registers</h4>
+<div id="outline-container-org1b46b88" class="outline-4">
+<h4 id="org1b46b88"><span class="section-number-4">5.7.2.</span> Accessing control registers</h4>
 <div class="outline-text-4" id="text-5-7-2">
 <ul class="org-ul">
-<li><a href="#org5b7a0e9">getctl</a>, <a href="#orgaeb26df">putctl</a></li>
+<li><a href="#orgf1ecbdb">getctl</a>, <a href="#org6f23a9f">putctl</a></li>
 </ul>
 
 <p>
-<a id="orge79ecc6"></a>
-<a id="org18716f5"></a>
+<a id="org9436073"></a>
+<a id="org1fdb883"></a>
 </p>
 </div>
-<div id="outline-container-org450afe8" class="outline-5">
-<h5 id="org450afe8"><span class="section-number-5">5.7.2.1.</span> getctl, putctl</h5>
+<div id="outline-container-orge7f8b42" class="outline-5">
+<h5 id="orge7f8b42"><span class="section-number-5">5.7.2.1.</span> getctl, putctl</h5>
 <div class="outline-text-5" id="text-5-7-2-1">
 <p>
-The <a href="#orge718d0c">getctl</a> instruction
+The <a href="#org9fc2bdb">getctl</a> instruction
 </p>
 
 <p>
-The <a href="#org77c8869">putctl</a> instruction
+The <a href="#org5de2ea3">putctl</a> instruction
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgecb20ca" class="outline-4">
-<h4 id="orgecb20ca"><span class="section-number-4">5.7.3.</span> Context switching</h4>
+<div id="outline-container-org972a49f" class="outline-4">
+<h4 id="org972a49f"><span class="section-number-4">5.7.3.</span> Context switching</h4>
 <div class="outline-text-4" id="text-5-7-3">
 <ul class="org-ul">
-<li>Instruction: <a href="#org0824c90">resume</a></li>
+<li>Instruction: <a href="#org902c9df">resume</a></li>
 </ul>
 
 <p>
-<a id="org0824c90"></a>
+<a id="org902c9df"></a>
 </p>
 </div>
-<div id="outline-container-org0c65abf" class="outline-5">
-<h5 id="org0c65abf"><span class="section-number-5">5.7.3.1.</span> resume</h5>
+<div id="outline-container-orgd1d85fe" class="outline-5">
+<h5 id="orgd1d85fe"><span class="section-number-5">5.7.3.1.</span> resume</h5>
 <div class="outline-text-5" id="text-5-7-3-1">
 <p>
-The <a href="#org5c041db">resume</a> instruction
+The <a href="#org8a37c52">resume</a> instruction
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgd9be7c4" class="outline-4">
-<h4 id="orgd9be7c4"><span class="section-number-4">5.7.4.</span> Timer</h4>
+<div id="outline-container-org7f3e00d" class="outline-4">
+<h4 id="org7f3e00d"><span class="section-number-4">5.7.4.</span> Timer</h4>
 <div class="outline-text-4" id="text-5-7-4">
 <ul class="org-ul">
-<li>Instructions <a href="#orgb40912d">timeron</a>, <a href="#orgccc690c">timeroff</a></li>
+<li>Instructions <a href="#org07c8f41">timeron</a>, <a href="#orga54fda3">timeroff</a></li>
 </ul>
 
 <p>
-<a id="orgb40912d"></a>
-<a id="orgccc690c"></a>
+<a id="org07c8f41"></a>
+<a id="orga54fda3"></a>
 </p>
 </div>
-<div id="outline-container-orgc3a27d6" class="outline-5">
-<h5 id="orgc3a27d6"><span class="section-number-5">5.7.4.1.</span> timeron, timeroff</h5>
+<div id="outline-container-org3adbc61" class="outline-5">
+<h5 id="org3adbc61"><span class="section-number-5">5.7.4.1.</span> timeron, timeroff</h5>
 <div class="outline-text-5" id="text-5-7-4-1">
 <p>
-The <a href="#org5d45c77">timeron</a> instruction
+The <a href="#orga86759a">timeron</a> instruction
 </p>
 
 <p>
-The <a href="#orgc18d55b">timeroff</a> instruction
+The <a href="#org99c73d6">timeroff</a> instruction
 </p>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgc7f5f9f" class="outline-2">
-<h2 id="orgc7f5f9f"><span class="section-number-2">6.</span> Instruction reference tables</h2>
+<div id="outline-container-orgdc51584" class="outline-2">
+<h2 id="orgdc51584"><span class="section-number-2">6.</span> Instruction reference tables</h2>
 <div class="outline-text-2" id="text-6">
 <p>
 This section gives the complete instruction set.  There are
@@ -9947,11 +9961,11 @@ and the corresponding machine language.</li>
 </ol>
 
 <p>
-<a id="org1d436d9"></a>
+<a id="org5e5d520"></a>
 </p>
 </div>
-<div id="outline-container-org0a79b1d" class="outline-3">
-<h3 id="org0a79b1d"><span class="section-number-3">6.1.</span> RRR instruction reference</h3>
+<div id="outline-container-org859f7b6" class="outline-3">
+<h3 id="org859f7b6"><span class="section-number-3">6.1.</span> RRR instruction reference</h3>
 <div class="outline-text-3" id="text-6-1">
 <div style="overflow-x: auto">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
@@ -9973,7 +9987,7 @@ and the corresponding machine language.</li>
 </thead>
 <tbody>
 <tr>
-<td class="org-left"><b>Core</b> <b><a id="org4b1a2c7"></a><a href="#org0ab98e5"><span class="underline">add</span></a> RD,RA,RB</b></td>
+<td class="org-left"><b>Core</b> <b><a id="org299a916"></a><a href="#org10ee123"><span class="underline">add</span></a> RD,RA,RB</b></td>
 <td class="org-left">0DAB</td>
 <td class="org-left">R[d] := R[a]+R[g]</td>
 </tr>
@@ -9992,7 +10006,7 @@ and the corresponding machine language.</li>
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>Core</b> <a id="org419c6f1"></a><a href="#orgb6ed014"><span class="underline">sub</span></a> RD,RA,RB</td>
+<td class="org-left"><b>Core</b> <a id="org77d3b34"></a><a href="#org9ce8ac5"><span class="underline">sub</span></a> RD,RA,RB</td>
 <td class="org-left">1DAB</td>
 <td class="org-left">R[d] := R[a]-R[b]</td>
 </tr>
@@ -10011,7 +10025,7 @@ and the corresponding machine language.</li>
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>Core</b> <a id="org3961b00"></a> <a href="#org2dc8169"><span class="underline">mul</span></a> D,A,B</td>
+<td class="org-left"><b>Core</b> <a id="orgf274212"></a> <a href="#org1a4eeb7"><span class="underline">mul</span></a> D,A,B</td>
 <td class="org-left">2DAB</td>
 <td class="org-left">R[d] := R[a]*R[b]</td>
 </tr>
@@ -10030,7 +10044,7 @@ and the corresponding machine language.</li>
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>Core</b> <a id="orga878510"></a> <a href="#org6ebade8"><span class="underline">div</span></a> D,A,B</td>
+<td class="org-left"><b>Core</b> <a id="orge99cf22"></a> <a href="#org85dd08f"><span class="underline">div</span></a> D,A,B</td>
 <td class="org-left">3DAB</td>
 <td class="org-left">R[d] := Ra / Rb,</td>
 </tr>
@@ -10049,7 +10063,7 @@ and the corresponding machine language.</li>
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>Core</b> <a id="orga7dea11"></a> <a href="#org83422a3"><span class="underline">cmp</span></a> A,B</td>
+<td class="org-left"><b>Core</b> <a id="orga01edbc"></a> <a href="#org070490a"><span class="underline">cmp</span></a> A,B</td>
 <td class="org-left">40AB</td>
 <td class="org-left">R[15] := R[a] cp R[b]</td>
 </tr>
@@ -10068,7 +10082,7 @@ and the corresponding machine language.</li>
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="orgdf531fe"></a> <a href="#orga6b7685"><span class="underline">addc</span></a> D,A,B</td>
+<td class="org-left"><a id="orgdd30844"></a> <a href="#org8da702c"><span class="underline">addc</span></a> D,A,B</td>
 <td class="org-left">5DAB</td>
 <td class="org-left">Rd := Ra + Rb + R15.C)</td>
 </tr>
@@ -10087,7 +10101,7 @@ and the corresponding machine language.</li>
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="orgdc32c2d"></a> <a href="#orgde7fc15"><span class="underline">muln</span></a> D,A,B</td>
+<td class="org-left"><a id="org5439883"></a> <a href="#org247e32b"><span class="underline">muln</span></a> D,A,B</td>
 <td class="org-left">6DAB</td>
 <td class="org-left">Rd := Ra :*: Rb, R15 :=</td>
 </tr>
@@ -10106,7 +10120,7 @@ and the corresponding machine language.</li>
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="org648492d"></a> <a href="#org8c27eb6"><span class="underline">divn</span></a> D,A,B</td>
+<td class="org-left"><a id="org2f6e79b"></a> <a href="#org4d47fd5"><span class="underline">divn</span></a> D,A,B</td>
 <td class="org-left">7DAB</td>
 <td class="org-left">R15++Rd := R15++Ra :/: Rb</td>
 </tr>
@@ -10153,7 +10167,7 @@ and the corresponding machine language.</li>
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>Core</b> <a id="org8063029"></a><a href="#org88cd4cf"><span class="underline">trap</span></a> D,A,B</td>
+<td class="org-left"><b>Core</b> <a id="org2b1add1"></a><a href="#orgbc3f4c6"><span class="underline">trap</span></a> D,A,B</td>
 <td class="org-left">cDAB</td>
 <td class="org-left">interrupt</td>
 </tr>
@@ -10207,12 +10221,12 @@ and the corresponding machine language.</li>
 </div>
 
 <p>
-<a id="org5473734"></a>
+<a id="org487d523"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-orgd7625e8" class="outline-3">
-<h3 id="orgd7625e8"><span class="section-number-3">6.2.</span> RX instruction reference</h3>
+<div id="outline-container-org9e8d669" class="outline-3">
+<h3 id="org9e8d669"><span class="section-number-3">6.2.</span> RX instruction reference</h3>
 <div class="outline-text-3" id="text-6-2">
 <p>
 The RX instructions with opcodes from 0 through 7 are essential
@@ -10240,7 +10254,7 @@ instruction set.
 </thead>
 <tbody>
 <tr>
-<td class="org-left"><b>Core</b> <a id="org1dc6174"></a><a href="#org6b7ce7e"><span class="underline">lea</span></a> RD,DISP[RA]</td>
+<td class="org-left"><b>Core</b> <a id="orge546b40"></a><a href="#orgd6a87d1"><span class="underline">lea</span></a> RD,DISP[RA]</td>
 <td class="org-left">fDA0 DISP</td>
 <td class="org-left">Rd := disp+Ra</td>
 </tr>
@@ -10259,7 +10273,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>Core</b> <a id="org84ff33d"></a><a href="#orge4d1474"><span class="underline">load</span></a> RD,DISP[RA]</td>
+<td class="org-left"><b>Core</b> <a id="org444b0f3"></a><a href="#orgb2bcbcb"><span class="underline">load</span></a> RD,DISP[RA]</td>
 <td class="org-left">fDA1 DISP</td>
 <td class="org-left">Rd := M[disp+Ra]</td>
 </tr>
@@ -10278,7 +10292,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>Core</b> <a id="org55e9298"></a><a href="#orgf58e06b"><span class="underline">store</span></a> RD,DISP[RA]</td>
+<td class="org-left"><b>Core</b> <a id="org1a969e0"></a><a href="#org7700d7d"><span class="underline">store</span></a> RD,DISP[RA]</td>
 <td class="org-left">fDA2 DISP</td>
 <td class="org-left">M[disp+Ra] := Rd</td>
 </tr>
@@ -10297,7 +10311,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>Core</b> <a id="orga789f88"></a><a href="#org715092d"><span class="underline">jump</span></a> DISP[RA]</td>
+<td class="org-left"><b>Core</b> <a id="orga85cfe1"></a><a href="#org61bd740"><span class="underline">jump</span></a> DISP[RA]</td>
 <td class="org-left">fDA3 DISP</td>
 <td class="org-left">pc := disp+Ra</td>
 </tr>
@@ -10316,7 +10330,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>Core</b> <a id="org2ee23a0"></a><a href="#org15b4560"><span class="underline">jumpc0</span></a> D,DISP[RA]</td>
+<td class="org-left"><b>Core</b> <a id="org48b13b5"></a><a href="#org6c0ba39"><span class="underline">jumpc0</span></a> D,DISP[RA]</td>
 <td class="org-left">fDA4 DISP</td>
 <td class="org-left"><b>if</b> R15.d=0</td>
 </tr>
@@ -10335,7 +10349,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>Core</b> <a id="orga0b871b"></a><a href="#orgca952fc"><span class="underline">jumpc1</span></a> D,DISP[RA]</td>
+<td class="org-left"><b>Core</b> <a id="org075fe95"></a><a href="#orgb425f39"><span class="underline">jumpc1</span></a> D,DISP[RA]</td>
 <td class="org-left">fDA5 DISP</td>
 <td class="org-left">if R15.d=1</td>
 </tr>
@@ -10354,7 +10368,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>Core</b> <a id="org1c8eb55"></a><a href="#orgb8040c4"><span class="underline">jal</span></a> RD,DISP[RA]</td>
+<td class="org-left"><b>Core</b> <a id="orgd027443"></a><a href="#orgfc44370"><span class="underline">jal</span></a> RD,DISP[RA]</td>
 <td class="org-left">fDA6 DISP</td>
 <td class="org-left">Rd:=pc,</td>
 </tr>
@@ -10373,7 +10387,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="orga14e6ee"></a> <a href="#org59a5e65"><span class="underline">jumpz</span></a> RD,DISP[RA]</td>
+<td class="org-left"><a id="org4bbfe8f"></a> <a href="#orga147bd5"><span class="underline">jumpz</span></a> RD,DISP[RA]</td>
 <td class="org-left">fDA7 DISP</td>
 <td class="org-left">if R15.d=0</td>
 </tr>
@@ -10392,7 +10406,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="orgaa1667d"></a> <a href="#org909cdae"><span class="underline">jumpnz</span></a> RD,DISP[RA]</td>
+<td class="org-left"><a id="orge9b1905"></a> <a href="#orgd924c3f"><span class="underline">jumpnz</span></a> RD,DISP[RA]</td>
 <td class="org-left">fDA8 DISP</td>
 <td class="org-left">if R15.d=1</td>
 </tr>
@@ -10411,7 +10425,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="org38fa843"></a> <a href="#orgba56fff"><span class="underline">testset</span></a> RD,DISP[RA]</td>
+<td class="org-left"><a id="orgf32a892"></a> <a href="#orgc45c690"><span class="underline">testset</span></a> RD,DISP[RA]</td>
 <td class="org-left">fDA9 DISP</td>
 <td class="org-left">Rd:=M[disp+Ra],</td>
 </tr>
@@ -10471,18 +10485,18 @@ instruction set.
 </div>
 
 <p>
-<a id="org9721edf"></a> <a id="org5ec3505"></a> <a id="org4e09a97"></a>
+<a id="org7dfdb96"></a> <a id="org61aaf0e"></a> <a id="org5c5efd2"></a>
 </p>
 
 <br>
 
 <p>
-<a id="org073da33"></a>
+<a id="org66f07db"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-org85c3c01" class="outline-3">
-<h3 id="org85c3c01"><span class="section-number-3">6.3.</span> EXP instructions</h3>
+<div id="outline-container-orgb910db5" class="outline-3">
+<h3 id="orgb910db5"><span class="section-number-3">6.3.</span> EXP instructions</h3>
 <div class="outline-text-3" id="text-6-3">
 <div style="overflow-x: auto">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
@@ -10504,7 +10518,7 @@ instruction set.
 </thead>
 <tbody>
 <tr>
-<td class="org-left"><a id="org6b1a0ed"></a> <a href="#orgd459a61"><span class="underline">logicf</span></a> RD,RE,F,G,H</td>
+<td class="org-left"><a id="org1fbd6fb"></a> <a href="#orgbafe28e"><span class="underline">logicf</span></a> RD,RE,F,G,H</td>
 <td class="org-left">eD00 EFGH</td>
 <td class="org-left">Rd.f:g :=</td>
 </tr>
@@ -10523,7 +10537,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="org10a437b"></a> <a href="#orge730221"><span class="underline">logicb</span></a> Rd,Re,f,g,h</td>
+<td class="org-left"><a id="org4302a39"></a> <a href="#orgf7add93"><span class="underline">logicb</span></a> Rd,Re,f,g,h</td>
 <td class="org-left">eD01 EFGH</td>
 <td class="org-left">Rd.f := h(Rd.f,Re.g)</td>
 </tr>
@@ -10542,7 +10556,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="org79a8630"></a> <a href="#org72d5ae3"><span class="underline">shiftl</span></a> Rd,Re,h</td>
+<td class="org-left"><a id="orgf277359"></a> <a href="#org56b612a"><span class="underline">shiftl</span></a> Rd,Re,h</td>
 <td class="org-left">eD02 E00H</td>
 <td class="org-left">Rd := Re shl h</td>
 </tr>
@@ -10561,7 +10575,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="orgf4a85f9"></a> <a href="#orgac2bce6"><span class="underline">shiftr</span></a> Rd,Re,h</td>
+<td class="org-left"><a id="org1ef38b7"></a> <a href="#org3794d02"><span class="underline">shiftr</span></a> Rd,Re,h</td>
 <td class="org-left">eD03 E..H</td>
 <td class="org-left">Rd := Re shr h</td>
 </tr>
@@ -10580,7 +10594,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="orgb1e43a2"></a> <a href="#org9885fb4"><span class="underline">extract</span></a> Rd,Re,f,g,h</td>
+<td class="org-left"><a id="org3c3c527"></a> <a href="#org4253137"><span class="underline">extract</span></a> Rd,Re,f,g,h</td>
 <td class="org-left">&#xa0;</td>
 <td class="org-left">Rd.f~g :=</td>
 </tr>
@@ -10599,7 +10613,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="org31e9ce5"></a> <a href="#orgee5e191"><span class="underline">save</span></a> Rd,Re,gh[Rf]</td>
+<td class="org-left"><a id="orgf135fdf"></a> <a href="#org8504e37"><span class="underline">save</span></a> Rd,Re,gh[Rf]</td>
 <td class="org-left">&#xa0;</td>
 <td class="org-left">M[Rf+gh] := Rd,</td>
 </tr>
@@ -10624,7 +10638,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="org03438d5"></a> <a href="#orga2000fc"><span class="underline">restore</span></a> Rd,Re,gh[Rf]</td>
+<td class="org-left"><a id="orge28b1bf"></a> <a href="#orga3aafe5"><span class="underline">restore</span></a> Rd,Re,gh[Rf]</td>
 <td class="org-left">&#xa0;</td>
 <td class="org-left">Rd := M[Rf+gh],</td>
 </tr>
@@ -10649,7 +10663,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="org590bce9"></a> <a href="#org2d08477"><span class="underline">push</span></a> Rd,Re,Rf</td>
+<td class="org-left"><a id="org1bb23ef"></a> <a href="#org06bafc3"><span class="underline">push</span></a> Rd,Re,Rf</td>
 <td class="org-left">&#xa0;</td>
 <td class="org-left">M[ea] := Rd, Rb++</td>
 </tr>
@@ -10668,7 +10682,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="org445a43a"></a> <a href="#org52603e0"><span class="underline">pop</span></a> Rd,Re,Rf</td>
+<td class="org-left"><a id="orga663282"></a> <a href="#orgd7441c5"><span class="underline">pop</span></a> Rd,Re,Rf</td>
 <td class="org-left">&#xa0;</td>
 <td class="org-left">Rb&#x2013;, Rd := M[ea]</td>
 </tr>
@@ -10687,7 +10701,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="orgefde50f"></a> <a href="#org3d9aa02"><span class="underline">top</span></a> Rd,Re,Rf</td>
+<td class="org-left"><a id="org5c38d54"></a> <a href="#org8417545"><span class="underline">top</span></a> Rd,Re,Rf</td>
 <td class="org-left">&#xa0;</td>
 <td class="org-left">Rb&#x2013;, Rd := M[ea]</td>
 </tr>
@@ -10706,7 +10720,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="orgb4cd590"></a> <a href="#org17c098c"><span class="underline">brc0</span></a> brc0 Rd,e,fgh</td>
+<td class="org-left"><a id="orgdf5fb47"></a> <a href="#orgb3a644e"><span class="underline">brc0</span></a> brc0 Rd,e,fgh</td>
 <td class="org-left">eD0aA</td>
 <td class="org-left">if R[d].e=0</td>
 </tr>
@@ -10725,7 +10739,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="orged4aafa"></a> <a href="#org58e2f83"><span class="underline">brc1</span></a> Rd,e,fgh</td>
+<td class="org-left"><a id="orgb7c5875"></a> <a href="#org91980d4"><span class="underline">brc1</span></a> Rd,e,fgh</td>
 <td class="org-left">eD0b</td>
 <td class="org-left">if R[d].e=1</td>
 </tr>
@@ -10744,7 +10758,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="org9b56a56"></a> <a href="#org662f1c9"><span class="underline">brz</span></a> Rd,efgh</td>
+<td class="org-left"><a id="org4d36391"></a> <a href="#orgd6667d2"><span class="underline">brz</span></a> Rd,efgh</td>
 <td class="org-left">eD0c</td>
 <td class="org-left">if R[d]=0000</td>
 </tr>
@@ -10763,7 +10777,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="orgcb67c1b"></a> <a href="#org951666c"><span class="underline">brnz</span></a> Rd,efgh</td>
+<td class="org-left"><a id="org3e004b6"></a> <a href="#orga58d693"><span class="underline">brnz</span></a> Rd,efgh</td>
 <td class="org-left">eD0d</td>
 <td class="org-left">if R[d]!=0000</td>
 </tr>
@@ -10782,7 +10796,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="orga302580"></a> <a href="#org0153808"><span class="underline">dispatch</span></a> Rd,efgh</td>
+<td class="org-left"><a id="org0da9a11"></a> <a href="#orgb0336ad"><span class="underline">dispatch</span></a> Rd,efgh</td>
 <td class="org-left">eD0e</td>
 <td class="org-left">pc :=</td>
 </tr>
@@ -10801,7 +10815,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>PRIV</b> <a id="orge718d0c"></a> <a href="#orge79ecc6"><span class="underline">getctl</span></a> Rd,e</td>
+<td class="org-left"><b>PRIV</b> <a id="org9fc2bdb"></a> <a href="#org9436073"><span class="underline">getctl</span></a> Rd,e</td>
 <td class="org-left">eD0f</td>
 <td class="org-left">Rd := Sc privileged</td>
 </tr>
@@ -10820,7 +10834,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>PRIV</b> <a id="org77c8869"></a> <a href="#org18716f5"><span class="underline">putctl</span></a> Rd,e</td>
+<td class="org-left"><b>PRIV</b> <a id="org5de2ea3"></a> <a href="#org1fdb883"><span class="underline">putctl</span></a> Rd,e</td>
 <td class="org-left">eD10</td>
 <td class="org-left">Sc := Rd privileged</td>
 </tr>
@@ -10839,7 +10853,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>PRIV</b> <a id="org5c041db"></a> <a href="#org0824c90"><span class="underline">resume</span></a></td>
+<td class="org-left"><b>PRIV</b> <a id="org8a37c52"></a> <a href="#org902c9df"><span class="underline">resume</span></a></td>
 <td class="org-left">eD11</td>
 <td class="org-left">pc := ipc,</td>
 </tr>
@@ -10858,7 +10872,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>PRIV</b> <a id="org5d45c77"></a> <a href="#orgb40912d"><span class="underline">timeron</span></a> Rd,efgh</td>
+<td class="org-left"><b>PRIV</b> <a id="orga86759a"></a> <a href="#org07c8f41"><span class="underline">timeron</span></a> Rd,efgh</td>
 <td class="org-left">eD12</td>
 <td class="org-left">timer := efgh,</td>
 </tr>
@@ -10877,7 +10891,7 @@ instruction set.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><b>PRIV</b> <a id="orgc18d55b"></a> <a href="#orgccc690c"><span class="underline">timeroff</span></a> Rd,efgh</td>
+<td class="org-left"><b>PRIV</b> <a id="org99c73d6"></a> <a href="#orga54fda3"><span class="underline">timeroff</span></a> Rd,efgh</td>
 <td class="org-left">eD13</td>
 <td class="org-left">stop timer</td>
 </tr>
@@ -10905,21 +10919,21 @@ instruction set.
 </div>
 
 <p>
-<a id="org5510cda"></a> <a id="orgfe16753"></a> <a id="org7aee4ac"></a> <a id="org97b5559"></a> <a id="org9ca6676"></a> <a id="org7f5128f"></a>
-<a id="org3bb4cde"></a> <a id="orgbcb9214"></a> <a id="org728cff2"></a> <a id="org0579f5a"></a> <a id="org73f2d24"></a>
-<a id="orgf8eddba"></a> <a id="orgaa63d30"></a> <a id="org651229a"></a> <a id="org62fc169"></a> <a id="org5a6c6f3"></a>
-<a id="org394159f"></a>
+<a id="orgd91ea07"></a> <a id="orgf143b49"></a> <a id="org0f09d50"></a> <a id="org9c8b180"></a> <a id="orge954764"></a> <a id="orgc96cf98"></a>
+<a id="orgf21772f"></a> <a id="org5108578"></a> <a id="org33fa33d"></a> <a id="org22540cb"></a> <a id="org7f08bbc"></a>
+<a id="org815d1a8"></a> <a id="org1ae5385"></a> <a id="orged79da3"></a> <a id="org64b4245"></a> <a id="orgaba5459"></a>
+<a id="orgf8f887e"></a>
 </p>
 
 <br>
 
 <p>
-<a id="orga444de5"></a>
+<a id="orgb49b777"></a>
 </p>
 </div>
 </div>
-<div id="outline-container-org58b1103" class="outline-3">
-<h3 id="org58b1103"><span class="section-number-3">6.4.</span> Pseudoinstructions</h3>
+<div id="outline-container-orgcdc90e0" class="outline-3">
+<h3 id="orgcdc90e0"><span class="section-number-3">6.4.</span> Pseudoinstructions</h3>
 <div class="outline-text-3" id="text-6-4">
 <p>
 The pseudoinstructions provide operations commonly used in
@@ -11087,84 +11101,84 @@ logicf instruction.
 </tbody>
 <tbody>
 <tr>
-<td class="org-left"><a id="orgc9cbbc3"></a> <a href="#orga3955af">xinvw</a> Rd</td>
+<td class="org-left"><a id="org15ed985"></a> <a href="#orgf268fb5">xinvw</a> Rd</td>
 <td class="org-left">logicf Rd,Re,0,15,1</td>
 <td class="org-left">Ed01,e0F1</td>
 <td class="org-left">invert Rd</td>
 </tr>
 
 <tr>
-<td class="org-left"><a id="org6ee2b8f"></a> <a href="#org449f168">xandw</a> Rd,Re</td>
+<td class="org-left"><a id="orgcc9a057"></a> <a href="#orgc5ea420">xandw</a> Rd,Re</td>
 <td class="org-left">logicf Rd,Re,0,15,1</td>
 <td class="org-left">Ed01,e0F1</td>
 <td class="org-left">Rd := Rd \(\wedge\) Re</td>
 </tr>
 
 <tr>
-<td class="org-left"><a id="org838fde1"></a> <a href="#orgf3e5f7e">xorw</a> Rd,Re</td>
+<td class="org-left"><a id="org9dd249b"></a> <a href="#org6138bae">xorw</a> Rd,Re</td>
 <td class="org-left">logicf Rd,Re,0,15,1</td>
 <td class="org-left">Ed01,e0F1</td>
 <td class="org-left">Rd := Rd \(\vee\) Re</td>
 </tr>
 
 <tr>
-<td class="org-left"><a id="org2a0c9ab"></a> <a href="#orgf3e5f7e">xxorw</a> Rd,Re</td>
+<td class="org-left"><a id="org4258e31"></a> <a href="#org6138bae">xxorw</a> Rd,Re</td>
 <td class="org-left">logicf Rd,Re,0,15,1</td>
 <td class="org-left">Ed01,e0F1</td>
 <td class="org-left">Rd := Rd xor Re</td>
 </tr>
 
 <tr>
-<td class="org-left"><a id="orgb6b38e1"></a> <a href="#orgd2724d3">xinvf</a>n Rd,f,g</td>
+<td class="org-left"><a id="org7985368"></a> <a href="#orgfd4ea11">xinvf</a>n Rd,f,g</td>
 <td class="org-left">logicf Rd,Re,0,15,1</td>
 <td class="org-left">Ed01,e0F1</td>
 <td class="org-left">invert field</td>
 </tr>
 
 <tr>
-<td class="org-left"><a id="org81585cf"></a> <a href="#orgf8e4ab1">xandf</a> Rd,Re,f,g</td>
+<td class="org-left"><a id="org950d91d"></a> <a href="#org34ded53">xandf</a> Rd,Re,f,g</td>
 <td class="org-left">logicf Rd,Re,0,15,1</td>
 <td class="org-left">Ed01,e0F1</td>
 <td class="org-left">and field</td>
 </tr>
 
 <tr>
-<td class="org-left"><a id="org31eceda"></a> <a href="#orgd77afd8">xorf</a> Rd,Re,f,g</td>
+<td class="org-left"><a id="org06bb3bc"></a> <a href="#org1e6aac1">xorf</a> Rd,Re,f,g</td>
 <td class="org-left">logicf Rd,Re,0,15,1</td>
 <td class="org-left">Ed01,e0F1</td>
 <td class="org-left">or field</td>
 </tr>
 
 <tr>
-<td class="org-left"><a id="org2d50b78"></a> <a href="#org456b6ff">xxorf</a> Rd,Re,f,g</td>
+<td class="org-left"><a id="orgdad29e6"></a> <a href="#orgb66e539">xxorf</a> Rd,Re,f,g</td>
 <td class="org-left">logicf Rd,Re,0,15,1</td>
 <td class="org-left">Ed01,e0F1</td>
 <td class="org-left">xor field</td>
 </tr>
 
 <tr>
-<td class="org-left"><a id="orgdd68e6f"></a> <a href="#org79fcb45">xinvb</a> Rd,Re,f,g</td>
+<td class="org-left"><a id="orgf8df440"></a> <a href="#org634d45c">xinvb</a> Rd,Re,f,g</td>
 <td class="org-left">logicb Rd,Re,f,g,1</td>
 <td class="org-left">Ed01,e0F1</td>
 <td class="org-left">invert bit</td>
 </tr>
 
 <tr>
-<td class="org-left"><a id="org436e6f3"></a> <a href="#orgdac13a2">xandb</a> Rd,Re,f,g</td>
+<td class="org-left"><a id="org3e3f055"></a> <a href="#orgba4f6ab">xandb</a> Rd,Re,f,g</td>
 <td class="org-left">logicb Rd,Re,f,g,1</td>
 <td class="org-left">Ed01,e0F1</td>
 <td class="org-left">and bit</td>
 </tr>
 
 <tr>
-<td class="org-left"><a id="org224fced"></a> <a href="#org42f3da8">xorb</a> Rd,Re,f,g</td>
+<td class="org-left"><a id="org79e9ded"></a> <a href="#org73f644f">xorb</a> Rd,Re,f,g</td>
 <td class="org-left">logicb Rd,Re,f,g,1</td>
 <td class="org-left">Ed01,e0F1</td>
 <td class="org-left">or bit</td>
 </tr>
 
 <tr>
-<td class="org-left"><a id="org761243c"></a> <a href="#org0c26cd3">xxorb</a> Rd,Re,f,g</td>
+<td class="org-left"><a id="org975943a"></a> <a href="#org1fdc197">xxorb</a> Rd,Re,f,g</td>
 <td class="org-left">logicb Rd,Re,f,g,1</td>
 <td class="org-left">Ed01,e0F1</td>
 <td class="org-left">xor bit</td>
@@ -11175,24 +11189,24 @@ logicf instruction.
 <hr />
 
 <p>
-<a id="orga3955af"></a>
-<a id="org449f168"></a>
-<a id="orgf3e5f7e"></a>
-<a id="org7578ad9"></a>
-<a id="orgd2724d3"></a>
-<a id="orgf8e4ab1"></a>
-<a id="orgd77afd8"></a>
-<a id="org456b6ff"></a>
-<a id="org79fcb45"></a>
-<a id="orgdac13a2"></a>
-<a id="org42f3da8"></a>
-<a id="org0c26cd3"></a>
+<a id="orgf268fb5"></a>
+<a id="orgc5ea420"></a>
+<a id="org6138bae"></a>
+<a id="org4095cc5"></a>
+<a id="orgfd4ea11"></a>
+<a id="org34ded53"></a>
+<a id="org1e6aac1"></a>
+<a id="orgb66e539"></a>
+<a id="org634d45c"></a>
+<a id="orgba4f6ab"></a>
+<a id="org73f644f"></a>
+<a id="org1fdc197"></a>
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-org5a67884" class="outline-2">
-<h2 id="org5a67884"><span class="section-number-2">7.</span> Assembly language</h2>
+<div id="outline-container-orgd24792a" class="outline-2">
+<h2 id="orgd24792a"><span class="section-number-2">7.</span> Assembly language</h2>
 <div class="outline-text-2" id="text-7">
 <p>
 A computer is a digital circuit that executes programs in
@@ -11268,11 +11282,11 @@ Machine language
 </div>
 
 <p>
-<a id="orge0bf1a6"></a>
+<a id="org4ab818e"></a>
 </p>
 </div>
-<div id="outline-container-org86f26a0" class="outline-3">
-<h3 id="org86f26a0"><span class="section-number-3">7.1.</span> Assembly language statement format</h3>
+<div id="outline-container-org42cf29b" class="outline-3">
+<h3 id="org42cf29b"><span class="section-number-3">7.1.</span> Assembly language statement format</h3>
 <div class="outline-text-3" id="text-7-1">
 <p>
 There are four machine language formats: RRR, RX, EXP, and EXP3.
@@ -11430,8 +11444,8 @@ assembler formats that don't correspond to any instruction.</li>
 </div>
 </div>
 </div>
-<div id="outline-container-org6dcfe78" class="outline-3">
-<h3 id="org6dcfe78"><span class="section-number-3">7.2.</span> Programs, modules, and files</h3>
+<div id="outline-container-org67c91b6" class="outline-3">
+<h3 id="org67c91b6"><span class="section-number-3">7.2.</span> Programs, modules, and files</h3>
 <div class="outline-text-3" id="text-7-2">
 <p>
 Sigma16 has the flexibility required for "programming in the
@@ -11472,8 +11486,8 @@ including one main program.  This requires use of the
 single executable program.
 </p>
 </div>
-<div id="outline-container-org6eb7d31" class="outline-4">
-<h4 id="org6eb7d31"><span class="section-number-4">7.2.1.</span> Standalone programs</h4>
+<div id="outline-container-orgfabff4c" class="outline-4">
+<h4 id="orgfabff4c"><span class="section-number-4">7.2.1.</span> Standalone programs</h4>
 <div class="outline-text-4" id="text-7-2-1">
 <p>
 If a program consists of just one source module that does not
@@ -11489,8 +11503,8 @@ you can run the program.
 </p>
 </div>
 </div>
-<div id="outline-container-org10f3a91" class="outline-4">
-<h4 id="org10f3a91"><span class="section-number-4">7.2.2.</span> Modules</h4>
+<div id="outline-container-orgb38ca18" class="outline-4">
+<h4 id="orgb38ca18"><span class="section-number-4">7.2.2.</span> Modules</h4>
 <div class="outline-text-4" id="text-7-2-2">
 <p>
 Large programs are easier to develop if you break them into
@@ -11568,8 +11582,8 @@ directly by the user.</li>
 <li>(after assembly) the metadata</li>
 </ul>
 </div>
-<div id="outline-container-orgae82fc7" class="outline-5">
-<h5 id="orgae82fc7"><span class="section-number-5">7.2.2.1.</span> Creating a module</h5>
+<div id="outline-container-orgfd26277" class="outline-5">
+<h5 id="orgfd26277"><span class="section-number-5">7.2.2.1.</span> Creating a module</h5>
 <div class="outline-text-5" id="text-7-2-2-1">
 <ul class="org-ul">
 <li><i>Launch.</i> When the Sigma16 app is launched, it creates the
@@ -11600,8 +11614,8 @@ selected.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org96fefb7" class="outline-5">
-<h5 id="org96fefb7"><span class="section-number-5">7.2.2.2.</span> Selecting a module</h5>
+<div id="outline-container-org188e681" class="outline-5">
+<h5 id="org188e681"><span class="section-number-5">7.2.2.2.</span> Selecting a module</h5>
 <div class="outline-text-5" id="text-7-2-2-2">
 <p>
 The Modules page shows which module is currently selected,
@@ -11609,8 +11623,8 @@ and its source text is visible if you go to the Editor page.
 </p>
 </div>
 </div>
-<div id="outline-container-org068682a" class="outline-5">
-<h5 id="org068682a"><span class="section-number-5">7.2.2.3.</span> Changing a module</h5>
+<div id="outline-container-orgbb25178" class="outline-5">
+<h5 id="orgbb25178"><span class="section-number-5">7.2.2.3.</span> Changing a module</h5>
 <div class="outline-text-5" id="text-7-2-2-3">
 <ul class="org-ul">
 <li><i>Edit text.</i></li>
@@ -11619,8 +11633,8 @@ and its source text is visible if you go to the Editor page.
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd3bb65a" class="outline-5">
-<h5 id="orgd3bb65a"><span class="section-number-5">7.2.2.4.</span> Closing a module</h5>
+<div id="outline-container-orgf4f46cc" class="outline-5">
+<h5 id="orgf4f46cc"><span class="section-number-5">7.2.2.4.</span> Closing a module</h5>
 <div class="outline-text-5" id="text-7-2-2-4">
 <ul class="org-ul">
 <li><i>Close.</i></li>
@@ -11628,8 +11642,8 @@ and its source text is visible if you go to the Editor page.
 </div>
 </div>
 </div>
-<div id="outline-container-org3146db9" class="outline-4">
-<h4 id="org3146db9"><span class="section-number-4">7.2.3.</span> Modules page</h4>
+<div id="outline-container-org2fbeab7" class="outline-4">
+<h4 id="org2fbeab7"><span class="section-number-4">7.2.3.</span> Modules page</h4>
 <div class="outline-text-4" id="text-7-2-3">
 <ul class="org-ul">
 <li>In Modules tab, click Choose Files
@@ -11643,8 +11657,8 @@ modified, &#x2026;"</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org381b265" class="outline-4">
-<h4 id="org381b265"><span class="section-number-4">7.2.4.</span> Editor page</h4>
+<div id="outline-container-org5d028b8" class="outline-4">
+<h4 id="org5d028b8"><span class="section-number-4">7.2.4.</span> Editor page</h4>
 <div class="outline-text-4" id="text-7-2-4">
 <p>
 Editor operations on files and modules
@@ -11714,8 +11728,8 @@ and Open are for introducing a new module.
 </p>
 </div>
 </div>
-<div id="outline-container-orge6e88ee" class="outline-4">
-<h4 id="orge6e88ee"><span class="section-number-4">7.2.5.</span> Files</h4>
+<div id="outline-container-orgee752c3" class="outline-4">
+<h4 id="orgee752c3"><span class="section-number-4">7.2.5.</span> Files</h4>
 <div class="outline-text-4" id="text-7-2-5">
 <p>
 A source module may be stored in a file, although this is not
@@ -11818,8 +11832,8 @@ created module record.</li>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf5fc8d1" class="outline-3">
-<h3 id="orgf5fc8d1"><span class="section-number-3">7.3.</span> Fixed and relocatable values</h3>
+<div id="outline-container-orgd4f20e8" class="outline-3">
+<h3 id="orgd4f20e8"><span class="section-number-3">7.3.</span> Fixed and relocatable values</h3>
 <div class="outline-text-3" id="text-7-3">
 <p>
 A value is a 16-bit word.  An assembly language program uses
@@ -11845,8 +11859,8 @@ relocation</li>
 </ul></li>
 </ul>
 </div>
-<div id="outline-container-orgdb18f58" class="outline-4">
-<h4 id="orgdb18f58"><span class="section-number-4">7.3.1.</span> Expressions</h4>
+<div id="outline-container-org47020a2" class="outline-4">
+<h4 id="org47020a2"><span class="section-number-4">7.3.1.</span> Expressions</h4>
 <div class="outline-text-4" id="text-7-3-1">
 <p>
 An expression is syntax that denotes a value.
@@ -12043,8 +12057,8 @@ labels, constants, or may be calculated.
 </p>
 </div>
 </div>
-<div id="outline-container-org76e6404" class="outline-4">
-<h4 id="org76e6404"><span class="section-number-4">7.3.2.</span> Location counter</h4>
+<div id="outline-container-orgdc62197" class="outline-4">
+<h4 id="orgdc62197"><span class="section-number-4">7.3.2.</span> Location counter</h4>
 <div class="outline-text-4" id="text-7-3-2">
 <p>
 The assembler maintains a variable called the location
@@ -12068,8 +12082,8 @@ are set to the value and movability of the operand.
 </p>
 </div>
 </div>
-<div id="outline-container-orgc823c70" class="outline-4">
-<h4 id="orgc823c70"><span class="section-number-4">7.3.3.</span> Attributes</h4>
+<div id="outline-container-orgcb01f80" class="outline-4">
+<h4 id="orgcb01f80"><span class="section-number-4">7.3.3.</span> Attributes</h4>
 <div class="outline-text-4" id="text-7-3-3">
 <p>
 A machine language program consists of words stored in memory
@@ -12102,8 +12116,8 @@ the fixed values remain unchanged.
 </div>
 </div>
 </div>
-<div id="outline-container-orgb8a6557" class="outline-3">
-<h3 id="orgb8a6557"><span class="section-number-3">7.4.</span> Code generators</h3>
+<div id="outline-container-org7805a6f" class="outline-3">
+<h3 id="org7805a6f"><span class="section-number-3">7.4.</span> Code generators</h3>
 <div class="outline-text-3" id="text-7-4">
 <p>
 Each line of source code is an assembly language statement.
@@ -12159,8 +12173,8 @@ operands, then all text after the operation field is a comment.
 It is good practice always to begin a comment with a semicolon.</li>
 </ul>
 </div>
-<div id="outline-container-orgc410cf2" class="outline-4">
-<h4 id="orgc410cf2"><span class="section-number-4">7.4.1.</span> Instructions</h4>
+<div id="outline-container-org5fe7873" class="outline-4">
+<h4 id="org5fe7873"><span class="section-number-4">7.4.1.</span> Instructions</h4>
 <div class="outline-text-4" id="text-7-4-1">
 <p>
 Assembly language statements generally correspond to the
@@ -12558,8 +12572,8 @@ only displacements are placed in the relocation list.</li>
 </ul></li>
 </ul>
 </div>
-<div id="outline-container-org82ef449" class="outline-5">
-<h5 id="org82ef449"><span class="section-number-5">7.4.1.1.</span> Instruction set</h5>
+<div id="outline-container-org6cc6087" class="outline-5">
+<h5 id="org6cc6087"><span class="section-number-5">7.4.1.1.</span> Instruction set</h5>
 <div class="outline-text-5" id="text-7-4-1-1">
 <p>
 The following sections describe the instructions in groups
@@ -12573,8 +12587,8 @@ the architecture, the format is essential.)
 </div>
 </div>
 </div>
-<div id="outline-container-orgecf1344" class="outline-4">
-<h4 id="orgecf1344"><span class="section-number-4">7.4.2.</span> data</h4>
+<div id="outline-container-org604370d" class="outline-4">
+<h4 id="org604370d"><span class="section-number-4">7.4.2.</span> data</h4>
 <div class="outline-text-4" id="text-7-4-2">
 <p>
 The data statement specifies a sequence of constants to be
@@ -12630,8 +12644,8 @@ all numbers to be 4-digit hex constants, and does not require
 </div>
 </div>
 </div>
-<div id="outline-container-orgbdb1952" class="outline-3">
-<h3 id="orgbdb1952"><span class="section-number-3">7.5.</span> Directive</h3>
+<div id="outline-container-org8a53526" class="outline-3">
+<h3 id="org8a53526"><span class="section-number-3">7.5.</span> Directive</h3>
 <div class="outline-text-3" id="text-7-5">
 <p>
 A directive is an assembly language statement that gives
@@ -12702,8 +12716,8 @@ instruction or constant data.
 </table>
 </div>
 </div>
-<div id="outline-container-orge3fc0f1" class="outline-4">
-<h4 id="orge3fc0f1"><span class="section-number-4">7.5.1.</span> module</h4>
+<div id="outline-container-orgfdc693a" class="outline-4">
+<h4 id="orgfdc693a"><span class="section-number-4">7.5.1.</span> module</h4>
 <div class="outline-text-4" id="text-7-5-1">
 <p>
 A program may be organized as a collection of modules, where
@@ -12753,8 +12767,8 @@ arbitrary.
 </p>
 </div>
 </div>
-<div id="outline-container-org402ce0d" class="outline-4">
-<h4 id="org402ce0d"><span class="section-number-4">7.5.2.</span> import</h4>
+<div id="outline-container-org2ad5fed" class="outline-4">
+<h4 id="org2ad5fed"><span class="section-number-4">7.5.2.</span> import</h4>
 <div class="outline-text-4" id="text-7-5-2">
 <p>
 The import statement states that the value of an identifier
@@ -12777,8 +12791,8 @@ defined in Mod1 under the name abc.
 </p>
 </div>
 </div>
-<div id="outline-container-orgd89f6a5" class="outline-4">
-<h4 id="orgd89f6a5"><span class="section-number-4">7.5.3.</span> export</h4>
+<div id="outline-container-orgd565c83" class="outline-4">
+<h4 id="orgd565c83"><span class="section-number-4">7.5.3.</span> export</h4>
 <div class="outline-text-4" id="text-7-5-3">
 <p>
 An export statement says that the module is making the value
@@ -12814,8 +12828,8 @@ fcn      add    R1,R1,R1
 </div>
 </div>
 </div>
-<div id="outline-container-org1828b5e" class="outline-3">
-<h3 id="org1828b5e"><span class="section-number-3">7.6.</span> Assembly listing</h3>
+<div id="outline-container-org3b3cfee" class="outline-3">
+<h3 id="org3b3cfee"><span class="section-number-3">7.6.</span> Assembly listing</h3>
 <div class="outline-text-3" id="text-7-6">
 <p>
 The first section of the assembly listing shows each line of
@@ -12839,8 +12853,8 @@ the source code line where it was defined, and the source
 code lines where it was used.
 </p>
 </div>
-<div id="outline-container-org911f4fa" class="outline-4">
-<h4 id="org911f4fa"><span class="section-number-4">7.6.1.</span> equ</h4>
+<div id="outline-container-org20ce3f2" class="outline-4">
+<h4 id="org20ce3f2"><span class="section-number-4">7.6.1.</span> equ</h4>
 <div class="outline-text-4" id="text-7-6-1">
 <div class="org-src-container">
 <pre class="src src-Sigma16">codeWrite  equ  2
@@ -12862,8 +12876,8 @@ asize      equ  aend-astart
 </div>
 </div>
 </div>
-<div id="outline-container-orgfa81b94" class="outline-4">
-<h4 id="orgfa81b94"><span class="section-number-4">7.6.2.</span> reserve</h4>
+<div id="outline-container-orgbe163e7" class="outline-4">
+<h4 id="orgbe163e7"><span class="section-number-4">7.6.2.</span> reserve</h4>
 <div class="outline-text-4" id="text-7-6-2">
 <p>
 The <code>reserve</code> statement has one operand, which is a numeric
@@ -12892,8 +12906,8 @@ after the size of the <code>reserve</code> is needed.
 </p>
 </div>
 </div>
-<div id="outline-container-org74c5101" class="outline-4">
-<h4 id="org74c5101"><span class="section-number-4">7.6.3.</span> org</h4>
+<div id="outline-container-org617bbc8" class="outline-4">
+<h4 id="org617bbc8"><span class="section-number-4">7.6.3.</span> org</h4>
 <div class="outline-text-4" id="text-7-6-3">
 <p>
 The org statement sets the location counter to a specified
@@ -12915,8 +12929,8 @@ begins implicitly with org 0.
 </div>
 </div>
 </div>
-<div id="outline-container-org03f5442" class="outline-2">
-<h2 id="org03f5442"><span class="section-number-2">8.</span> Object code and linker</h2>
+<div id="outline-container-org48ef0e3" class="outline-2">
+<h2 id="org48ef0e3"><span class="section-number-2">8.</span> Object code and linker</h2>
 <div class="outline-text-2" id="text-8">
 <p>
 Small programs often consist of just one module (or file).
@@ -12960,8 +12974,8 @@ ignore the issues of modules and linking if you just want to
 write a andalone program.
 </p>
 </div>
-<div id="outline-container-orga5b623d" class="outline-3">
-<h3 id="orga5b623d"><span class="section-number-3">8.1.</span> Object language</h3>
+<div id="outline-container-orga58665c" class="outline-3">
+<h3 id="orga58665c"><span class="section-number-3">8.1.</span> Object language</h3>
 <div class="outline-text-3" id="text-8-1">
 <p>
 Object code is expressed in a textual language, so the object
@@ -12971,8 +12985,8 @@ specified using four hexadecimal characters rather than a
 word of binary data.
 </p>
 </div>
-<div id="outline-container-orgd5f91df" class="outline-4">
-<h4 id="orgd5f91df"><span class="section-number-4">8.1.1.</span> Object statement syntax</h4>
+<div id="outline-container-orgcf4f186" class="outline-4">
+<h4 id="orgcf4f186"><span class="section-number-4">8.1.1.</span> Object statement syntax</h4>
 <div class="outline-text-4" id="text-8-1-1">
 <p>
 The object language has a simple syntax and only a few types
@@ -13006,16 +13020,16 @@ contain different information.
 </p>
 </div>
 </div>
-<div id="outline-container-org276ac9f" class="outline-4">
-<h4 id="org276ac9f"><span class="section-number-4">8.1.2.</span> module</h4>
+<div id="outline-container-orgbe580dc" class="outline-4">
+<h4 id="orgbe580dc"><span class="section-number-4">8.1.2.</span> module</h4>
 </div>
 
-<div id="outline-container-orgf500433" class="outline-4">
-<h4 id="orgf500433"><span class="section-number-4">8.1.3.</span> org</h4>
+<div id="outline-container-orgd5c4987" class="outline-4">
+<h4 id="orgd5c4987"><span class="section-number-4">8.1.3.</span> org</h4>
 </div>
 
-<div id="outline-container-org87315b6" class="outline-4">
-<h4 id="org87315b6"><span class="section-number-4">8.1.4.</span> data</h4>
+<div id="outline-container-org7abea34" class="outline-4">
+<h4 id="org7abea34"><span class="section-number-4">8.1.4.</span> data</h4>
 <div class="outline-text-4" id="text-8-1-4">
 <p>
 data x0,x1,&#x2026;,x<sub>j-1</sub>
@@ -13034,8 +13048,8 @@ llc := llc + 1
 </div>
 </div>
 </div>
-<div id="outline-container-org511e603" class="outline-4">
-<h4 id="org511e603"><span class="section-number-4">8.1.5.</span> import</h4>
+<div id="outline-container-org68ec0c3" class="outline-4">
+<h4 id="org68ec0c3"><span class="section-number-4">8.1.5.</span> import</h4>
 <div class="outline-text-4" id="text-8-1-5">
 <p>
 General form
@@ -13057,12 +13071,12 @@ import  Mod3,ybit,03be,g
 </div>
 </div>
 </div>
-<div id="outline-container-orga5fd61a" class="outline-4">
-<h4 id="orga5fd61a"><span class="section-number-4">8.1.6.</span> export</h4>
+<div id="outline-container-org6b84dea" class="outline-4">
+<h4 id="org6b84dea"><span class="section-number-4">8.1.6.</span> export</h4>
 </div>
 
-<div id="outline-container-orgd409a5f" class="outline-4">
-<h4 id="orgd409a5f"><span class="section-number-4">8.1.7.</span> relocate</h4>
+<div id="outline-container-orgc2a3326" class="outline-4">
+<h4 id="orgc2a3326"><span class="section-number-4">8.1.7.</span> relocate</h4>
 <div class="outline-text-4" id="text-8-1-7">
 <p>
 The relocate statement specifies a list of addresses of words
@@ -13102,8 +13116,8 @@ Each location is relcated.  The word The addresses
 </div>
 </div>
 </div>
-<div id="outline-container-org8bd7654" class="outline-3">
-<h3 id="org8bd7654"><span class="section-number-3">8.2.</span> Module metadata</h3>
+<div id="outline-container-org6c0f94a" class="outline-3">
+<h3 id="org6c0f94a"><span class="section-number-3">8.2.</span> Module metadata</h3>
 <div class="outline-text-3" id="text-8-2">
 <p>
 The assembler and linker create metadata files which enable
@@ -13193,8 +13207,8 @@ source 32
 </div>
 </div>
 </div>
-<div id="outline-container-orge9bb0af" class="outline-3">
-<h3 id="orge9bb0af"><span class="section-number-3">8.3.</span> Linker</h3>
+<div id="outline-container-org2c0157a" class="outline-3">
+<h3 id="org2c0157a"><span class="section-number-3">8.3.</span> Linker</h3>
 <div class="outline-text-3" id="text-8-3">
 <ul class="org-ul">
 <li>GUI: selected module is main program and also receives the
@@ -13207,12 +13221,12 @@ the selected module always comes first in the executable.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc76679f" class="outline-3">
-<h3 id="orgc76679f"><span class="section-number-3">8.4.</span> Booter</h3>
+<div id="outline-container-org8a8f715" class="outline-3">
+<h3 id="org8a8f715"><span class="section-number-3">8.4.</span> Booter</h3>
 <div class="outline-text-3" id="text-8-4">
 </div>
-<div id="outline-container-org1c73283" class="outline-4">
-<h4 id="org1c73283"><span class="section-number-4">8.4.1.</span> Executable code</h4>
+<div id="outline-container-orgecc43ca" class="outline-4">
+<h4 id="orgecc43ca"><span class="section-number-4">8.4.1.</span> Executable code</h4>
 <div class="outline-text-4" id="text-8-4-1">
 <p>
 An executable module is written in the same language as
@@ -13241,12 +13255,12 @@ indicates that the program cannot be booted.
 </div>
 </div>
 </div>
-<div id="outline-container-orgacb5946" class="outline-2">
-<h2 id="orgacb5946"><span class="section-number-2">9.</span> Programming</h2>
+<div id="outline-container-org9a4fa84" class="outline-2">
+<h2 id="org9a4fa84"><span class="section-number-2">9.</span> Programming</h2>
 <div class="outline-text-2" id="text-9">
 </div>
-<div id="outline-container-orgfd24fec" class="outline-3">
-<h3 id="orgfd24fec"><span class="section-number-3">9.1.</span> Structure of a program</h3>
+<div id="outline-container-orgdb892f7" class="outline-3">
+<h3 id="orgdb892f7"><span class="section-number-3">9.1.</span> Structure of a program</h3>
 <div class="outline-text-3" id="text-9-1">
 <p>
 Simple ("static") variabls need to be declared with a data
@@ -13274,12 +13288,12 @@ The software conventions are:
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc267940" class="outline-3">
-<h3 id="orgc267940"><span class="section-number-3">9.2.</span> How to perform commmon tasks</h3>
+<div id="outline-container-org33cb138" class="outline-3">
+<h3 id="org33cb138"><span class="section-number-3">9.2.</span> How to perform commmon tasks</h3>
 <div class="outline-text-3" id="text-9-2">
 </div>
-<div id="outline-container-org29dafa6" class="outline-4">
-<h4 id="org29dafa6"><span class="section-number-4">9.2.1.</span> Using extract</h4>
+<div id="outline-container-org30625ef" class="outline-4">
+<h4 id="org30625ef"><span class="section-number-4">9.2.1.</span> Using extract</h4>
 <div class="outline-text-4" id="text-9-2-1">
 <p>
 A special case is to move a Boolean from one place to
@@ -13364,8 +13378,8 @@ Using a field mask
 </ul>
 </div>
 </div>
-<div id="outline-container-org03315bc" class="outline-4">
-<h4 id="org03315bc"><span class="section-number-4">9.2.2.</span> Copying one register to another</h4>
+<div id="outline-container-org868684f" class="outline-4">
+<h4 id="org868684f"><span class="section-number-4">9.2.2.</span> Copying one register to another</h4>
 <div class="outline-text-4" id="text-9-2-2">
 <p>
 Sometimes you want to copy a value from one register to
@@ -13385,8 +13399,8 @@ Since R12 + 0 = R12, this copies the value in R12 into R3.
 </div>
 </div>
 </div>
-<div id="outline-container-orga360fd4" class="outline-3">
-<h3 id="orga360fd4"><span class="section-number-3">9.3.</span> Compilation</h3>
+<div id="outline-container-org1495110" class="outline-3">
+<h3 id="org1495110"><span class="section-number-3">9.3.</span> Compilation</h3>
 <div class="outline-text-3" id="text-9-3">
 <p>
 There are two ways to handle variables:
@@ -13502,12 +13516,12 @@ have to follow one or the other all the time.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgcf56862" class="outline-3">
-<h3 id="orgcf56862"><span class="section-number-3">9.4.</span> Errors: avoiding, finding, and fixing</h3>
+<div id="outline-container-orgfff16f7" class="outline-3">
+<h3 id="orgfff16f7"><span class="section-number-3">9.4.</span> Errors: avoiding, finding, and fixing</h3>
 </div>
 
-<div id="outline-container-org59e79de" class="outline-3">
-<h3 id="org59e79de"><span class="section-number-3">9.5.</span> Procedure call and return</h3>
+<div id="outline-container-org3505d4b" class="outline-3">
+<h3 id="org3505d4b"><span class="section-number-3">9.5.</span> Procedure call and return</h3>
 <div class="outline-text-3" id="text-9-5">
 <p>
 A common usage of save and restore is to simplify procedure
@@ -13522,8 +13536,8 @@ frame, and the offset for saving the registers is normally a
 small value (such as 3 or similar).
 </p>
 </div>
-<div id="outline-container-org7dbe006" class="outline-4">
-<h4 id="org7dbe006"><span class="section-number-4">9.5.1.</span> Critical regions</h4>
+<div id="outline-container-org0167a4e" class="outline-4">
+<h4 id="org0167a4e"><span class="section-number-4">9.5.1.</span> Critical regions</h4>
 <div class="outline-text-4" id="text-9-5-1">
 <p>
 A testset instruction is not semantically equivalent to a
@@ -13569,8 +13583,8 @@ mutex variable.
 </p>
 </div>
 </div>
-<div id="outline-container-org9ba3ceb" class="outline-4">
-<h4 id="org9ba3ceb"><span class="section-number-4">9.5.2.</span> Robust programming</h4>
+<div id="outline-container-orgc5baddf" class="outline-4">
+<h4 id="orgc5baddf"><span class="section-number-4">9.5.2.</span> Robust programming</h4>
 <div class="outline-text-4" id="text-9-5-2">
 <p>
 *Use a systematic programming process
@@ -13612,12 +13626,12 @@ the details of your program.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgcd57afa" class="outline-4">
-<h4 id="orgcd57afa"><span class="section-number-4">9.5.3.</span> Error messages</h4>
+<div id="outline-container-org70ceff5" class="outline-4">
+<h4 id="org70ceff5"><span class="section-number-4">9.5.3.</span> Error messages</h4>
 </div>
 
-<div id="outline-container-orgb895f07" class="outline-4">
-<h4 id="orgb895f07"><span class="section-number-4">9.5.4.</span> Runtime debugging</h4>
+<div id="outline-container-org084d0ae" class="outline-4">
+<h4 id="org084d0ae"><span class="section-number-4">9.5.4.</span> Runtime debugging</h4>
 <div class="outline-text-4" id="text-9-5-4">
 <p>
 <b>What if an instruction doesn't do what you expected?</b>
@@ -13645,8 +13659,8 @@ the instruction is located.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org11c38b7" class="outline-4">
-<h4 id="org11c38b7"><span class="section-number-4">9.5.5.</span> Breakpoints</h4>
+<div id="outline-container-orgdb43f8c" class="outline-4">
+<h4 id="orgdb43f8c"><span class="section-number-4">9.5.5.</span> Breakpoints</h4>
 <div class="outline-text-4" id="text-9-5-5">
 <p>
 <b>(Note: the breakpoint system is not fully implemented yet;
@@ -13693,20 +13707,20 @@ state of the machine.
 </div>
 </div>
 </div>
-<div id="outline-container-org1f3d140" class="outline-2">
-<h2 id="org1f3d140"><span class="section-number-2">10.</span> Graphical User Interface</h2>
+<div id="outline-container-orgc238ef7" class="outline-2">
+<h2 id="orgc238ef7"><span class="section-number-2">10.</span> Graphical User Interface</h2>
 <div class="outline-text-2" id="text-10">
 </div>
-<div id="outline-container-org5b3ddd8" class="outline-3">
-<h3 id="org5b3ddd8"><span class="section-number-3">10.1.</span> Assembler</h3>
+<div id="outline-container-org36dd1c3" class="outline-3">
+<h3 id="org36dd1c3"><span class="section-number-3">10.1.</span> Assembler</h3>
 <div class="outline-text-3" id="text-10-1">
 <p>
 How to use the assembler page.
 </p>
 </div>
 </div>
-<div id="outline-container-org3423c92" class="outline-3">
-<h3 id="org3423c92"><span class="section-number-3">10.2.</span> Settings</h3>
+<div id="outline-container-org5199d11" class="outline-3">
+<h3 id="org5199d11"><span class="section-number-3">10.2.</span> Settings</h3>
 <div class="outline-text-3" id="text-10-2">
 <p>
 About the settings
@@ -13714,8 +13728,8 @@ About the settings
 </div>
 </div>
 </div>
-<div id="outline-container-orgab60d61" class="outline-2">
-<h2 id="orgab60d61"><span class="section-number-2">11.</span> Command line tools</h2>
+<div id="outline-container-orgad7e17d" class="outline-2">
+<h2 id="orgad7e17d"><span class="section-number-2">11.</span> Command line tools</h2>
 <div class="outline-text-2" id="text-11">
 <p>
 Several components of the app can be used by issuing commands in a
@@ -13733,7 +13747,7 @@ following command.  Use just the base name of the file
 (<code>ArrayMax</code>), and omit the extensions (<code>.asm.txt</code>).
 </p>
 
-<pre class="example" id="org72b0910">
+<pre class="example" id="org3c6b02b">
 sigma16 assemble ArrayMax
 </pre>
 
@@ -13744,13 +13758,13 @@ assembly listing file (<code>ArrayMax.lst.txt</code>), and a metadata file
 </p>
 </div>
 </div>
-<div id="outline-container-orge004847" class="outline-2">
-<h2 id="orge004847"><span class="section-number-2">12.</span> FAQ: Frequently Asked Questions</h2>
+<div id="outline-container-org8600aab" class="outline-2">
+<h2 id="org8600aab"><span class="section-number-2">12.</span> FAQ: Frequently Asked Questions</h2>
 </div>
 
 
-<div id="outline-container-orgbaa3b4e" class="outline-2">
-<h2 id="orgbaa3b4e"><span class="section-number-2">13.</span> Installation</h2>
+<div id="outline-container-org77fb3ad" class="outline-2">
+<h2 id="org77fb3ad"><span class="section-number-2">13.</span> Installation</h2>
 <div class="outline-text-2" id="text-13">
 <p>
 You can run most of Sigma16 in a web browser &#x2013; there's
@@ -13771,8 +13785,8 @@ also contains links to the source code and further
 information about the project.
 </p>
 </div>
-<div id="outline-container-org6f25252" class="outline-3">
-<h3 id="org6f25252"><span class="section-number-3">13.1.</span> Command line tools</h3>
+<div id="outline-container-org8e3eb0b" class="outline-3">
+<h3 id="org8e3eb0b"><span class="section-number-3">13.1.</span> Command line tools</h3>
 <div class="outline-text-3" id="text-13-1">
 <p>
 Sigma16 also contains some advanced features that use the
@@ -13785,12 +13799,12 @@ All of the software required is free and open source, and all
 of it runs on Windows, Macintosh, and Gnu/Linux.
 </p>
 </div>
-<div id="outline-container-org80e74b9" class="outline-4">
-<h4 id="org80e74b9"><span class="section-number-4">13.1.1.</span> node and npm</h4>
+<div id="outline-container-org48ce898" class="outline-4">
+<h4 id="org48ce898"><span class="section-number-4">13.1.1.</span> node and npm</h4>
 </div>
 
-<div id="outline-container-org05f17eb" class="outline-4">
-<h4 id="org05f17eb"><span class="section-number-4">13.1.2.</span> Configuring the shell</h4>
+<div id="outline-container-orgd6b7212" class="outline-4">
+<h4 id="orgd6b7212"><span class="section-number-4">13.1.2.</span> Configuring the shell</h4>
 <div class="outline-text-4" id="text-13-1-2">
 <p>
 Shell running bash
@@ -13810,8 +13824,8 @@ alias helloworld="node ${SIGMA16}/app/helloworld.js"
 </div>
 </div>
 </div>
-<div id="outline-container-org34aca9c" class="outline-4">
-<h4 id="org34aca9c"><span class="section-number-4">13.1.3.</span> Testing the installation</h4>
+<div id="outline-container-orgd2ab9ae" class="outline-4">
+<h4 id="orgd2ab9ae"><span class="section-number-4">13.1.3.</span> Testing the installation</h4>
 <div class="outline-text-4" id="text-13-1-3">
 <div class="org-src-container">
 <pre class="src src-Sigma16">$ node --version
@@ -13820,8 +13834,8 @@ v16.5.0
 </div>
 </div>
 </div>
-<div id="outline-container-orge115a31" class="outline-4">
-<h4 id="orge115a31"><span class="section-number-4">13.1.4.</span> Building Sigma16</h4>
+<div id="outline-container-org8edf6cd" class="outline-4">
+<h4 id="org8edf6cd"><span class="section-number-4">13.1.4.</span> Building Sigma16</h4>
 <div class="outline-text-4" id="text-13-1-4">
 <p>
 The Web version of Sigma16 contains several files that need
@@ -13846,12 +13860,12 @@ $ wat2wasm emcore.wat --enable-threads
 </div>
 </div>
 </div>
-<div id="outline-container-org38c4632" class="outline-4">
-<h4 id="org38c4632"><span class="section-number-4">13.1.5.</span> Files</h4>
+<div id="outline-container-orge0c0698" class="outline-4">
+<h4 id="orge0c0698"><span class="section-number-4">13.1.5.</span> Files</h4>
 </div>
 </div>
-<div id="outline-container-orga9ae418" class="outline-3">
-<h3 id="orga9ae418"><span class="section-number-3">13.2.</span> In case of problems</h3>
+<div id="outline-container-org4846efb" class="outline-3">
+<h3 id="org4846efb"><span class="section-number-3">13.2.</span> In case of problems</h3>
 <div class="outline-text-3" id="text-13-2">
 <p>
 If you encounter a problem with the app, please file a bug
@@ -13882,13 +13896,13 @@ including the registers.</li>
 </ul>
 
 <p>
-<a id="orgb3f4bb1"></a>
+<a id="org18145a2"></a>
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-org0cdd86b" class="outline-2">
-<h2 id="org0cdd86b"><span class="section-number-2">14.</span> Projects with Sigma16</h2>
+<div id="outline-container-orgc1c337e" class="outline-2">
+<h2 id="orgc1c337e"><span class="section-number-2">14.</span> Projects with Sigma16</h2>
 <div class="outline-text-2" id="text-14">
 <ul class="org-ul">
 <li>Sigma16 is intended for use in teaching, self-learning, and
@@ -13947,15 +13961,15 @@ also check that you do.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb7cb93a" class="outline-2">
-<h2 id="orgb7cb93a"><span class="section-number-2">15.</span> About Sigma16</h2>
+<div id="outline-container-org63050b6" class="outline-2">
+<h2 id="org63050b6"><span class="section-number-2">15.</span> About Sigma16</h2>
 <div class="outline-text-2" id="text-15">
 </div>
-<div id="outline-container-orgf9c4b58" class="outline-3">
-<h3 id="orgf9c4b58"><span class="section-number-3">15.1.</span> Copyright and license</h3>
+<div id="outline-container-org25c709e" class="outline-3">
+<h3 id="org25c709e"><span class="section-number-3">15.1.</span> Copyright and license</h3>
 </div>
-<div id="outline-container-org46a0cc2" class="outline-3">
-<h3 id="org46a0cc2"><span class="section-number-3">15.2.</span> Release notes</h3>
+<div id="outline-container-orgbf6812a" class="outline-3">
+<h3 id="orgbf6812a"><span class="section-number-3">15.2.</span> Release notes</h3>
 <div class="outline-text-3" id="text-15-2">
 <ul class="org-ul">
 <li><b>Permalink to the latest live release</b>
@@ -14222,9 +14236,9 @@ user interface</li>
 </ul></li>
 </ul>
 
-<div class="BUILD_ID" id="org2e3371f">
+<div class="BUILD_ID" id="org77f79b0">
 <p>
-Build: 2026-12-05 at 10:17
+Build: 2026-12-08 at 19:57
 </p>
 
 </div>
@@ -14234,7 +14248,7 @@ Build: 2026-12-05 at 10:17
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: John T. O'Donnell (<a href="mailto:john.t.odonnell9@gmail.com">john.t.odonnell9@gmail.com</a>)</p>
-<p class="date">Date: Version 4.0.9, November 2026</p>
+<p class="date">Date: Version 4.0.11, December 2026</p>
 <p class="creator"><a href="https://www.gnu.org/software/emacs/">Emacs</a> 30.1 (<a href="https://orgmode.org">Org</a> mode 9.7.11)</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>

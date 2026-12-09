@@ -22,6 +22,7 @@
 # not change anything in Sigma16/src/release, which should remain
 # immutable.
 
+
 # To change version
 #   1. visit Sigma16/src/package.json and edit the "version" line
 #   2. make SetVersion (reads version from json and updates)
@@ -192,11 +193,7 @@
 # make showconfig        display the configuration parameters
 # make assemble          assemble wat code
 # make ExIdx             build index html files for examples
-# make build             copy executable from dev source
-#                          to build/i.j.k
-# make installServer     copy server program to
-#                          server repository
-# make installBuild      copy dev build to server repository
+# make release           copy dev to release
 # make installHomepage   copy homepage files to
 #                          homepage repository
 
@@ -307,74 +304,23 @@ ShowConfig:
 
 .PHONY: SetVersion
 SetVersion:
-	echo "export const s16version = \"$(VERSION)\";" > src/base/version.mjs
-	echo "Version $(VERSION), $(MONTHYEAR)" > VERSION.txt
-	echo "Copyright (c) $(YEAR) John T. O'Donnell" > COPYRIGHT.txt
-	echo "#+MACRO: S16version Version $(VERSION), $(MONTHYEAR)" > docs/VersionMacro.org
+	echo "export const s16version = \"$(VERSION)\";" > dev/Sigma16/base/version.mjs
+	echo "Version $(VERSION), $(MONTHYEAR)" > dev/Sigma16/VERSION.txt
+	echo "Copyright (c) $(YEAR) John T. O'Donnell" > dev/Sigma16/COPYRIGHT.txt
+	echo "#+MACRO: S16version Version $(VERSION), $(MONTHYEAR)" > dev/Sigma16/docs/VersionMacro.org
 
 
 #----------------------------------------------------------------------
-# make CopyInstall
+# make release
 #----------------------------------------------------------------------
 
-#	@echo backup $(S16_INSTALL_VERSION_DIR)
+# Remove old release, and copy current dev to release
 
-# Install Sigma16 by copying the essential files from the source
-# repository into SigServer at S16_INSTALL_DIR.  From that
-# location, they can be served locally or pushed to the github
-# repository which will make them available online at the Render
-# server.  The destination, S16_INSTALL_DIR is, for example,
-# .../Sigma/src/SigServer/data/Sigma16/build/4.0.3/
+.PHONY: release
+release:
+	/bin/rm -rf release/*
+	cp -r dev/* release
 
-.PHONY: CopyInstall
-CopyInstall:
-#	ls $(S16_SERVER_BUILD_DIR)
-	@echo "Copying source from $(S16_DEV_SRC)"
-	@echo "Installing in $(S16_INSTALL_DIR)"
-	@echo Remove .bak if it exists
-	rm -rf $(S16_SERVER_BUILD_DIR)/$(S16_DEV_VERSION).bak
-	@echo Ensure build directory exists
-	touch $(S16_SERVER_BUILD_DIR)/$(S16_DEV_VERSION)
-	@echo Make build directory a .bak
-	mv -f $(S16_INSTALL_DIR) $(S16_SERVER_BUILD_DIR)/$(S16_DEV_VERSION).bak
-	@echo backup $(S16_SERVER_BUILD_DIR)/$(S16_DEV_VERSION).bak
-	@echo Make build directory for this version
-	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16
-
-	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/src
-	cp -u *.html $(S16_INSTALL_DIR)/Sigma16
-	cp -u *.txt  $(S16_INSTALL_DIR)/Sigma16
-
-	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/src/gui
-	cp -u src/gui/*.mjs $(S16_INSTALL_DIR)/Sigma16/src/gui
-	cp -u src/gui/*.css $(S16_INSTALL_DIR)/Sigma16/src/gui
-
-	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/src/base
-	cp -u src/base/*.mjs $(S16_INSTALL_DIR)/Sigma16/src/base
-
-	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/src/cli
-	cp -u src/cli/*.mjs $(S16_INSTALL_DIR)/Sigma16/src/cli
-
-	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/src/graphics
-	cp -u src/graphics/favicon.ico $(S16_INSTALL_DIR)/Sigma16/src/graphics
-
-	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/docs
-	chmod u+rwx $(S16_INSTALL_DIR)/Sigma16/docs
-	cp docs/*.css $(S16_INSTALL_DIR)/Sigma16/docs
-# 	cp -u docs/*.css $(S16_INSTALL_DIR)/Sigma16/docs
-	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/docs/welcome
-	cp -u docs/welcome/*.html $(S16_INSTALL_DIR)/Sigma16/docs/welcome
-	cp -u docs/welcome/*.css $(S16_INSTALL_DIR)/Sigma16/docs/welcome
-	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/docs/help
-	cp -u docs/help/*.html $(S16_INSTALL_DIR)/Sigma16/docs/help
-	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/docs/UserGuide
-	cp -u docs/UserGuide/*.html $(S16_INSTALL_DIR)/Sigma16/docs/UserGuide
-	cp -u docs/UserGuide/*.pdf $(S16_INSTALL_DIR)/Sigma16/docs/UserGuide
-
-	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/examples
-	cp -ur examples/* $(S16_INSTALL_DIR)/Sigma16/examples
-
-#	touch $(S16_INSTALL_DIR)
 
 #-----------------------------------------------------------------
 # Check style files are the same
@@ -393,33 +339,6 @@ CheckCss :
 userguide-clean :
 	rm *.aux *.bbl *.dvi *.toc *.idx *.ilg *listing
 	rm *.log *.out *.ind *.tex
-
-
-# ../docs/UserGuide/Sigma16UserGuide.pdf : ../docs/UserGuide/Sigma16UserGuide.tex \
-# 	  ../docs/UserGuide/Sigma16UserGuideText.tex
-# 	cd ../docs/UserGuide ; pdflatex --shell-escape Sigma16UserGuide
-# 	cd ../docs/UserGuide ; pdflatex --shell-escape Sigma16UserGuide
-# 	makeindex ../docs/UserGuide/Sigma16UserGuide
-# 	cd ../docs/UserGuide ; pdflatex --shell-escape Sigma16UserGuide
-
-#-------------------------------------------------------------
-# Ensure Sigma.sty and Sigma.css are latest version
-#-------------------------------------------------------------
-
-CheckStyle :
-	ls -l ../docs/UserGuide/*.sty  ../docs/UserGuide/*.css
-	ls -l ../../../../csbook/compsys/*.sty \
-           ../../../../csbook/compsys/*.css
-
-UpdateStyle : ../docs/UserGuide/Sigma.sty ../docs/UserGuide/Sigma.css
-
-../docs/UserGuide/Sigma.sty : ../../../../csbook/compsys/Sigma.sty
-	cp -u ../../../../csbook/compsys/Sigma.sty ../docs/UserGuide
-
-../docs/UserGuide/Sigma.css : ../../../../csbook/compsys/Sigma.css
-	cp -u ../../../../csbook/compsys/Sigma.css ../docs/UserGuide
-
-
 #-----------------------------------------------------------------
 # User Guide
 #-----------------------------------------------------------------
@@ -560,18 +479,6 @@ build:
 #	make assemble
 
 #-----------------------------------------------------------------
-# Install server
-#-----------------------------------------------------------------
-
-# Copy server to Heroku github source directory.  Using quotes
-# around $(SIGSERVER_REPOSITORY) in case it contains spaces
-
-.PHONY: installServer
-installServer:
-	cp -u src/server/runserver.mjs $(SIGSERVER_REPOSITORY)/src/server
-	cp -u src/server/sigserver.mjs $(SIGSERVER_REPOSITORY)/src/server
-
-#-----------------------------------------------------------------
 # Install home page
 #-----------------------------------------------------------------
 
@@ -595,6 +502,56 @@ AssembleExamples :
 ListExamples :
 	find ../Examples \( -name '*.asm.txt' \) -exec echo {} \;
 
+
+#----------------------------------------------------------------------
+# DEPRECATED
+#----------------------------------------------------------------------
+
+# make build             copy executable from dev source
+#                          to build/i.j.k
+# make installServer     copy server program to
+#                          server repository
+# make installBuild      copy dev build to server repository
+
+
+# ../docs/UserGuide/Sigma16UserGuide.pdf : ../docs/UserGuide/Sigma16UserGuide.tex \
+# 	  ../docs/UserGuide/Sigma16UserGuideText.tex
+# 	cd ../docs/UserGuide ; pdflatex --shell-escape Sigma16UserGuide
+# 	cd ../docs/UserGuide ; pdflatex --shell-escape Sigma16UserGuide
+# 	makeindex ../docs/UserGuide/Sigma16UserGuide
+# 	cd ../docs/UserGuide ; pdflatex --shell-escape Sigma16UserGuide
+
+#-------------------------------------------------------------
+# Ensure Sigma.sty and Sigma.css are latest version
+#-------------------------------------------------------------
+
+CheckStyle :
+	ls -l ../docs/UserGuide/*.sty  ../docs/UserGuide/*.css
+	ls -l ../../../../csbook/compsys/*.sty \
+           ../../../../csbook/compsys/*.css
+
+UpdateStyle : ../docs/UserGuide/Sigma.sty ../docs/UserGuide/Sigma.css
+
+../docs/UserGuide/Sigma.sty : ../../../../csbook/compsys/Sigma.sty
+	cp -u ../../../../csbook/compsys/Sigma.sty ../docs/UserGuide
+
+../docs/UserGuide/Sigma.css : ../../../../csbook/compsys/Sigma.css
+	cp -u ../../../../csbook/compsys/Sigma.css ../docs/UserGuide
+
+
+
+#-----------------------------------------------------------------
+# Install server
+#-----------------------------------------------------------------
+
+# Copy server to Heroku github source directory.  Using quotes
+# around $(SIGSERVER_REPOSITORY) in case it contains spaces
+
+.PHONY: installServer
+installServer:
+	cp -u src/server/runserver.mjs $(SIGSERVER_REPOSITORY)/src/server
+	cp -u src/server/sigserver.mjs $(SIGSERVER_REPOSITORY)/src/server
+
 #-----------------------------------------------------------------
 # Clean up files
 #-----------------------------------------------------------------
@@ -609,3 +566,67 @@ clean :
 	  -o -name '*fls' \
 	  -o -name '*fdb_latexmk' \
 	  -o -name 'temp*' \) -delete
+
+
+#----------------------------------------------------------------------
+# make CopyInstall DEPRECATED
+#----------------------------------------------------------------------
+
+#	@echo backup $(S16_INSTALL_VERSION_DIR)
+
+# Install Sigma16 by copying the essential files from the source
+# repository into SigServer at S16_INSTALL_DIR.  From that
+# location, they can be served locally or pushed to the github
+# repository which will make them available online at the Render
+# server.  The destination, S16_INSTALL_DIR is, for example,
+# .../Sigma/src/SigServer/data/Sigma16/build/4.0.3/
+
+.PHONY: CopyInstall
+CopyInstall:
+#	ls $(S16_SERVER_BUILD_DIR)
+	@echo "Copying source from $(S16_DEV_SRC)"
+	@echo "Installing in $(S16_INSTALL_DIR)"
+	@echo Remove .bak if it exists
+	rm -rf $(S16_SERVER_BUILD_DIR)/$(S16_DEV_VERSION).bak
+	@echo Ensure build directory exists
+	touch $(S16_SERVER_BUILD_DIR)/$(S16_DEV_VERSION)
+	@echo Make build directory a .bak
+	mv -f $(S16_INSTALL_DIR) $(S16_SERVER_BUILD_DIR)/$(S16_DEV_VERSION).bak
+	@echo backup $(S16_SERVER_BUILD_DIR)/$(S16_DEV_VERSION).bak
+	@echo Make build directory for this version
+	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16
+
+	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/src
+	cp -u *.html $(S16_INSTALL_DIR)/Sigma16
+	cp -u *.txt  $(S16_INSTALL_DIR)/Sigma16
+
+	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/src/gui
+	cp -u src/gui/*.mjs $(S16_INSTALL_DIR)/Sigma16/src/gui
+	cp -u src/gui/*.css $(S16_INSTALL_DIR)/Sigma16/src/gui
+
+	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/src/base
+	cp -u src/base/*.mjs $(S16_INSTALL_DIR)/Sigma16/src/base
+
+	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/src/cli
+	cp -u src/cli/*.mjs $(S16_INSTALL_DIR)/Sigma16/src/cli
+
+	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/src/graphics
+	cp -u src/graphics/favicon.ico $(S16_INSTALL_DIR)/Sigma16/src/graphics
+
+	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/docs
+	chmod u+rwx $(S16_INSTALL_DIR)/Sigma16/docs
+	cp docs/*.css $(S16_INSTALL_DIR)/Sigma16/docs
+# 	cp -u docs/*.css $(S16_INSTALL_DIR)/Sigma16/docs
+	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/docs/welcome
+	cp -u docs/welcome/*.html $(S16_INSTALL_DIR)/Sigma16/docs/welcome
+	cp -u docs/welcome/*.css $(S16_INSTALL_DIR)/Sigma16/docs/welcome
+	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/docs/help
+	cp -u docs/help/*.html $(S16_INSTALL_DIR)/Sigma16/docs/help
+	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/docs/UserGuide
+	cp -u docs/UserGuide/*.html $(S16_INSTALL_DIR)/Sigma16/docs/UserGuide
+	cp -u docs/UserGuide/*.pdf $(S16_INSTALL_DIR)/Sigma16/docs/UserGuide
+
+	mkdir -p -m700 $(S16_INSTALL_DIR)/Sigma16/examples
+	cp -ur examples/* $(S16_INSTALL_DIR)/Sigma16/examples
+
+#	touch $(S16_INSTALL_DIR)
