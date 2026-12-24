@@ -3,141 +3,126 @@
 
 * Sigma16
 
-** Quick start
-
-- For full documentation, see
-  [[file:src/dev/docs/UserGuide/Sigma16UserGuide.html]].
-- Sigma16 runs in a browser: Chrome, Edge, Opera, and other
-  Chromium browsers.  It doesn't work on Safari or Firefox.
-- To run Sigma16 on Internet server (no download or installation
-  needed), visit the Sigma16 Home Page at
-  [[https://jtod.github.io/home/Sigma16]] and click the prominent
-  *Run* link.
-- To run in a bash shell on a local computer, without Internet
-  access, download the source from
-  [[https://github.com/jtod/Sigma16]], enter *bash
-  localserver.bash*, and visit
-  [[http://localhost:3000/Sigma16/dev/Sigma16.html]].
-
-** Introduction
-
-Sigma16 is a computer architecture designed for research and teaching
-in computer systems.  This application provides a complete environment
-for experimenting with the architecture, including an editor,
-assembler, linker, emulator, and an integrated development environment
-(IDE) with a graphical user interface.
-
-Sigma16 is suitable for use in a first course on computer systems.  No
-prior knowledge of computer architecture is required; the only
-prerequisite is some general experience with programming.  But Sigma16
-is not limited to beginners: by following through the documentation
-and examples, you will gain understanding of machine and assembly
-language, as well as intermediate and advanced programming techniques.
-
-This is free software, available at
-[[https://github.com/jtod/Sigma16]] under the GPL-3 license.
-
-** Don't need to install: Sigma16 runs in browser
-
-Sigma16 runs in a web browser: you don't need to download or install
-anything.  To launch the app, just visit the Sigma16 Home Page,
-[[https://jtod.github.io/home/Sigma16/]], and *Click to run Sigma16*.
-
-Sigma16 Version 3.8.x runs on current (2024) versions of the following
-browsers: Chrome, Edge, and Opera.  It is not currently supported on
-Safari or Firefox.
-
-It is also possible to download the software and run it locally,
-without Internet access.  There are command line tools for running the
-assembler and linker in a shell, and the GUI can also be executed on a
-local machine.  See the Installation section in the User Guide.
-
-** Documentation and examples
-
-The running app displays the User Guide, which shows how to get
-started step by step.  Just launch the app and follow the tutorials.
-You can also access the User Guide directly, without launching the
-app:
-
-- [[https://sigma16.herokuapp.com/Sigma16/build/release/Sigma16/docs/UserGuide/Sigma16UserGuide.html][User Guide (html)]]
-- [[https://sigma16.herokuapp.com/Sigma16/build/release/Sigma16/docs/UserGuide/Sigma16UserGuide.pdf][User Guide (pdf)]]
-
-The app contains a collection of example programs.  The User Guide
-begins with tutorials that introduce the system step by step, showing
-how the examples work, followed by a reference specification of the
-architecture, instruction set, and assembly language.
-
-The examples include basic programming, compilation patterns,
-conditionals, loops, arrays, logic, bit manipulation, records,
-arithmetic on large natural numbers ("bignum"), modules, import and
-export, linking, relocation, pointers, lists, trees, graphs,
-concurrency, mutual exclusion, memory management, and threads and
-processes.
-
-** Running locally without Internet
-
-In the Sigma16 directory, enter this command:
-
-#+BEGIN_EXAMPLE
-bash startlocal.bash
-#+END_EXAMPLE
-
-This will start the server.  Now you can visit
-http://localhost:3000/Sigma16/dev/Sigma16.html in your browser.
-Sigma16 runs on browsers based on the Chromium engine, including
-Edge, Chrome, Opera.  It does not work on Safari or Firefox.
-
-** Architecture
+Sigma16 is a computer architecture designed for research and
+teaching in computer systems.  This application provides a
+complete environment for experimenting with the architecture,
+including an editor, assembler, linker, emulator, and an
+integrated development environment (IDE) with a graphical user
+interface.
 
 The architecture is designed to be simple enough for beginners to
 learn easily, yet flexible enough to support advanced programming
 techniques, including systems programming.  This is a 16-bit
-architecture; all registers and memory locations are 16 bit words, and
-addresses are 16 bits.
+architecture; all registers and memory locations are 16 bit words,
+and addresses are 16 bits.
 
-A subset of the architecture called /Core/ is suitable for elementary
-courses in computer systems.  Core has 17 instructions, with some
-additional pseudoinstructions for convenience.
+A subset of the architecture called /Core/ is suitable for
+elementary courses in computer systems.  Core has 17 instructions,
+with some additional pseudoinstructions for convenience.
 
-The full architecture, called /Standard/, has additional instructions
-for logic, bit fields, arithmetic on large natural numbers, and
-systems programming.
+The full architecture, called /Standard/, has additional
+instructions for logic, bit fields, arithmetic on large natural
+numbers, and systems programming.
+
+Sigma16 is suitable for use in a first course on computer systems.
+No prior knowledge of computer architecture is required; the only
+prerequisite is some general experience with programming.  But
+Sigma16 is not limited to beginners: by following through the
+documentation and examples, you will gain understanding of machine
+and assembly language, as well as intermediate and advanced
+programming techniques.
+
+For full documentation, see
+[[file:src/release/Sigma16/docs/UserGuide/Sigma16UserGuide.html]].
+This describes the architecture and instruction set and shows how
+to use the software tools.  For an explanation of the
+implementation, directory and file structure, see the Installation
+section.
+
+** Running Sigma16
+
+Sigma16 runs in a web browser.  This makes it portable across all
+operating systems that support a browser.  It runs on Chrome,
+Edge, Opera, and other browsers based on the Chromium engine.  It
+doesn't work on Safari or Firefox.
+
+*** Run on Internet: no download or installation needed
+
+This is the easiest way to run Sigma16: you don't need to download
+or install anything.  Just click on a link and it will run:
+
+1. Visit the Sigma16 Home Page at
+  [[https://jtod.github.io/home/Sigma16]]
+2. Click the prominent *Click to Run Sigma16* link.
+
+*** Install and run on local computer  
+
+Alternatively, you can download Sigma16 and run it on a local
+computer.  The installation requires having node.js installed.
+After the download, you can then run it locally without further
+internet access.  Also, this approach provides command line tools
+for running the assembler and linker in a shell (see the
+Installation section in the User Guide).
+
+1. Visit [[https://nodejs.org/en/download]] and install node.js.
+   It runs on Windows, Macintosh, and Linux.
+2. Download the Sigma16 source.  Visit
+   [[https://github.com/jtod/Sigma16]], click the prominent green
+   *Code* link, select *Download ZIP* from the dropdown, and unzip
+   it in your file space.
+3. In your shell, go to the Sigma16 directory and enter *bash
+   localserver.bash*
+4. In your browser, visit
+   [[http://localhost:3000/Sigma16/release/Sigma16.html]].
+
+** Getting started
+
+The running app displays the User Guide, which shows how to get
+started step by step.  Just launch the app and follow the
+tutorials.  You can also access the User Guide directly, without
+launching the app at
+[[file:src/release/Sigma16/docs/UserGuide/Sigma16UserGuide.html]].
+
+The app contains a collection of example programs.  The User Guide
+begins with tutorials that introduce the system step by step,
+showing how the examples work, followed by a reference
+specification of the architecture, instruction set, and assembly
+language.
+
+You can find the example programs at
+[[file:src/release/Sigma16/Examples]].
+
+The examples include basic programming, compilation patterns,
+conditionals, loops, arrays, logic, bit manipulation, records,
+arithmetic on large natural numbers ("bignum"), modules, import
+and export, linking, relocation, pointers, lists, trees, graphs,
+concurrency, mutual exclusion, memory management, and threads and
+processes.
 
 ** Digital circuit
 
-There is also a digital circuit, available separately, that implements
-the Core architecture.  The circuit is specified at the level of logic
-gates and flip flops, and is expressed in Hydra, a functional computer
-hardware description language: [[https://github.com/jtod/Hydra]].
-Hydra can simulate the circuit, so the example programs in the Core
-architecture can run on the circuit as well as the emulator.
+There is also a digital circuit, available separately, that
+implements the Core architecture.  The circuit is specified at the
+level of logic gates and flip flops, and is expressed in Hydra, a
+functional computer hardware description language:
+[[https://github.com/jtod/Hydra]].  Hydra can simulate the
+circuit, so the example programs in the Core architecture can run
+on the circuit as well as the emulator.
 
-** About the Sigma16 software
+** Copyright and license
 
-The latest version is available on the Source Repository
-[[https://github.com/jtod/Sigma16]].
-
-The version number is given in the =VERSION.txt= file in the source
-directory.  It's also given in the running app on the Welcome page,
-the User Guide, and the Options page.
-
-The architecture, implementation, circuits, documentation, and
-examples are designed and written by John O'Donnell,
-[[https://jtod.github.io/index.html]].
-
-- Copyright (C) 2024 John T. O'Donnell
-- License: GNU GPL Version 3.  The full text of the license is given
-  in the source repository in Sigma16/LICENSE, as well as at
-  [[https://www.gnu.org/licenses][https://www.gnu.org/licenses]].
+Sigma16 is designed and implemented by John O'Donnell,
+[[https://jtod.github.io/index.html]].  Copyright (c) 2026 John
+T. O'Donnell.
 
 Sigma16 is free software: you can redistribute it and/or modify it
-under the terms of the GNU General Public License version 3.
-
-Sigma16 is distributed in the hope that it will be useful, but WITHOUT
-ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
-FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
-for more details.
-
-You should have received a copy of the GNU General Public License
-along with Sigma16.  If not, see
+under the terms of the GNU General Public License version 3, which
+is available at
 [[https://www.gnu.org/licenses][https://www.gnu.org/licenses]].
+The source code is available at
+[[https://github.com/jtod/Sigma16]].
+
+Sigma16 is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+General Public License for more details.

@@ -2819,6 +2819,27 @@ exactly the same way.  These are also equivalent:
 ** Branching to pc-relative address (???) :noexport:
 
 #+BEGIN_EXAMPLE
+|----------------------------------------------------------+-------------+----------------------|
+| <<brc0-t>> [[brc0-d][_brc0_]] brc0 Rd,e,fgh              | eD0aA       | if R[d].e=0          |
+| [e,0a] iEXP/ ??                                          |             | then pc:=pc+fgh      |
+| logicf R9,R3,7,15,2                                      | eD0a 37f2   |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| <<brc1-t>> [[brc1-d][_brc1_]] Rd,e,fgh                   | eD0b        | if R[d].e=1          |
+| [e,0b] ???                                               |             | then pc:=pc+fgh      |
+| logicf R9,R3,7,15,2                                      | eD0b 37f2   |                      |
+|----------------------------------------------------------+-------------+----------------------|
+|----------------------------------------------------------+-------------+----------------------|
+| <<brz-t>> [[brz-d][_brz_]] Rd,efgh                       | eD0c        | if R[d]=0000         |
+| [e,0c] ???                                               |             | then pc:=pc+efgh     |
+| logicf R9,R3,7,15,2                                      | e900 37f2   |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| <<brnz-t>> [[brnz-d][_brnz_]] Rd,efgh                    | eD0d        | if R[d]!=0000        |
+| [e,0d] ???                                               |             | then pc:=pc+efgh     |
+| logicf R9,R3,7,15,2                                      | e900 37f2   |                      |
+|----------------------------------------------------------+-------------+----------------------|
+#+END_EXAMPLE
+
+#+BEGIN_EXAMPLE
 Testing aardvark
 #+END_EXAMPLE
 
@@ -4842,159 +4863,6 @@ Examples
 #+END_SRC
 
 
-*** Stacks
-
-- Instructions: [[push-d][push]], [[pop-d][pop]], [[top-d][top]]
-  
-Three instructions (push, pop, top) support operations on a
-stack represented as an array of contiguous elements, where
-the stack grows from lower to higher addresses.  These
-instructions provide safe operations: they never overwrite
-memory outside the stack, and they indicate stack underflow
-and overflow by setting the condition code and optionaly
-performing an exception.
-
-A stack is represented by three addresses, which are provided
-to the push, pop, and top instructions in registers:
-- The /stack base/ is the address of the first word allocated
-  for the stack.
-- The /stack limit/ is the address of the last word allocated
-  for the stack.
-- The /stack top/ is the address of the stack element that
-  was pushed most recently.
-
-Although three addresses are required to characterise the
-state of a stack, each individual stack instruction (push,
-pop, top) requires only two of those addresses.  These are
-supplied as the Ra and Rb operands, while Rd is used to
-supply or receive the data value.
-
-The maximum number of elements the stack may contain is
-/stack limit/ - /stack base/ + 1.  Normally, /stack limit/ is
-greater than /stack base/.  If they are equal, there is only
-one word allocated for the stack (which is generally not
-useful), and if /stack base/ > /stack limit/ then no memory
-at all is allocated and every stack operation will signal an
-underflow or overflow error.
-
-If the stack is not empty, then /stack top/ is the address of
-the top element in the stack.  If the stack is empty, then
-/stack top/ must be /stack base/ - 1.
-
-A stack can be created and initialized by allocating a region
-of memory, setting /stack base/ to the first word and /stack
-limit/ to the last word, and setting /stack top/ to /stack
-base/ - 1.
-
-<<push-d>>
-**** push
-
-The [[push-t][push]] instruction pushes an element onto a stack.  It is
-RRR format, and its general form is:
-
-#+BEGIN_SRC Sigma16 exports: code
-      push   Rd,Ra,Rb
-#+END_SRC
-
-- Rd = /stack data/: value to be pushed, unchanged
-- Ra = /stack top/: incremented unless stack was full
-- Rb = /stack limit/: unchanged
-- R15 condition code indicates stack overflow
-- System interrupt request register indicates stack overflow
-
-This instruction pushes the word in Rd onto a stack with
-/stack top/ in Rd and /stack limit/ in Rb, provided that the
-stack is not full.  The push stores the data word in Ra into
-memory and increments /stack top/ Rd.  If the stack is full,
-nothing is stored into memory and a stack overflow error is
-indicated in the condition code and interrupt request
-registers; an interrupt will occur if interrupts are enabled
-and the stack mask bit is set.  The operational semantics is:
- 
-#+BEGIN_SRC Sigma16 exports: code
-if Ra < Rb
-  then Ra := Ra + 1; mem[Ra] := Rd
-  else R15.sovfl := 1, req.sovfl := 1
-#+END_SRC
-  
-If Rd = Rb this means the stack completely fills the region
-of memory allocated for the stack, and there is no space to
-store a new element.  In this case, the push instruction does
-not store Ra, it doesn't modify Rd, it doesn't modify memory
-outside the block, and it doesn't overwrite data in the
-stack.  Instead, the instruction indicates a stack overflow
-by setting the sovfl (stack overflow) bit in the condition
-code (R15), and it also sets the stack fault bit in the
-interrupt request register.  If interrupts are enabled and
-the stack fault bit is set in the interrupt mask register,
-then an interrupt will occur after the push instruction
-completes.  There will be no interrupt if interrupts are
-disabled, or the stack fault bit is not set in the mask
-register.
-
-<<pop-d>>
-**** pop
-
-The [[pop-t][pop]] instruction removes an element onto a stack and
-returns it.  The instruction is RRR format, and its general
-form is:
-
-#+BEGIN_SRC Sigma16 exports: code
-      pop    Rd,Ra,Rb
-#+END_SRC
-
-- Rd = /stack data/: destination for the popped stack element
-- Ra = /stack top/: decremented unless stack was empty
-- Rb = /stack base/: unchanged
-- R15 condition code indicates stack underflow
-- System interrupt request register indicates stack underflow
-
-This instruction pops the word from a stack with /stack top/
-in Ra and /stack base/ in Rb, provided that the stack is not
-empty.  The pop loads the top element of the stack into Rd
-and decrements /stack top/.  If the stack is empty, /stack
-top/ is not decremented, Rd is not modified, and a stack
-underflow error is indicated in the condition code and
-interrupt request registers; an interrupt will occur if
-interrupts are enabled and the stack mask bit is set.  The
-operational semantics is:
-
-#+BEGIN_SRC Sigma16 exports: code
-if Ra >= Rb
-  then Rd := mem[Ra]; Ra := Ra - 1
-  else R15.suvfl := 1, req.suvfl := 1
-#+END_SRC
-
-<<top-d>>
-**** top
-
-The [[top-t][top]] instruction returns the top element on a stack but
-does not remove it.  The instruction is RRR format, and its
-general form is:
-
-#+BEGIN_SRC Sigma16 exports: code
-      top    Rd,Ra,Rb
-#+END_SRC
-
-- Rd = /stack data/: destination for the top element of the
-  stack; unchanged if stack is empty
-- Ra = /stack top/: unchanged
-- Rb = /stack base/: unchanged
-- R15 condition code indicates stack underflow
-- System interrupt request register indicates stack underflow
-
-This instruction loads the element at /stack top/ into Rd,
-provided that the stack is not empty.  If the stack is empty,
-Rd is not modified and a stack underflow error is indicated
-in the condition code and interrupt request registers; an
-interrupt will occur if interrupts are enabled and the stack
-mask bit is set.  The operational semantics is:
-
-#+BEGIN_SRC Sigma16 exports: code
-if Ra >= Rb
-  then Rd := mem[Ra]
-  else R15.suvfl := 1, req.suvfl := 1
-#+END_SRC
 
 *** Stack frames
 
@@ -5383,181 +5251,10 @@ function and procedure calls.
 </div>
 #+END_EXPORT
 
-*** Branches (???)
-
-A branch instruction transfers control to another address,
-rather than to the following instruction. The destination
-address is specified as an offset relative to the value of
-the pc (after the pc has been incremented).  A branch can be
-used to implement a goto statement.  (See also [[*Jumps][Jumps]].)
-
-The operand is a 16-bit natural number called the /offset/.
-This is added to (brf) or subtracted from (brb) the current
-value of the pc register.  Since the pc is incremented as the
-instruction is fetched, an offset of 0 refers to the
-instruction after the brf/brb.
-
-#+BEGIN_SRC Sigma16 exports: code
-a    brf  3
-     add  R0,R0,R0  ; brf 0 would go here
-     add  R0,R0,R0  ; brf 1 would go here
-     add  R0,R0,R0  ; brf 2 would go here
-b    add  R0,R0,R0  ; the instruction a actually goes here
-#+END_SRC
-
-Normally the operand is expressed as a label rather than a
-constant.
-
-#+BEGIN_SRC Sigma16 exports: code
-a    brf  b
-     add  R0,R0,R0
-     add  R0,R0,R0
-     add  R0,R0,R0
-b    add  R0,R0,R0  ; the instruction a goes here
-#+END_SRC
-
-If the operand is expressed as a number (brf 3), the
-assembler uses the number in the machine instruction.
-However, if the operand is expressed as a lable (brf b), the
-assembler calculates the correct offset value and inserts
-that into the machine instruction.
-
-In order to implement /goto xyz/, use =brf xyz= (branch
-forward) if =xyz= occurs after the branch instruction, and
-use =brb xyz= (branch backward) if =xyz= occurs before the
-branch.
-
-<<brc0-d>>
-<<brc1-d>>
-**** brc0, brc1
-
-[[brc0-t][brc0]] and [[brc1-t][brc1]] There are two conditional
-branch instructions that perform a branch based on the value of a
-bit in a register.  For example, brc0 R7,3,xyz means "if bit 3 of
-R7 is 0 then go to xyz".
-
-#+BEGIN_EXPORT html
-<div style="overflow-x: auto">
-#+END_EXPORT
-|--------------------+------------------------|
-| assembly language  | brc0 Rd,e,fgh          |
-| instruction format | EXP                    |
-| opcode             | e,00                   |
-| machine language   | {$e d $00} {e fgh}     |
-| effect             | R[d].e=0 -> pc:=pc+fgh |
-|--------------------+------------------------|
-#+BEGIN_EXPORT html
-</div>
-#+END_EXPORT
-
-brc1 is similar to brc0, but it branches if the specified bit
-is 1.
-
-#+BEGIN_EXPORT html
-<div style="overflow-x: auto">
-#+END_EXPORT
-|--------------------+------------------------|
-| assembly language  | brc1 Rd,e,fgh          |
-| instruction format | EXP                    |
-| opcode             | e,01                   |
-| machine language   | {$e d $01} {e fgh}     |
-| effect             | R[d].e=1 -> pc:=pc+fgh |
-|--------------------+------------------------|
-#+BEGIN_EXPORT html
-</div>
-#+END_EXPORT
-
-These instructions are somewhat similar to jumpc0 and jumpc1,
-but there are two key differences:
-
-- The branch instructions can use any bit in any register of
-  the register file to determine whether the branch will take
-  place, but the jump instructions can use only a bit in the
-  condition code R15.
-- The branch instructions are pc-relative, but the jump
-  instructions give the absolute address of the destination.
-
-<<brz-d>>
-<<brnz-d>>
-**** brz, brnz
-
-These [[brz-t][brz]] and [[brnz-t][brnz]] instructions perform a branch if a specified register
-is either equal to 0 (z), or not equal to 0 (nz).  Equal to 0
-means every bit in the register is 0; not equal to 0 means
-some bit in the register is 1.
-
-#+BEGIN_EXPORT html
-<div style="overflow-x: auto">
-#+END_EXPORT
-|--------------------+--------------------------|
-| assembly language  | brz Rd,efgh              |
-| instruction format | EXP                      |
-| opcode             | e,02                     |
-| machine language   | {$e d $02} {efgh}        |
-| effect             | R[d]=0000 -> pc:=pc+efgh |
-|--------------------+--------------------------|
-#+BEGIN_EXPORT html
-</div>
-#+END_EXPORT
-
-brnz is similar, but it branches if the register is not zero
-(i.e. any bit in Rd is 1).  For example, brnz R3,dest means
-"if R3 !=0 then goto dest".
-
-#+BEGIN_EXPORT html
-<div style="overflow-x: auto">
-#+END_EXPORT
-|--------------------+---------------------------|
-| assembly language  | brnz Rd,efgh              |
-| instruction format | EXP                       |
-| opcode             | e,03                      |
-| machine language   | {$e d $03} {efgh}         |
-| effect             | R[d]!=0000 -> pc:=pc+efgh |
-|--------------------+---------------------------|
-#+BEGIN_EXPORT html
-</div>
-#+END_EXPORT
-
 <<dispatch-d>>
 **** dispatch
 
-The [[dispatch-t][dispatch]] instruction implements a branch table.  It
-provides an efficient way to implement a case statement using
-a binary code.
-
-Suppose =code= is a variable that contains a natural number, such
-that $0 \leq code < 8$.  The following set of instructions will
-branch to a specific destination depending on the value of the
-code.
-
-#+BEGIN_SRC Sigma16 exports: code
-   dispatch R8,3,0       ; 38 dispatch 3-bit code
-   brf    caseA        ; if code=0 then goto caseA
-   brf    caseB        ; if code=1 then goto caseB
-   brf    caseC        ; if code=2 then goto caseC
-   brf    caseD        ; if code=3 then goto caseD
-   brf    caseE        ; if code=4 then goto caseE
-   brf    caseF        ; if code=5 then goto caseF
-   brf    caseG        ; if code=6 then goto caseG
-   brf    caseH        ; if code=7 then goto caseH
-#+END_SRC
-
-The =dispatch= instruction has three operands: a register
-/code/ that specifies a binary code, an integer constant
-/size/ that gives the number of bits in the code, and a fixed
-/offset/ (which is usually 0).
-
-- The instruction automatically uses /size/ to mask the code,
-  by performing a logical and.  For example, if /size/ is 3,
-  it calculates /code/ AND fff7.  This ensures that the
-  resulting code is not out of range: it is guaranteed to lie
-  between 0 and $2 ^ size - 1$.
-- The instruction then performs a pc relative branch forward
-  by a distance of 2 * code + offset.  The multiplication by
-  2 ensures that a 2-word instruction can be placed in each
-  position in the branch table.
-- The branch table is normally a sequence of unconditional
-  branch instructions, either brf or brb.
+The [[dispatch-t][dispatch]] instruction
 
 ** Logic
 
@@ -6165,6 +5862,342 @@ Here are some examples:
     copybi R4,R12,7,5   ; R4.7 := inv R12.5
 #+END_SRC
 
+** Stacks
+
+- Instructions: [[push-d][push]], [[pop-d][pop]], [[top-d][top]]
+  
+Three instructions (push, pop, top) support operations on a
+stack represented as an array of contiguous elements, where
+the stack grows from lower to higher addresses.  These
+instructions provide safe operations: they never overwrite
+memory outside the stack, and they indicate stack underflow
+and overflow by setting the condition code and optionaly
+performing an exception.
+
+A stack is represented by three addresses, which are provided
+to the push, pop, and top instructions in registers:
+- The /stack base/ is the address of the first word allocated
+  for the stack.
+- The /stack limit/ is the address of the last word allocated
+  for the stack.
+- The /stack top/ is the address of the stack element that
+  was pushed most recently.
+
+Although three addresses are required to characterise the
+state of a stack, each individual stack instruction (push,
+pop, top) requires only two of those addresses.  These are
+supplied as the Ra and Rb operands, while Rd is used to
+supply or receive the data value.
+
+The maximum number of elements the stack may contain is
+/stack limit/ - /stack base/ + 1.  Normally, /stack limit/ is
+greater than /stack base/.  If they are equal, there is only
+one word allocated for the stack (which is generally not
+useful), and if /stack base/ > /stack limit/ then no memory
+at all is allocated and every stack operation will signal an
+underflow or overflow error.
+
+If the stack is not empty, then /stack top/ is the address of
+the top element in the stack.  If the stack is empty, then
+/stack top/ must be /stack base/ - 1.
+
+A stack can be created and initialized by allocating a region
+of memory, setting /stack base/ to the first word and /stack
+limit/ to the last word, and setting /stack top/ to /stack
+base/ - 1.
+
+<<push-d>>
+**** push
+
+The [[push-t][push]] instruction pushes an element onto a stack.  It is
+RRR format, and its general form is:
+
+#+BEGIN_SRC Sigma16 exports: code
+      push   Rd,Ra,Rb
+#+END_SRC
+
+- Rd = /stack data/: value to be pushed, unchanged
+- Ra = /stack top/: incremented unless stack was full
+- Rb = /stack limit/: unchanged
+- R15 condition code indicates stack overflow
+- System interrupt request register indicates stack overflow
+
+This instruction pushes the word in Rd onto a stack with
+/stack top/ in Rd and /stack limit/ in Rb, provided that the
+stack is not full.  The push stores the data word in Ra into
+memory and increments /stack top/ Rd.  If the stack is full,
+nothing is stored into memory and a stack overflow error is
+indicated in the condition code and interrupt request
+registers; an interrupt will occur if interrupts are enabled
+and the stack mask bit is set.  The operational semantics is:
+ 
+#+BEGIN_SRC Sigma16 exports: code
+if Ra < Rb
+  then Ra := Ra + 1; mem[Ra] := Rd
+  else R15.sovfl := 1, req.sovfl := 1
+#+END_SRC
+  
+If Rd = Rb this means the stack completely fills the region
+of memory allocated for the stack, and there is no space to
+store a new element.  In this case, the push instruction does
+not store Ra, it doesn't modify Rd, it doesn't modify memory
+outside the block, and it doesn't overwrite data in the
+stack.  Instead, the instruction indicates a stack overflow
+by setting the sovfl (stack overflow) bit in the condition
+code (R15), and it also sets the stack fault bit in the
+interrupt request register.  If interrupts are enabled and
+the stack fault bit is set in the interrupt mask register,
+then an interrupt will occur after the push instruction
+completes.  There will be no interrupt if interrupts are
+disabled, or the stack fault bit is not set in the mask
+register.
+
+<<pop-d>>
+**** pop
+
+The [[pop-t][pop]] instruction removes an element onto a stack and
+returns it.  The instruction is RRR format, and its general
+form is:
+
+#+BEGIN_SRC Sigma16 exports: code
+      pop    Rd,Ra,Rb
+#+END_SRC
+
+- Rd = /stack data/: destination for the popped stack element
+- Ra = /stack top/: decremented unless stack was empty
+- Rb = /stack base/: unchanged
+- R15 condition code indicates stack underflow
+- System interrupt request register indicates stack underflow
+
+This instruction pops the word from a stack with /stack top/
+in Ra and /stack base/ in Rb, provided that the stack is not
+empty.  The pop loads the top element of the stack into Rd
+and decrements /stack top/.  If the stack is empty, /stack
+top/ is not decremented, Rd is not modified, and a stack
+underflow error is indicated in the condition code and
+interrupt request registers; an interrupt will occur if
+interrupts are enabled and the stack mask bit is set.  The
+operational semantics is:
+
+#+BEGIN_SRC Sigma16 exports: code
+if Ra >= Rb
+  then Rd := mem[Ra]; Ra := Ra - 1
+  else R15.suvfl := 1, req.suvfl := 1
+#+END_SRC
+
+<<top-d>>
+**** top
+
+The [[top-t][top]] instruction returns the top element on a stack but
+does not remove it.  The instruction is RRR format, and its
+general form is:
+
+#+BEGIN_SRC Sigma16 exports: code
+      top    Rd,Ra,Rb
+#+END_SRC
+
+- Rd = /stack data/: destination for the top element of the
+  stack; unchanged if stack is empty
+- Ra = /stack top/: unchanged
+- Rb = /stack base/: unchanged
+- R15 condition code indicates stack underflow
+- System interrupt request register indicates stack underflow
+
+This instruction loads the element at /stack top/ into Rd,
+provided that the stack is not empty.  If the stack is empty,
+Rd is not modified and a stack underflow error is indicated
+in the condition code and interrupt request registers; an
+interrupt will occur if interrupts are enabled and the stack
+mask bit is set.  The operational semantics is:
+
+#+BEGIN_SRC Sigma16 exports: code
+if Ra >= Rb
+  then Rd := mem[Ra]
+  else R15.suvfl := 1, req.suvfl := 1
+#+END_SRC
+
+| aRkK | brc0 |
+| aRK  | brz  |
+
+
+**** Branches (???) :noexport:
+
+A branch instruction transfers control to another address, rather
+than to the following instruction.  The destination address is
+specified as an offset relative to the value of the pc (after the
+pc has been incremented).  A branch can be used to implement a
+goto statement.  (See also [[*Jumps][Jumps]].)
+
+The operand is a 16-bit natural number called the /offset/.
+This is added to (brf) or subtracted from (brb) the current
+value of the pc register.  Since the pc is incremented as the
+instruction is fetched, an offset of 0 refers to the
+instruction after the brf/brb.
+
+#+BEGIN_SRC Sigma16 exports: code
+a    brf  3
+     add  R0,R0,R0  ; brf 0 would go here
+     add  R0,R0,R0  ; brf 1 would go here
+     add  R0,R0,R0  ; brf 2 would go here
+b    add  R0,R0,R0  ; the instruction a actually goes here
+#+END_SRC
+
+Normally the operand is expressed as a label rather than a
+constant.
+
+#+BEGIN_SRC Sigma16 exports: code
+a    brf  b
+     add  R0,R0,R0
+     add  R0,R0,R0
+     add  R0,R0,R0
+b    add  R0,R0,R0  ; the instruction a goes here
+#+END_SRC
+
+If the operand is expressed as a number (brf 3), the
+assembler uses the number in the machine instruction.
+However, if the operand is expressed as a lable (brf b), the
+assembler calculates the correct offset value and inserts
+that into the machine instruction.
+
+In order to implement /goto xyz/, use =brf xyz= (branch
+forward) if =xyz= occurs after the branch instruction, and
+use =brb xyz= (branch backward) if =xyz= occurs before the
+branch.
+
+# <<brc0-d>>
+# <<brc1-d>>
+
+
+***** brc0, brc1
+
+# [[brc0-t][brc0]] and [[brc1-t][brc1]] There are two conditional
+branch instructions that perform a branch based on the value of a
+bit in a register.  For example, brc0 R7,3,xyz means "if bit 3 of
+R7 is 0 then go to xyz".
+
+#+BEGIN_EXPORT html
+<div style="overflow-x: auto">
+#+END_EXPORT
+|--------------------+------------------------|
+| assembly language  | brc0 Rd,e,fgh          |
+| instruction format | EXP                    |
+| opcode             | e,00                   |
+| machine language   | {$e d $00} {e fgh}     |
+| effect             | R[d].e=0 -> pc:=pc+fgh |
+|--------------------+------------------------|
+#+BEGIN_EXPORT html
+</div>
+#+END_EXPORT
+
+brc1 is similar to brc0, but it branches if the specified bit
+is 1.
+
+#+BEGIN_EXPORT html
+<div style="overflow-x: auto">
+#+END_EXPORT
+|--------------------+------------------------|
+| assembly language  | brc1 Rd,e,fgh          |
+| instruction format | EXP                    |
+| opcode             | e,01                   |
+| machine language   | {$e d $01} {e fgh}     |
+| effect             | R[d].e=1 -> pc:=pc+fgh |
+|--------------------+------------------------|
+#+BEGIN_EXPORT html
+</div>
+#+END_EXPORT
+
+These instructions are somewhat similar to jumpc0 and jumpc1,
+but there are two key differences:
+
+- The branch instructions can use any bit in any register of
+  the register file to determine whether the branch will take
+  place, but the jump instructions can use only a bit in the
+  condition code R15.
+- The branch instructions are pc-relative, but the jump
+  instructions give the absolute address of the destination.
+
+<<brz-d>>
+<<brnz-d>>
+***** brz, brnz
+
+These [[brz-t][brz]] and [[brnz-t][brnz]] instructions perform a branch if a specified register
+is either equal to 0 (z), or not equal to 0 (nz).  Equal to 0
+means every bit in the register is 0; not equal to 0 means
+some bit in the register is 1.
+
+#+BEGIN_EXPORT html
+<div style="overflow-x: auto">
+#+END_EXPORT
+|--------------------+--------------------------|
+| assembly language  | brz Rd,efgh              |
+| instruction format | EXP                      |
+| opcode             | e,02                     |
+| machine language   | {$e d $02} {efgh}        |
+| effect             | R[d]=0000 -> pc:=pc+efgh |
+|--------------------+--------------------------|
+#+BEGIN_EXPORT html
+</div>
+#+END_EXPORT
+
+brnz is similar, but it branches if the register is not zero
+(i.e. any bit in Rd is 1).  For example, brnz R3,dest means
+"if R3 !=0 then goto dest".
+
+#+BEGIN_EXPORT html
+<div style="overflow-x: auto">
+#+END_EXPORT
+|--------------------+---------------------------|
+| assembly language  | brnz Rd,efgh              |
+| instruction format | EXP                       |
+| opcode             | e,03                      |
+| machine language   | {$e d $03} {efgh}         |
+| effect             | R[d]!=0000 -> pc:=pc+efgh |
+|--------------------+---------------------------|
+#+BEGIN_EXPORT html
+</div>
+#+END_EXPORT
+
+<<dispatch-d>>
+***** dispatch
+
+The [[dispatch-t][dispatch]] instruction implements a branch table.  It
+provides an efficient way to implement a case statement using
+a binary code.
+
+Suppose =code= is a variable that contains a natural number, such
+that $0 \leq code < 8$.  The following set of instructions will
+branch to a specific destination depending on the value of the
+code.
+
+#+BEGIN_SRC Sigma16 exports: code
+   dispatch R8,3,0       ; 38 dispatch 3-bit code
+   brf    caseA        ; if code=0 then goto caseA
+   brf    caseB        ; if code=1 then goto caseB
+   brf    caseC        ; if code=2 then goto caseC
+   brf    caseD        ; if code=3 then goto caseD
+   brf    caseE        ; if code=4 then goto caseE
+   brf    caseF        ; if code=5 then goto caseF
+   brf    caseG        ; if code=6 then goto caseG
+   brf    caseH        ; if code=7 then goto caseH
+#+END_SRC
+
+The =dispatch= instruction has three operands: a register
+/code/ that specifies a binary code, an integer constant
+/size/ that gives the number of bits in the code, and a fixed
+/offset/ (which is usually 0).
+
+- The instruction automatically uses /size/ to mask the code,
+  by performing a logical and.  For example, if /size/ is 3,
+  it calculates /code/ AND fff7.  This ensures that the
+  resulting code is not out of range: it is guaranteed to lie
+  between 0 and $2 ^ size - 1$.
+- The instruction then performs a pc relative branch forward
+  by a distance of 2 * code + offset.  The multiplication by
+  2 ensures that a 2-word instruction can be placed in each
+  position in the branch table.
+- The branch table is normally a sequence of unconditional
+  branch instructions, either brf or brb.
+
 
 ** System control
 
@@ -6244,262 +6277,72 @@ The [[timeron-t][timeron]] instruction
 The [[timeroff-t][timeroff]] instruction
 
 
-* Sigma32 :noexport:
-
-/Sigma32 is experimental and under development.  It is only
-partially implemented, and many details in this section are
-likely to change in the future./
-
-Sigma32 is a backward-compatible extension of Sigma16 to use 32
-bit words.  It provides 32 bit arithmetic, and addresses are 32
-bits so it has a much larger memory address space.
-
-Sigma32 is backward compatible with Sigma16: every Sigma16 program
-executes on Sigma32 exactly the same as on Sigma16.  Sigma32
-extends the Sigma16 registers to 32 bits; the Sigma16 instructions
-operate on the rightmost 16 bits of the registers.  The Sigma32
-instructions are similar to their 16 bit counterparts, so learning
-how to use them is straightforward.  Programs can mix 16 bit and
-32 bit instructions freely.
-
-In Sigma32, addresses are 32 bits.  Instructions from the Sigma16
-instruction set, such as lea and load, generate 16-bit addresses
-which are extended to 32 bits by padding on the left.
-
-The Sigma16 memory has $2^{16}$ words (i.e. 65,536 words).
-Sigma32 can address $2^{32}$ words (i.e 4,294,967,296 words).  In
-practice, the actual memory size supported by an implementation of
-Sigma32 will normally be much smaller than that, as it depends on
-the platform running the emulator and the primary memory size of
-your computer.
-
-The Sigma16 app supports both architectures.  It runs in two
-modes:
-- In 16 bit mode, the registers are 16 bits.  Execting a 32 bit
-  instruction triggers an invalid instruction interrupt.
-- In 32 bit mode, the registers are 32 bits and all instructions
-  can be used.
-
-When launched, the app starts out in 16 bit mode.
-- To switch the system to 32 bit mode, open the browser console.
-  In Edge, Chrome, Opera, and some other browsers, enter *Ctrl
-  Shift J*.  In the console, enter *setArch(32)*.
-- To go back to the default 16 bit mode, enter *setArch(16)*.
-- In the future, the GUI will provide buttons to switch
-  modes.
-
-Sigma32 instructions are represented using three formats:
-- Some use RX format.
-- Most 32 bit instructions are represented in EXP format
-- Some Sigma32 instructions need several 5-bit fields, in order to
-  index a bit within a 32 bit register. These instructions use
-  EXP32 format.
-
-
-
-Sigma32 extends the Sigma16 architecture to support 32-bit words.  
-
-Most 16-bit instructions have a 32-bit counterpart: add/xadd,
-sub/xsub, and so on.  These instructions are exceptions, as they
-have no corresponding 32 bit instruction.
-- testset - no need for 32 bit operands
-- dispatch - no need for 32-bit operands
-- getctl, putctl, resume - can use 32 bit registers; they just
-  operate on 32 bits
-- timeron, timeroff -  want to reconsider these anyway.  Use just
-  one instruction with an operand
-- jump (should it exist for 32?  can use xjumpc0 R0,...)
-- br family
-
-The entire system, including the app which runs
-in a browser or in a shell using node, is called Sigma16.
-
-- *EXP3*
-  - There are up to 64 EXP3 instructions: E,C0--E,FF
-  - 3 words
-  - Not used for 16 bit instructions.  In Sigma32, used to provide
-    5-bit fields for indexing a bit in a register.
-  - op field is always E; secondary operation code is ab (8 bits)
-    where F6 < ab <= FF
-  - op,d,ab ; e,f,g,h
-  - op,d,ab ; e,f,g,h ; p,q,r,s
-  - first word is same as for EXP
-  - second word is same as for EXP
-  - third word: p,q,r,s
-  - p: bits 15-11 (5 bits)
-  - q: bits 10-6 (5 bits)
-  - r: bits 5-1 (5 bits)
-  - s: bit 0 (1 bit)
-
-** Representation of 32-hit instructions
-*** S32 RX instructions
-
-Three key 32-bit instructions have RX format: xlea, xload, xstore.
-Three Rx instructions, with opcodes from F,D through F,F, are
-reserved for experimentation and projects.  In the standard
-architecture, these are all nop (no operation).
-    
-*** S32 EXP instructions
-
-Most of the 32-bit instructions are represented in EXP format.
-
-*** EXP3 format
-
-Several 32-bit instructions require some 5-bit fields in order to
-index an arbitrary bit in a 32 bit register.  These use a variant
-of the EXP format, called EXP32.
-
-*** S32 EXP3 instructions
-
-EXP3 is a subformat of EXP.
-
-** Sigma32 instructions
-
-<<xlea-d>>
-*** Accessing memory
-**** xlea
-
-[[xlea-t][xlea]]
-
-
-<<xload-d>>
-**** xload
-[[xload-t][xload]]
-
-<<xstore-d>>
-**** xstore
-[[xstore-t][xtore]]
-
-<<xadd-d>>
-**** xsave
-[[xsave-t][xsave]]
-
-<<xrestore-d>>
-**** xrestore
-[[xrestore-t][xrestore]]
-
-<<xpush-d>>
-**** xpush
-[[xpush-t][xpush]]
-
-<<xpop-d>>
-**** xpop
-[[xpop-t][xpop]]
-
-<<xtop-d>>
-**** xtop
-[[xtop-t][xtop]]
-
-
-<<xtrap-d>>
-*** Arithmetic
-**** xadd
-[[xadd-t][xadd]]
-
-<<xsub-d>>
-**** xsub
-[[xsub-t][xsub]]
-
-<<xmul-d>>
-**** xmul
-[[xmul-t][xmul]]
-
-
-<<xdiv-d>>
-**** xdiv
-[[xdiv-t][xdiv]]
-
-<<xcmp-d>>
-**** xcmp
-[[xcmp-t][xcmp]]
-
-<<xaddc-d>>
-**** xaddc
-[[xaddc-t][xaddc]]
-
-<<xmuln-d>>
-**** xmuln
-[[xmuln-t][xmuln]]
-
-<<xdivn-d>>
-**** xdivn
-[[xdivn-t][xdivn]]
-
-<<xjumpz-d>>
-*** Flow of control
-**** xjumpz
-[[xjumpz-t][xjumpz]]
-
-<<xjumpnz-d>>
-**** xjumpnz
-[[xjumpnz-t][xjumpnz]]
-
-<<xjal-d>>
-**** xjal
-[[xjal-t][xjal]]
-
-<<xjump-d>>
-**** xjump
-[[xjump-t][xjump]]
-
-<<xsave-d>>
-**** xtrap
-[[xtrap-t][xtrap]]
-
-|------------------------------------------------------+-----------+-------------------------------|
-| <<xtrap-t>> [[xtrap-d][xtrap]] Rd,Re,Rf              |           | Rd.f~g :=                     |
-| [e,28] iEXP/aRRR *S32*                               |           |                               |
-| xtrap R4,R13,R8                                      | e900 37f2 |                               |
-
-
-<<xlogicf-d>>
-**** xjumpc0
-[[xjumpc0-t][xjumpc0]]
-
-<<xjumpc1-d>>
-**** xjumpc10
-[[xjumpc1-t][xjumpc1]]
-
-*** Logic
-**** xlogicf
-[[xlogicf-t][xlogicf]]
-
-<<xlogicb-d>>
-**** xlogicb
-[[xlogicb-t][xlogicb]]
-
-<<xshiftl-d>>
-**** xshiftl
-[[xshiftl-t][xshiftl]]
-
-<<xshiftr-d>>
-**** xshiftr
-[[xshiftr-t][xshiftr]]
-
-<<xextract-d>>
-**** xextract
-[[xextract-t][xextract]]
-
-<<xjumpc0-d>>
-
-
 * Instruction reference tables
 
 This section gives the complete instruction set.  There are
 separate tables for each instruction format.  Each instruction
 entry contains several lines:
 
-1. General form of assembly language statement, general form of
-   the machine language, and the instruction's effect.  Field
-   names are upper case and specific hex numbers are lower case.
-   Thus the general form of the load instruction is load
-   RD,DISP[RA], and its object code is fDA1 DISP (the OP field is
-   the hex number f, and the values of the D and A fields are
-   specified in the assembly instruction).
-2. Indication if the instruction is Core, followed by the full
-   expanded operation code and the language statement format.
-3. An example assembly language statement, with specific operands,
-   and the corresponding machine language.
+1. The general form of the assembly language statement for the
+   instruction (e.g. =store Rd,disp[Ra]=). The instruction
+   mnemonic (e.g. =store=) is a link: clicking it will take you
+   the the description of the instruction (and you can click the
+   mnemonic in the description to get back to the table). PRIV
+   indicates a privileged instuction.  The general assembly
+   language statement is followed by the corresponding machine
+   language (e.g. Fda2 disp) and the instruction's effect.
+2. The full expanded operation code is a list of constants.  For
+   example, the full operation code for store is [0,2]: the op
+   field is 0, and the expanded RX code is 2 (which is in the b
+   field).  Then the machine language instruction format is given
+   (begins with i), followed by the assembly language statement
+   format (begins with a).  In most cases the i format is the same
+   as the a format, but there are some exceptions.
+3. An example assembly language statement with specific operands,
+   and the corresponding machine language.  The emulator displays
+   hex numbers in lower case to make them more readable.
+
+A few instructions have a "don't care" field.  For example, the
+cmp instruction places the result in the condition code, so it
+doesn't need a destination register.  The d field of the
+instruction is ignored by the machine: as the program executes,
+the process ignores whatever value is placed in the d field.  In
+the instruction table, this is indicated by putting ? in the d
+field.  The assembler always places 0 in any "don't care" field,
+so ?  becomes 0 in the machine language.
+
+Some of the instruction field names (d, a, b) also happen to be
+used as hex digits.  The d field can have any value: it doesn't
+have to be hex D!  To avoid confusion, the instruction
+descriptions use the following convention:
+- Lower case letters (a, b, etc.) stand for field names.  Lower
+  case words (disp) also stand for field names.
+- Upper case letters (A, B, C, D, E, F) are hex digits.
+- Decimal digits (0, 1, 2, ...) stand for the corresponding hex
+  digit.  Thus the hex digits are 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A,
+  B, C, D, E, F.
+- These conventions are not required in assembly language.  In a
+  source program you can write either =store R2,$abcd[R0]= or
+  =store R2,$ABCD[R0]= - there is no difference in the machine
+  language.
+
+
+** Assembly language statement formats
+
+|------------------+---------------------|
+| Asm format       | example             |
+|------------------+---------------------|
+| aRRR             | add R1,R2,R3        |
+| aRX              | load R1,var[R13]    |
+| aX               |                     |
+| akX              |                     |
+| aRRkkk           | logicf R9,R3,7,15,2 |
+| aRRk             | shiftl              |
+|                  |                     |
+| aRRX             |                     |
+| dispatch, getctl |                     |
+|------------------+---------------------|
+
 
 <<RRR instruction reference>>
 ** RRR instruction reference
@@ -6509,60 +6352,60 @@ entry contains several lines:
 #+END_EXPORT
 #+CAPTION: RRR instructions
 #+ATTR_LATEX: :environment longtable :align l|l|l
-| *Assembly*                                  | *Code* | *Effect*                  |
-|---------------------------------------------+--------+---------------------------|
-| *Core* *<<add-t>>[[add-d][_add_]] RD,RA,RB* | 0DAB   | R[d] := R[a]+R[g]         |
-| [0] iRRR/aRRR                               |        | R15 := (cc flags)         |
-| add R8,R12,R5                               | 08c5   |                           |
-|---------------------------------------------+--------+---------------------------|
-| *Core* <<sub-t>>[[sub-d][_sub_]] RD,RA,RB   | 1DAB   | R[d] := R[a]-R[b]         |
-| [1] iRRR/aRRR                               |        | R15 := (cc flags)         |
-| sub R8,R12,R5                               | 18c5   |                           |
-|---------------------------------------------+--------+---------------------------|
-| *Core* <<mul-t>> [[mul-d][_mul_]] D,A,B     | 2DAB   | R[d] := R[a]*R[b]         |
-| [2] iRRR/aRRR                               |        | R15 := (cc flags)         |
-| mul R8,R12,R5                               | 28c5   |                           |
-|---------------------------------------------+--------+---------------------------|
-| *Core* <<div-t>> [[div-d][_div_]] D,A,B     | 3DAB   | R[d] := Ra / Rb,          |
-| [3] iRRR/aRRR                               |        | R[15] := Ra % Rb          |
-| div R8,R12,R5                               | 38c5   |                           |
-|---------------------------------------------+--------+---------------------------|
-| *Core* <<cmp-t>> [[cmp-d][_cmp_]] A,B       | 40AB   | R[15] := R[a] cp R[b]     |
-| [4] iRRR/aRR                                |        | R15 := (cc flags)         |
-| cmp R12,R5                                  | 48c5   |                           |
-|---------------------------------------------+--------+---------------------------|
-| <<addc-t>> [[addc-d][_addc_]] D,A,B         | 5DAB   | Rd := Ra + Rb + R15.C)    |
-| [5] iRRR/aRRR                               |        | R15 := (cc flags)         |
-| addc R8,R12,R5                              | 58c5   |                           |
-|---------------------------------------------+--------+---------------------------|
-| <<muln-t>> [[muln-d][_muln_]] D,A,B         | 6DAB   | Rd := Ra :*: Rb, R15 :=   |
-| [6] iRRR/aRRR                               |        |                           |
-| muln R8,R12,R5                              | 68c5   |                           |
-|---------------------------------------------+--------+---------------------------|
-| <<divn-t>> [[divn-d][_divn_]] D,A,B         | 7DAB   | R15++Rd := R15++Ra :/: Rb |
-| [7] iRRR/aRRR                               |        |                           |
-| divn R8,R12,R5                              | 78c5   |                           |
-|---------------------------------------------+--------+---------------------------|
-| [8]                                         | 8___   | nop -- available          |
-|---------------------------------------------+--------+---------------------------|
-| [9]                                         | 9___   | nop -- available          |
-|---------------------------------------------+--------+---------------------------|
-| [a]                                         | a___   | nop -- available          |
-|---------------------------------------------+--------+---------------------------|
-| [b]                                         | b___   | nop -- available          |
-|---------------------------------------------+--------+---------------------------|
-| *Core* <<trap-t>>[[trap-d][_trap_]] D,A,B   | cDAB   | interrupt                 |
-| [c] iRRR/aRRR                               |        |                           |
-| trap R8,R12,R5                              | c8c5   |                           |
-|---------------------------------------------+--------+---------------------------|
-| [d]                                         | d___   | reserved -- available     |
-|---------------------------------------------+--------+---------------------------|
-| [e,AB] *EXP*                                | eDAB   | escape to EXP             |
-|                                             |        | secondary opcode = AB     |
-|---------------------------------------------+--------+---------------------------|
-| [f,B] *RX*                                  | fDAB   | escape to RX              |
-| f / (RX)                                    |        | secondary opcode = B      |
-|---------------------------------------------+--------+---------------------------|
+| *Assembly*                            | *Code* | *Effect*                  |
+|---------------------------------------+--------+---------------------------|
+| *<<add-t>>[[add-d][_add_]] Rd,Ra,Rb*  | 0dab   | R[d] := R[a]+R[b]         |
+| [0] iRRR/aRRR                         |        | R15 := (cc flags)         |
+| =add R8,R12,R5=                       | =08C5= |                           |
+|---------------------------------------+--------+---------------------------|
+| *<<sub-t>>[[sub-d][_sub_]] Rd,Ra,Rb*  | 1dab   | R[d] := R[a]-R[b]         |
+| [1] iRRR/aRRR                         |        | R15 := (cc flags)         |
+| =sub R8,R12,R5=                       | =18C5= |                           |
+|---------------------------------------+--------+---------------------------|
+| *<<mul-t>> [[mul-d][_mul_]] d,a,b*    | 2dab   | R[d] := R[a]*R[b]         |
+| [2] iRRR/aRRR                         |        | R15 := (cc flags)         |
+| =mul R8,R12,R5=                       | =28C5= |                           |
+|---------------------------------------+--------+---------------------------|
+| *<<div-t>> [[div-d][_div_]] d,a,b*    | 3dab   | R[d] := Ra / Rb,          |
+| [3] iRRR/aRRR                         |        | R[15] := Ra % Rb          |
+| =div R8,R12,R5=                       | =38C5= |                           |
+|---------------------------------------+--------+---------------------------|
+| *<<cmp-t>> [[cmp-d][_cmp_]] a,b*      | 4?ab   | R[15] := R[a] cp R[b]     |
+| [4] iRRR/aRR                          |        | R15 := (cc flags)         |
+| =cmp R12,R5=                          | =48C5= |                           |
+|---------------------------------------+--------+---------------------------|
+| *<<addc-t>> [[addc-d][_addc_]] d,a,b* | 5dab   | Rd := Ra + Rb + R15.C)    |
+| [5] iRRR/aRRR                         |        | R15 := (cc flags)         |
+| =addc R8,R12,R5=                      | =58C5= |                           |
+|---------------------------------------+--------+---------------------------|
+| *<<muln-t>> [[muln-d][_muln_]] d,a,b* | 6dab   | Rd := Ra :*: Rb, R15 :=   |
+| [6] iRRR/aRRR                         |        |                           |
+| =muln R8,R12,R5=                      | =68C5= |                           |
+|---------------------------------------+--------+---------------------------|
+| *<<divn-t>> [[divn-d][_divn_]] d,a,b* | 7dab   | R15++Rd := R15++Ra :/: Rb |
+| [7] iRRR/aRRR                         |        |                           |
+| =divn R8,R12,R5=                      | =78c5= |                           |
+|---------------------------------------+--------+---------------------------|
+| [8]                                   | 8___   | nop -- available          |
+|---------------------------------------+--------+---------------------------|
+| [9]                                   | 9___   | nop -- available          |
+|---------------------------------------+--------+---------------------------|
+| [a]                                   | a___   | nop -- available          |
+|---------------------------------------+--------+---------------------------|
+| [b]                                   | b___   | nop -- available          |
+|---------------------------------------+--------+---------------------------|
+| *<<trap-t>>[[trap-d][_trap_]] d,a,b*  | Cdab   | interrupt                 |
+| [c] iRRR/aRRR                         |        |                           |
+| =trap R8,R12,R5=                      | =C8C5= |                           |
+|---------------------------------------+--------+---------------------------|
+| [d]                                   | d___   | reserved -- available     |
+|---------------------------------------+--------+---------------------------|
+| [e,AB] *EXP*                          | Edab   | escape to EXP             |
+|                                       |        | secondary opcode = ab     |
+|---------------------------------------+--------+---------------------------|
+| [f,B] *RX*                            | Fdab   | escape to RX              |
+| f / (RX)                              |        | secondary opcode = b      |
+|---------------------------------------+--------+---------------------------|
 #+BEGIN_EXPORT html
 </div>
 #+END_EXPORT
@@ -6579,83 +6422,70 @@ instruction set.
 #+END_EXPORT
 #+CAPTION: RX instructions
 #+ATTR_LATEX: :environment longtable :align l|l|l
-| *Assembly*                                           | *Code*    | *Effect*             |
-|------------------------------------------------------+-----------+----------------------|
-| *Core* <<lea-t>>[[lea-d][_lea_]] RD,DISP[RA]         | fDA0 DISP | Rd := disp+Ra        |
-| [f,0] iRX/aRX                                        |           |                      |
-| lea R4,$0e3a[R14]                                    | f4e0 0e3a |                      |
-|------------------------------------------------------+-----------+----------------------|
-| *Core* <<load-t>>[[load-d][_load_]] RD,DISP[RA]      | fDA1 DISP | Rd := M[disp+Ra]     |
-| [f,1] iRX/aRX*                                       |           |                      |
-| load R4,$0e3a[R14]                                   | f4e1 0e3a |                      |
-|------------------------------------------------------+-----------+----------------------|
-| *Core* <<store-t>>[[store-d][_store_]] RD,DISP[RA]   | fDA2 DISP | M[disp+Ra] := Rd     |
-| [f,2[ iRX/aRX                                        |           |                      |
-| store R4,$0e3a[R14]                                  | f4e2 0e3a |                      |
-|------------------------------------------------------+-----------+----------------------|
-| *Core* <<jump-t>>[[jump-d][_jump_]] DISP[RA]         | fDA3 DISP | pc := disp+Ra        |
-| [f,3] iRX/aX                                         |           |                      |
-| jump $0e3a[R14]                                      | f0e3 0e3a |                      |
-|------------------------------------------------------+-----------+----------------------|
-| *Core* <<jumpc0-t>>[[jumpc0-d][_jumpc0_]] D,DISP[RA] | fDA4 DISP | *if* R15.d=0         |
-| [f,4] iRX/akX                                        |           | *then* pc := disp+Ra |
-| jumpc0 4,$0e3a[R14]                                  | f4e4 0e3a |                      |
-|------------------------------------------------------+-----------+----------------------|
-| *Core* <<jumpc1-t>>[[jumpc1-d][_jumpc1_]] D,DISP[RA] | fDA5 DISP | if R15.d=1           |
-| [f,5] iRX/akX                                        |           | then pc := disp+Ra   |
-| jumpc1 4,$0e3a[R14]                                  | f4e5 0e3a |                      |
-|------------------------------------------------------+-----------+----------------------|
-| *Core* <<jal-t>>[[jal-d][_jal_]] RD,DISP[RA]         | fDA6 DISP | Rd:=pc,              |
-| [f,6] iRX/aRX                                        |           | pc:=disp+Ra          |
-| jal R4,$0e3a[R14]                                    | f4e6 0e3a |                      |
-|------------------------------------------------------+-----------+----------------------|
-| <<jumpz-t>> [[jumpz-d][_jumpz_]] RD,DISP[RA]         | fDA7 DISP | if R15.d=0           |
-| [f,7] iRX/aRX                                        |           | then pc := disp+Ra   |
-| jumpz R4,$0e3a[R14]                                  | f4e7 0e3a |                      |
-|------------------------------------------------------+-----------+----------------------|
-| <<jumpnz-t>> [[jumpnz-d][_jumpnz_]] RD,DISP[RA]      | fDA8 DISP | if R15.d=1           |
-| [f,8] iRX/aRX                                        |           | then pc := disp+Ra   |
-| jumpnz R4,$0e3a[R14]                                 | f4e8 0e3a |                      |
-|------------------------------------------------------+-----------+----------------------|
-| <<testset-t>> [[testset-d][_testset_]] RD,DISP[RA]   | fDA9 DISP | Rd:=M[disp+Ra],      |
-| [f,9] iRX/aRX                                        |           | M[disp+Ra]:=0001     |
-| testset R4,$0e3a[R14]                                | f4e9 0e3a |                      |
-|------------------------------------------------------+-----------+----------------------|
-|                                                      | fDAd DISP | nop -- available     |
-| [f,d] iRX/                                           |           | for experimentation  |
-|------------------------------------------------------+-----------+----------------------|
-|                                                      | fDAe DISP | nop -- available     |
-| [f,e] iRX/                                           |           | for experimentation  |
-|------------------------------------------------------+-----------+----------------------|
-|                                                      | fDAf DISP | nop -- available     |
-| [f,f] iRX/                                           |           | for experimentation  |
-|------------------------------------------------------+-----------+----------------------|
+| *Assembly*                                           | *Code*      | *Effect*             |
+|------------------------------------------------------+-------------+----------------------|
+| *<<lea-t>>[[lea-d][_lea_]] Rd,disp[Ra]*              | Fda0 disp   | Rd := disp+Ra        |
+| [F,0] iRX/aRX                                        |             |                      |
+| =lea R4,$0e3a[R14]=                                  | =F4E0 0E3A= |                      |
+|------------------------------------------------------+-------------+----------------------|
+| *<<load-t>>[[load-d][_load_]] Rd,disp[Ra]*           | Fda1 disp   | Rd := M[disp+Ra]     |
+| [F,1] iRX/aRX*                                       |             |                      |
+| =load R4,$0e3a[R14]=                                 | =F4E1 0E3A= |                      |
+|------------------------------------------------------+-------------+----------------------|
+| *<<store-t>>[[store-d][_store_]] Rd,disp[Ra]*        | Fda2 disp   | M[disp+Ra] := Rd     |
+| [F,2[ iRX/aRX                                        |             |                      |
+| =store R4,$0e3a[R14]=                                | =F4E2 0E3A= |                      |
+|------------------------------------------------------+-------------+----------------------|
+| *<<jump-t>>[[jump-d][_jump_]] disp[Ra]*              | Fda3 disp   | pc := disp+Ra        |
+| [F,3] iRX/aX                                         |             |                      |
+| =jump $0e3a[R14]=                                    | =F0E3 0E3A= |                      |
+|------------------------------------------------------+-------------+----------------------|
+| *<<jumpc0-t>>[[jumpc0-d][_jumpc0_]] d,disp[Ra]*      | Fda4 disp   | *if* R15.d=0         |
+| [F,4] iRX/akX                                        |             | *then* pc := disp+Ra |
+| =jumpc0 4,$0e3a[R14]=                                | =F4E4 0E3A= |                      |
+|------------------------------------------------------+-------------+----------------------|
+| *<<jumpc1-t>>[[jumpc1-d][_jumpc1_]] d,disp[Ra]*      | Fda5 disp   | if R15.d=1           |
+| [F,5] iRX/akX                                        |             | then pc := disp+Ra   |
+| =jumpc1 4,$0e3a[R14]=                                | =F4E5 0E3A= |                      |
+|------------------------------------------------------+-------------+----------------------|
+| *<<jal-t>>[[jal-d][_jal_]] Rd,disp[Ra]*              | Fda6 disp   | Rd:=pc,              |
+| [F,6] iRX/aRX                                        |             | pc:=disp+Ra          |
+| =jal R4,$0e3a[R14]=                                  | =F4E6 0E3A= |                      |
+|------------------------------------------------------+-------------+----------------------|
+| *<<jumpz-t>> [[jumpz-d][_jumpz_]] Rd,disp[Ra]*       | Fda7 disp   | if R15.d=0           |
+| [F,7] iRX/aRX                                        |             | then pc := disp+Ra   |
+| =jumpz R4,$0e3a[R14]=                                | =F4E7 0E3A= |                      |
+|------------------------------------------------------+-------------+----------------------|
+| *<<jumpnz-t>> [[jumpnz-d][_jumpnz_]] Rd,disp[Ra]*    | Fda8 disp   | if R15.d=1           |
+| [F,8] iRX/aRX                                        |             | then pc := disp+Ra   |
+| =jumpnz R4,$0e3a[R14]=                               | =F4E8 0E3A= |                      |
+|------------------------------------------------------+-------------+----------------------|
+| *<<testset-t>> [[testset-d][_testset_]] Rd,disp[Ra]* | Fda9 disp   | Rd:=M[disp+Ra],      |
+| [F,9] iRX/aRX                                        |             | M[disp+Ra]:=0001     |
+| =testset R4,$0e3a[R14]=                              | =F4E9 0E3A= |                      |
+|------------------------------------------------------+-------------+----------------------|
+| nop                                                  | FdaA disp   | nop -- available     |
+| [F,A] iRX/                                           |             | for experimentation  |
+|------------------------------------------------------+-------------+----------------------|
+| nop                                                  | FdaB disp   | nop -- available     |
+| [F,B] iRX/                                           |             | for experimentation  |
+|------------------------------------------------------+-------------+----------------------|
+| nop                                                  | FdaC disp   | nop -- available     |
+| [F,C] iRX/                                           |             | for experimentation  |
+|------------------------------------------------------+-------------+----------------------|
+| nop                                                  | FdaD disp   | nop -- available     |
+| [F,D] iRX/                                           |             | for experimentation  |
+|------------------------------------------------------+-------------+----------------------|
+| nop                                                  | FdaE disp   | nop -- available     |
+| [F,E] iRX/                                           |             | for experimentation  |
+|------------------------------------------------------+-------------+----------------------|
+| nop                                                  | FdaF disp   | nop -- available     |
+| [F,F] iRX/                                           |             | for experimentation  |
+|------------------------------------------------------+-------------+----------------------|
 #+BEGIN_EXPORT html
 </div>
 #+END_EXPORT
 
-# S32 hidden...
-<<xlea-t>> <<xload-t>> <<xstore-t>>
-# |-------------------------------------------------------+-----------+--------------------------------|
-# | *S32* <<xlea-t>> [[xlea-d][_xlea_]] RD,DISP[RA]       | fDAa DISP | R_d,R_{d+1} :=                 |
-# | [f,a] iRX/aRX                                         |           | disp \oplus R_a                |
-# | xlea R4,$0e3a[R14]                                    | f4ea 0e3a |                                |
-# |-------------------------------------------------------+-----------+--------------------------------|
-# | *S32* <<xload-t>> [[xload-d][_xload_]] RD,DISP[RA]    | fDAb DISP | R_d,R_{d+1} :=                 |
-# | [f,b] iRX/aRX                                         |           | M[ea],mem[ea+1]                |
-# | xload R4,$0e3a[R14]                                   | f4eb 0e3a |                                |
-# |-------------------------------------------------------+-----------+--------------------------------|
-# | *S32* <<xstore-t>> [[xstore-d][_xstore_]] RD,DISP[RA] | fDAc DISP | M[ea],M[ea+1] := R_d,R_{d+1}$' |
-# | [f,c] iRX/aRX                                         |           |                                |
-# | xstore R4,$0e3a[R14]                                  | f4ec 0e3a |                                |
-# |-------------------------------------------------------+-----------+--------------------------------|
-
-#+BEGIN_EXPORT latex
-\clearpage
-#+END_EXPORT
-#+BEGIN_EXPORT html
-<br>
-#+END_EXPORT
 
 <<EXP instruction reference>>
 ** EXP instructions
@@ -6665,222 +6495,82 @@ instruction set.
 #+END_EXPORT
 #+CAPTION: EXP instruction reference
 #+ATTR_LATEX: :environment longtable :align l|c|l
-|------------------------------------------------------------+-----------+-------------------------------|
-| *Assembly*                                                 | *Code*    | *Effect*                      |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<logicf-t>> [[logicf-d][_logicf_]] RD,RE,F,G,H            | eD00 EFGH | Rd.f:g :=                     |
-| [e,00] iEXP/aRRkkk                                         |           | h(Rd.f:g,Re.f:g)              |
-| logicf R9,R3,7,15,2                                        | e900 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<logicb-t>> [[logicb-d][_logicb_]] Rd,Re,f,g,h            | eD01 EFGH | Rd.f := h(Rd.f,Re.g)          |
-| [e,01] iEXP/aRRkkk                                         |           |                               |
-| logicb R9,R3,7,15,2                                        | e900 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<shiftl-t>> [[shiftl-d][_shiftl_]] Rd,Re,h                | eD02 E00H | Rd := Re shl h                |
-| [e,02] iEXP/aRRk                                           |           |                               |
-| shiftl R6,R7,2                                             | e602 7002 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<shiftr-t>> [[shiftr-d][_shiftr_]] Rd,Re,h                | eD03 E..H | Rd := Re shr h                |
-| [e,03] iEXP/aRRk                                           |           |                               |
-| shiftr R6,R7,2                                             | e603 7002 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<extract-t>> [[extract-d][_extract_]] Rd,Re,f,g,h         |           | Rd.f~g :=                     |
-| [e,04] iEXP/aRRkkk                                         |           |                               |
-| extract R6,R7,5,15,2                                       | eD04 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<save-t>> [[save-d][_save_]] Rd,Re,gh[Rf]                 |           | M[Rf+gh] := Rd,               |
-| [e,05] iEXP/aRRX                                           |           | M[Rf+gh+1] := R{d+1}          |
-|                                                            |           | M[Rf+gh+e-d] := Re            |
-| save R3,R9,50[R13]                                         | eD05 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<restore-t>> [[restore-d][_restore_]] Rd,Re,gh[Rf]        |           | Rd := M[Rf+gh],               |
-| [e,06] iEXP/aRRX                                           |           | ...,                          |
-|                                                            |           | Re := M[Rf+gh+e-d]            |
-| restore R3,R9,50[R13]                                      | eD06 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<push-t>> [[push-d][_push_]] Rd,Re,Rf                     |           | M[ea] := Rd, Rb++             |
-| [e,07] iEXP/aRRR                                           |           |                               |
-| push R4,R13,R8                                             | eD07 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<pop-t>> [[pop-d][_pop_]] Rd,Re,Rf                        |           | Rb--, Rd := M[ea]             |
-| [e,08] /aRRR                                               |           |                               |
-| pop R4,R13,R8                                              | eD08 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<top-t>> [[top-d][_top_]] Rd,Re,Rf                        |           | Rb--, Rd := M[ea]             |
-| [e,09] iEXP/aRRR                                           |           |                               |
-| top R4,R13,R8                                              | eD09 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<brc0-t>> [[brc0-d][_brc0_]] brc0 Rd,e,fgh                | eD0aA     | if R[d].e=0                   |
-| [e,0a] iEXP/ ??                                            |           | then pc:=pc+fgh               |
-| logicf R9,R3,7,15,2                                        | eD0a 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<brc1-t>> [[brc1-d][_brc1_]] Rd,e,fgh                     | eD0b      | if R[d].e=1                   |
-| [e,0b] ???                                                 |           | then pc:=pc+fgh               |
-| logicf R9,R3,7,15,2                                        | eD0b 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<brz-t>> [[brz-d][_brz_]] Rd,efgh                         | eD0c      | if R[d]=0000                  |
-| [e,0c] ???                                                 |           | then pc:=pc+efgh              |
-| logicf R9,R3,7,15,2                                        | e900 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<brnz-t>> [[brnz-d][_brnz_]] Rd,efgh                      | eD0d      | if R[d]!=0000                 |
-| [e,0d] ???                                                 |           | then pc:=pc+efgh              |
-| logicf R9,R3,7,15,2                                        | e900 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| <<dispatch-t>> [[dispatch-d][_dispatch_]] Rd,efgh          | eD0e      | pc :=                         |
-| [e,0e] iEXP/?????                                          | efgh      | M[pc+min(Rd,efgh)]]           |
-| dispatch bla                                               | e900 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| *PRIV* <<getctl-t>> [[getctl-d][_getctl_]] Rd,e            | eD0f      | Rd := Sc privileged           |
-| [e,0f] iEXP/axxxxx                                         | e...      |                               |
-| getctl bla                                                 | e900 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| *PRIV* <<putctl-t>> [[putctl-d][_putctl_]] Rd,e            | eD10      | Sc := Rd privileged           |
-| [e,10] iEXP/axxxx                                          | e...      |                               |
-| putctl bla                                                 | e900 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| *PRIV* <<resume-t>> [[resume-d][_resume_]]                 | eD11      | pc := ipc,                    |
-| [e,11] iEXP/axxxx                                          |           | status := istatus             |
-| resume bla                                                 | e900 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| *PRIV* <<timeron-t>> [[timeron-d][_timeron_]] Rd,efgh      | eD12      | timer := efgh,                |
-| [e,12]                                                     | efgh      | start timer                   |
-| timeron bla                                                | e900 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| *PRIV* <<timeroff-t>> [[timeroff-d][_timeroff_]] Rd,efgh   | eD13      | stop timer                    |
-| [e,13]                                                     | efgh      |                               |
-| timeroff bla                                               | e900 37f2 |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
-| [e,14]...[e,1f] reserved                                   |           |                               |
-|------------------------------------------------------------+-----------+-------------------------------|
+|----------------------------------------------------------+-------------+----------------------|
+| *Assembly*                                               | *Code*      | *Effect*             |
+|----------------------------------------------------------+-------------+----------------------|
+| *<<logicf-t>> [[logicf-d][_logicf_]] Rd,Re,f,f,h*        | Ed00 efgh   | Rd.f:g :=            |
+| [E,00] iEXP/aRRkkk                                       |             | h(Rd.f:g,Re.f:g)     |
+| =logicf R9,R3,7,15,2=                                    | =E900 37F2= |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| *<<logicb-t>> [[logicb-d][_logicb_]] Rd,Re,f,g,h*        | Ed01 efgh   | Rd.f := h(Rd.f,Re.g) |
+| [E,01] iEXP/aRRkkk                                       |             |                      |
+| =logicb R9,R3,7,15,2=                                    | =E900 37F2= |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| *<<shiftl-t>> [[shiftl-d][_shiftl_]] Rd,Re,h*            | Ed02 e??h   | Rd := Re shl h       |
+| [E,02] iEXP/aRRk                                         |             |                      |
+| =shiftl R6,R7,2=                                         | =E602 7002= |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| *<<shiftr-t>> [[shiftr-d][_shiftr_]] Rd,Re,h*            | Ed03 e??h   | Rd := Re shr h       |
+| [E,03] iEXP/aRRk                                         |             |                      |
+| =shiftr R6,R7,2=                                         | =E603 7002= |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| *<<extract-t>> [[extract-d][_extract_]] Rd,Re,f,g,h*     | Ed04 efgh   | Rd.f~g :=            |
+| [E,04] iEXP/aRRkkk                                       |             |                      |
+| =extract R6,R7,5,15,2=                                   | =ED04 37F2= |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| <<save-t>> [[save-d][_save_]] Rd,Re,gh[Rf]               |             | M[Rf+gh] := Rd,      |
+| [e,05] iEXP/aRRX                                         |             | M[Rf+gh+1] := R{d+1} |
+|                                                          |             | M[Rf+gh+e-d] := Re   |
+| save R3,R9,50[R13]                                       | eD05 37f2   |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| <<restore-t>> [[restore-d][_restore_]] Rd,Re,gh[Rf]      |             | Rd := M[Rf+gh],      |
+| [e,06] iEXP/aRRX                                         |             | ...,                 |
+| restore R3,R9,50[R13]                                    | eD06 37f2   |                      |
+|                                                          |             | Re := M[Rf+gh+e-d]   |
+|----------------------------------------------------------+-------------+----------------------|
+| <<push-t>> [[push-d][_push_]] Rd,Re,Rf                   |             | M[ea] := Rd, Rb++    |
+| [e,07] iEXP/aRRR                                         |             |                      |
+| push R4,R13,R8                                           | eD07 37f2   |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| <<pop-t>> [[pop-d][_pop_]] Rd,Re,Rf                      |             | Rb--, Rd := M[ea]    |
+| [e,08] /aRRR                                             |             |                      |
+| pop R4,R13,R8                                            | eD08 37f2   |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| <<top-t>> [[top-d][_top_]] Rd,Re,Rf                      |             | Rb--, Rd := M[ea]    |
+| [e,09] iEXP/aRRR                                         |             |                      |
+| top R4,R13,R8                                            | eD09 37f2   |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| <<dispatch-t>> [[dispatch-d][_dispatch_]] Rd,efgh        | eD0e        | pc :=                |
+| [e,0e] iEXP/?????                                        | efgh        | M[pc+min(Rd,efgh)]]  |
+| dispatch bla                                             | e900 37f2   |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| *PRIV* <<getctl-t>> [[getctl-d][_getctl_]] Rd,e          | eD0f        | Rd := Sc privileged  |
+| [e,0f] iEXP/axxxxx                                       | e...        |                      |
+| getctl bla                                               | e900 37f2   |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| *PRIV* <<putctl-t>> [[putctl-d][_putctl_]] Rd,e          | eD10        | Sc := Rd privileged  |
+| [e,10] iEXP/axxxx                                        | e...        |                      |
+| putctl bla                                               | e900 37f2   |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| *PRIV* <<resume-t>> [[resume-d][_resume_]]               | eD11        | pc := ipc,           |
+| [e,11] iEXP/axxxx                                        |             | status := istatus    |
+| resume bla                                               | e900 37f2   |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| *PRIV* <<timeron-t>> [[timeron-d][_timeron_]] Rd,efgh    | eD12        | timer := efgh,       |
+| [e,12]                                                   | efgh        | start timer          |
+| timeron bla                                              | e900 37f2   |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| *PRIV* <<timeroff-t>> [[timeroff-d][_timeroff_]] Rd,efgh | eD13        | stop timer           |
+| [e,13]                                                   | efgh        |                      |
+| timeroff bla                                             | e900 37f2   |                      |
+|----------------------------------------------------------+-------------+----------------------|
+| [e,14]...[e,1f] reserved                                 |             |                      |
+|----------------------------------------------------------+-------------+----------------------|
 #+BEGIN_EXPORT html
 </div>
 #+END_EXPORT
 
-# S32 hidden
-<<xadd-t>> <<xsub-t>> <<xmul-t>> <<xdiv-t>> <<xcmp-t>> <<xaddc-t>>
-<<xmuln-t>> <<xdivn-t>> <<xjump-t>> <<xjal-t>> <<xjumpz-t>>
-<<xjumpnz-t>> <<xsave-t>> <<xrestore-t>> <<xpush-t>> <<xpop-t>>
-<<xtop-t>>
-# | *S32* <<xadd-t>> [[xadd-d][xadd]] Rd,Re,Rf                 | eD20      | Rd := Re+Rf                   |
-# | [e,20] iEXP/aRRR                                           |           |                               |
-# | xadd R8,R12,R5                                             | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xsub-t>> [[xsub-d][xsub]] Rd,Re,Rf                 | eD21      | Rd := Re+rf                   |
-# | [e,21] iEXP/aRRR                                           |           |                               |
-# | xsub R8,R12,R5                                             | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xmul-t>> [[xmul-d][xmul]] Rd,Ra,Rb                 | eD22      | Rd := Re+rf                   |
-# | [e,22] iEXP/aRRR                                           |           |                               |
-# | xmul R8,R12,R5                                             | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xdiv-t>> [[xdiv-d][xdiv]] Rd,Ra,Rb                 | eD23      |                               |
-# | [e,23] iEXP/aRRR                                           |           |                               |
-# | xdiv R8,R12,R5                                             | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xcmp-t>> [[xcmp-d][xcmp]] RD,RE                    | eD24 E000 |                               |
-# | [e,24] iEXP/aRR                                            |           |                               |
-# | xcmp R12,R5                                                | ec24 5000 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xaddc-t>> [[xaddc-d][xaddc]] Rd,Ra,Rb              | eD25      |                               |
-# | [e,25] iEXP/aRRR                                           |           |                               |
-# | xaddc R8,R12,R5                                            | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xmuln-t>> [[xmuln-d][xmuln]] Rd,Ra,Rb              | eD26      |                               |
-# | [e,26] iEXP/aRRR                                           |           |                               |
-# | xmuln R8,R12,R5                                            | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xdivn-t>> [[xdivn-d][xdivn]] Rd,Re,Rf              |           |                               |
-# | [e,27] iEXP/aRRR                                           |           |                               |
-# | xdivn R8,R12,R5                                            | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xjump-t>> [[xjump-d][xjump]] Rd,disp[Ra]           | FdaD      | if $R_d=0$ then pc := ea      |
-# | [e,28] iEXP/aRX                                            | disp      |                               |
-# | xjump R4,$0e3a[R14]                                        | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xjal-t>> [[xjal-d][xjal]] Rd,disp[Ra]              | FdaF      | $R_d := pc, pc := ea$         |
-# | [e,29] iEXP/aRX                                            | disp      |                               |
-# | xjal R4,$0e3a[R14]                                         | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xjumpz-t>> [[xjumpz-d][xjumpz]] Rd,disp[Ra]        | FdaD      | if $R_d=0$ then pc := ea      |
-# | [e,2a] iEXP/aRX                                            | disp      |                               |
-# | xjumpz R4,$0e3a[R14]                                       | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xjumpnz-t>> [[xjumpnz-d][xjumpnz]] Rd,disp[Ra]     | FdaE      | if $R_d \neq 0$ then pc := ea |
-# | [e,2b] iEXP/aRX                                            | disp      |                               |
-# | xjumpnz R4,$0e3a[R14]                                      | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xsave-t>> [[xsave-d][xsave]] Rd,Re,gh[Rf]          |           | Rd.f~g :=                     |
-# | [e,2c] iEXP/aRRX                                           |           |                               |
-# | xsave R3,R9,50[R13]                                        | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xrestore-t>> [[xrestore-d][xrestore]] Rd,Re,gh[Rf] |           | Rd.f~g :=                     |
-# | [e,2d] iEXP/aRRX                                           |           |                               |
-# | xrestore R3,R9,50[R13]                                     | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xpush-t>> [[xpush-d][xpush]] Rd,Re,Rf              |           | Rd.f~g :=                     |
-# | [e,2e] iEXP/aRRR                                           |           |                               |
-# | xpush R4,R13,R8                                            | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xpop-t>> [[xpop-d][xpop]] Rd,Re,Rf                 |           | Rd.f~g :=                     |
-# | [e,2f] iEXP/aRRR                                           |           |                               |
-# | xpop R4,R13,R8                                             | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
-# | *S32* <<xtop-t>> [[xtop-d][xtop]] Rd,Re,Rf                 |           | Rd.f~g :=                     |
-# | [e,30] iEXP/aRRR                                           |           |                               |
-# | xtop R4,R13,R8                                             | e900 37f2 |                               |
-# |------------------------------------------------------------+-----------+-------------------------------|
 
-#+BEGIN_EXPORT latex
-\clearpage
-#+END_EXPORT
-#+BEGIN_EXPORT html
-<br>
-#+END_EXPORT
-
-<<EXP3 instruction reference>>
-** EXP3 instructions :noexport:
-
-#+BEGIN_EXPORT html
-<div style="overflow-x: auto">
-#+END_EXPORT
-#+CAPTION: EXP3 instruction reference
-#+ATTR_LATEX: :environment longtable :align l|l|l
-| *Assembly*                                              | *Code*         | *Effect*         |
-|---------------------------------------------------------+----------------+------------------|
-| *S32* <<xjumpc0-t>> [[xjumpc0-d][xjumpc0]] m,disp[Ra]   | eD40 EFGH pqrs | if Rd==0         |
-| [e,40] iEXP3/amX                                        |                | then pc := ea    |
-| xjumpc0 25,$0ea3a[R14]                                  | eD00 37f2 pqrs |                  |
-|---------------------------------------------------------+----------------+------------------|
-| *S32* <<xjumpc1-t>> [[xjumpc1-d][xjumpc1]] m,disp[Ra]   | Ed00 abcd aabc | if Rd==0         |
-| [e,41] iEXP3/amX                                        |                | then pc := ea    |
-| xjumpc1 25,$0ea3a[R14]                                  | e900 37f2      |                  |
-|---------------------------------------------------------+----------------+------------------|
-| *S32* <<xlogicf-t>> [[xlogicf-d][xlogicf]] Rd,Rb,m,n,h  | FdbD abcd efgh | Rd.m:n :=        |
-| [e,42] iEXP3/aRRmmk                                     |                | h(Rd.m:n,Rb.m:n) |
-| xlogicf R9,R3,7,25,20                                   | e900 37f2      |                  |
-|---------------------------------------------------------+----------------+------------------|
-| *S32* <<xlogicb-t>> [[xlogicb-d][xlogicb]] Rd,Rb,m,n,h  | FdbE efgh pqrd | Rd.f :=          |
-| [e,43] iEXP3/aRRmmk                                     |                | h(Rd.f,Re.g)     |
-| xlogicb R9,R3,7,25,20                                   | e900 37f2 abcd |                  |
-|---------------------------------------------------------+----------------+------------------|
-| *S32* <<xshiftl-t>> [[xshiftl-d][xshiftl]] Rd,Re,m      | FdvF EFGH PQRS | Rd.f~g :=        |
-| [e,44] iEXP3/aRRmmk                                     |                |                  |
-| xshiftl R6,R7,17                                        | e900 37f2 abcd |                  |
-|---------------------------------------------------------+----------------+------------------|
-| *S32* <<xshiftr-t>> [[xshiftr-d][xshiftr]] Rd,Re,m      | FdvF abcd abcd | Rd.f~g :=        |
-| [e,45] iEXP3/aRRmmk                                     |                |                  |
-| xshiftr R6,R7,27                                        | e900 37f2 abcd |                  |
-|---------------------------------------------------------+----------------+------------------|
-| *S32* <<xextract-t>> [[xextract-d][xextract]] Rd,Re,m,n | FdvF ABCD ABCD | Rd.f~g :=        |
-| [e,46] iEXP3/aRRmmk                                     |                |                  |
-| xextract R6,R7,18,20,16                                 | e900 37f2 abcd |                  |
-|---------------------------------------------------------+----------------+------------------|
-#+BEGIN_EXPORT html
-</div>
-#+END_EXPORT
-#+BEGIN_EXPORT html
-<br>
-#+END_EXPORT
 
 <<Pseudoinstruction reference>>
 ** Pseudoinstructions
@@ -6892,68 +6582,37 @@ logical and2 on two registers, but this is not a machine
 instruction; the assembler converts it into the corresponding
 logicf instruction.
 
-# The 32 bit pseudoinstructions are similar to their 16 bit
-# counterparts.  Note that xorw is a 16-bit exclusive or, while
-# xxorw is a 32-bit exclusive or.
-
 #+BEGIN_EXPORT html
 <div style="overflow-x: auto">
 #+END_EXPORT
 #+CAPTION: Pseudoinstructions
-|-----------------------------+---------------------+-----------+----------------------|
-| Pseudo                      | Instruction         | Code      | Effect               |
-|-----------------------------+---------------------+-----------+----------------------|
-| jumplt disp[Ra]             |                     |           | jump if $<$          |
-| jumple disp[Ra]             |                     |           | jump if $\leq$       |
-| jumpeq disp[Ra]             |                     |           | jump if $=$          |
-| jumpne disp[Ra]             |                     |           | jump if $\neq$       |
-| jumpge disp[Ra]             |                     |           | jump if $>$          |
-| jumpgt disp[Ra]             |                     |           | jump if $\geq$       |
-|                             |                     |           |                      |
-| invw Rd                     | logicf Rd,Re,0,15,1 | Ed01,e0F1 | invert Rd            |
-| andw Rd,Re                  | logicf Rd,Re,0,15,1 | Ed01,e0F1 | Rd := Rd $\wedge$ Re |
-| orw Rd,Re                   | logicf Rd,Re,0,15,1 | Ed01,e0F1 | Rd := Rd $\vee$ Re   |
-| xorw Rd,Re                  | logicf Rd,Re,0,15,1 | Ed01,e0F1 | Rd := Rd xor Re      |
-| invf Rd,f,g                 | logicf Rd,Re,0,15,1 | Ed01,e0F1 | invert field         |
-| andf Rd,Re,f,g              | logicf Rd,Re,0,15,1 | Ed01,e0F1 | and field            |
-| orf Rd,Re,f,g               | logicf Rd,Re,0,15,1 | Ed01,e0F1 | or field             |
-| xorf Rd,Re,f,g              | logicf Rd,Re,0,15,1 | Ed01,e0F1 | xor field            |
-| invb Rd,Re,f,g              | logicb Rd,Re,f,g,1  | Ed01,e0F1 | invert bit           |
-| andb Rd,Re,f,g              | logicb Rd,Re,f,g,1  | Ed01,e0F1 | and bit              |
-| orb Rd,Re,f,g               | logicb Rd,Re,f,g,1  | Ed01,e0F1 | or bit               |
-| xorb Rd,Re,f,g              | logicb Rd,Re,f,g,1  | Ed01,e0F1 | xor bit              |
-|-----------------------------+---------------------+-----------+----------------------|
-| <<xinvw-t>> [[xinvw-d][xinvw]] Rd        | logicf Rd,Re,0,15,1 | Ed01,e0F1 | invert Rd            |
-| <<xandw-t>> [[xandw-d][xandw]] Rd,Re     | logicf Rd,Re,0,15,1 | Ed01,e0F1 | Rd := Rd $\wedge$ Re |
-| <<xorw-t>> [[xorw-d][xorw]] Rd,Re       | logicf Rd,Re,0,15,1 | Ed01,e0F1 | Rd := Rd $\vee$ Re   |
-| <<xorw-t>> [[xorw-d][xxorw]] Rd,Re      | logicf Rd,Re,0,15,1 | Ed01,e0F1 | Rd := Rd xor Re      |
-| <<xinvf-t>> [[xinvf-d][xinvf]]n Rd,f,g   | logicf Rd,Re,0,15,1 | Ed01,e0F1 | invert field         |
-| <<xandf-t>> [[xandf-d][xandf]] Rd,Re,f,g | logicf Rd,Re,0,15,1 | Ed01,e0F1 | and field            |
-| <<xorf-t>> [[xorf-d][xorf]] Rd,Re,f,g   | logicf Rd,Re,0,15,1 | Ed01,e0F1 | or field             |
-| <<xxorf-t>> [[xxorf-d][xxorf]] Rd,Re,f,g | logicf Rd,Re,0,15,1 | Ed01,e0F1 | xor field            |
-| <<xinvb-t>> [[xinvb-d][xinvb]] Rd,Re,f,g | logicb Rd,Re,f,g,1  | Ed01,e0F1 | invert bit           |
-| <<xandb-t>> [[xandb-d][xandb]] Rd,Re,f,g | logicb Rd,Re,f,g,1  | Ed01,e0F1 | and bit              |
-| <<xorb-t>> [[xorb-d][xorb]] Rd,Re,f,g   | logicb Rd,Re,f,g,1  | Ed01,e0F1 | or bit               |
-| <<xxorb-t>> [[xxorb-d][xxorb]] Rd,Re,f,g | logicb Rd,Re,f,g,1  | Ed01,e0F1 | xor bit              |
-|-----------------------------+---------------------+-----------+----------------------|
+|-----------------+---------------------+-----------+----------------------|
+| Pseudo          | Instruction         | Code      | Effect               |
+|-----------------+---------------------+-----------+----------------------|
+| jumplt disp[Ra] |                     |           | jump if $<$          |
+| jumple disp[Ra] |                     |           | jump if $\leq$       |
+| jumpeq disp[Ra] |                     |           | jump if $=$          |
+| jumpne disp[Ra] |                     |           | jump if $\neq$       |
+| jumpge disp[Ra] |                     |           | jump if $>$          |
+| jumpgt disp[Ra] |                     |           | jump if $\geq$       |
+|                 |                     |           |                      |
+| invw Rd         | logicf Rd,Re,0,15,1 | Ed01,e0F1 | invert Rd            |
+| andw Rd,Re      | logicf Rd,Re,0,15,1 | Ed01,e0F1 | Rd := Rd $\wedge$ Re |
+| orw Rd,Re       | logicf Rd,Re,0,15,1 | Ed01,e0F1 | Rd := Rd $\vee$ Re   |
+| xorw Rd,Re      | logicf Rd,Re,0,15,1 | Ed01,e0F1 | Rd := Rd xor Re      |
+| invf Rd,f,g     | logicf Rd,Re,0,15,1 | Ed01,e0F1 | invert field         |
+| andf Rd,Re,f,g  | logicf Rd,Re,0,15,1 | Ed01,e0F1 | and field            |
+| orf Rd,Re,f,g   | logicf Rd,Re,0,15,1 | Ed01,e0F1 | or field             |
+| xorf Rd,Re,f,g  | logicf Rd,Re,0,15,1 | Ed01,e0F1 | xor field            |
+| invb Rd,Re,f,g  | logicb Rd,Re,f,g,1  | Ed01,e0F1 | invert bit           |
+| andb Rd,Re,f,g  | logicb Rd,Re,f,g,1  | Ed01,e0F1 | and bit              |
+| orb Rd,Re,f,g   | logicb Rd,Re,f,g,1  | Ed01,e0F1 | or bit               |
+| xorb Rd,Re,f,g  | logicb Rd,Re,f,g,1  | Ed01,e0F1 | xor bit              |
+|-----------------+---------------------+-----------+----------------------|
 #+BEGIN_EXPORT html
 </div>
 #+END_EXPORT
 ----------
-
-<<xinvw-d>>
-<<xandw-d>>
-<<xorw-d>>
-<<xxorw-d>>
-<<xinvf-d>>
-<<xandf-d>>
-<<xorf-d>>
-<<xxorf-d>>
-<<xinvb-d>>
-<<xandb-d>>
-<<xorb-d>>
-<<xxorb-d>>
-# Descriptions for 32-bit pseudoinstructions
 
 
 * Assembly language
@@ -7047,9 +6706,7 @@ formats.
 | aRRkk      | andf R3,R4,8,3      |
 | aRRkkk     | logicf R2,R3,8,3,5  |
 | aRRX       | save R2,R9,100[R14] |
-| aRkK       | brc0                |
-| aRK        | brz                 |
-| aRk        | dispatch            |
+| dispatch   |                     |
 | aRC        | getctl              |
 | a0         | resume              |
 | aR         | timer               |
@@ -8532,9 +8189,9 @@ assembly listing file (=ArrayMax.lst.txt=), and a metadata file
 
 * Installation
 
-You can run most of Sigma16 in a web browser -- there's
-nothing to download, nothing to install.  Visit the Sigma16
-Home Page in your browser:
+You can run Sigma16 in a web browser -- there's nothing to
+download, nothing to install.  Visit the Sigma16 Home Page in your
+browser:
 
 #+BEGIN_EXPORT html
 <div style="overflow-x: auto">
@@ -8916,7 +8573,7 @@ following information.
 
 #+BEGIN_BUILD_ID
 #+BEGIN: update-build-id :format "%Y-%m-%d at %H:%M"
-Build: 2026-12-08 at 19:57
+Build: 2026-12-24 at 08:19
 #+END
 #+END_BUILD_ID
 
@@ -8962,15 +8619,6 @@ Build: 2026-12-08 at 19:57
 # - EXP/RRkkk: logicf, logicb, extract
 # 
 # # R15 ~=  gGElvVC   add effect on cc
-# 
-# In EXP32 format the second instruction word is organized as four
-# fields:
-# 
-# - m: 5 bits, indices 15-11
-# - n: 5 bits, indices 10-6
-# - h: 5 bits, indices 5-1
-# - z: 1 bit, index 0
-# 
 # 
 
 
@@ -9156,6 +8804,8 @@ error slash includesvg undefined
 - setArch(32)
   
 ** To do
+- table and doc: dispatch getctl
+- 
 - GUI, Arch, ISA, Typesetting
 - This example has no leading spaces:
 

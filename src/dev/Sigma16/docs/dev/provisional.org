@@ -1,0 +1,435 @@
+# S32 hidden
+<<xadd-t>> <<xsub-t>> <<xmul-t>> <<xdiv-t>> <<xcmp-t>> <<xaddc-t>>
+<<xmuln-t>> <<xdivn-t>> <<xjump-t>> <<xjal-t>> <<xjumpz-t>>
+<<xjumpnz-t>> <<xsave-t>> <<xrestore-t>> <<xpush-t>> <<xpop-t>>
+<<xtop-t>>
+# | *S32* <<xadd-t>> [[xadd-d][xadd]] Rd,Re,Rf                 | eD20      | Rd := Re+Rf                   |
+# | [e,20] iEXP/aRRR                                           |           |                               |
+# | xadd R8,R12,R5                                             | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xsub-t>> [[xsub-d][xsub]] Rd,Re,Rf                 | eD21      | Rd := Re+rf                   |
+# | [e,21] iEXP/aRRR                                           |           |                               |
+# | xsub R8,R12,R5                                             | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xmul-t>> [[xmul-d][xmul]] Rd,Ra,Rb                 | eD22      | Rd := Re+rf                   |
+# | [e,22] iEXP/aRRR                                           |           |                               |
+# | xmul R8,R12,R5                                             | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xdiv-t>> [[xdiv-d][xdiv]] Rd,Ra,Rb                 | eD23      |                               |
+# | [e,23] iEXP/aRRR                                           |           |                               |
+# | xdiv R8,R12,R5                                             | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xcmp-t>> [[xcmp-d][xcmp]] RD,RE                    | eD24 E000 |                               |
+# | [e,24] iEXP/aRR                                            |           |                               |
+# | xcmp R12,R5                                                | ec24 5000 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xaddc-t>> [[xaddc-d][xaddc]] Rd,Ra,Rb              | eD25      |                               |
+# | [e,25] iEXP/aRRR                                           |           |                               |
+# | xaddc R8,R12,R5                                            | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xmuln-t>> [[xmuln-d][xmuln]] Rd,Ra,Rb              | eD26      |                               |
+# | [e,26] iEXP/aRRR                                           |           |                               |
+# | xmuln R8,R12,R5                                            | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xdivn-t>> [[xdivn-d][xdivn]] Rd,Re,Rf              |           |                               |
+# | [e,27] iEXP/aRRR                                           |           |                               |
+# | xdivn R8,R12,R5                                            | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xjump-t>> [[xjump-d][xjump]] Rd,disp[Ra]           | FdaD      | if $R_d=0$ then pc := ea      |
+# | [e,28] iEXP/aRX                                            | disp      |                               |
+# | xjump R4,$0e3a[R14]                                        | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xjal-t>> [[xjal-d][xjal]] Rd,disp[Ra]              | FdaF      | $R_d := pc, pc := ea$         |
+# | [e,29] iEXP/aRX                                            | disp      |                               |
+# | xjal R4,$0e3a[R14]                                         | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xjumpz-t>> [[xjumpz-d][xjumpz]] Rd,disp[Ra]        | FdaD      | if $R_d=0$ then pc := ea      |
+# | [e,2a] iEXP/aRX                                            | disp      |                               |
+# | xjumpz R4,$0e3a[R14]                                       | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xjumpnz-t>> [[xjumpnz-d][xjumpnz]] Rd,disp[Ra]     | FdaE      | if $R_d \neq 0$ then pc := ea |
+# | [e,2b] iEXP/aRX                                            | disp      |                               |
+# | xjumpnz R4,$0e3a[R14]                                      | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xsave-t>> [[xsave-d][xsave]] Rd,Re,gh[Rf]          |           | Rd.f~g :=                     |
+# | [e,2c] iEXP/aRRX                                           |           |                               |
+# | xsave R3,R9,50[R13]                                        | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xrestore-t>> [[xrestore-d][xrestore]] Rd,Re,gh[Rf] |           | Rd.f~g :=                     |
+# | [e,2d] iEXP/aRRX                                           |           |                               |
+# | xrestore R3,R9,50[R13]                                     | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xpush-t>> [[xpush-d][xpush]] Rd,Re,Rf              |           | Rd.f~g :=                     |
+# | [e,2e] iEXP/aRRR                                           |           |                               |
+# | xpush R4,R13,R8                                            | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xpop-t>> [[xpop-d][xpop]] Rd,Re,Rf                 |           | Rd.f~g :=                     |
+# | [e,2f] iEXP/aRRR                                           |           |                               |
+# | xpop R4,R13,R8                                             | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+# | *S32* <<xtop-t>> [[xtop-d][xtop]] Rd,Re,Rf                 |           | Rd.f~g :=                     |
+# | [e,30] iEXP/aRRR                                           |           |                               |
+# | xtop R4,R13,R8                                             | e900 37f2 |                               |
+# |------------------------------------------------------------+-----------+-------------------------------|
+
+#+BEGIN_EXPORT latex
+\clearpage
+#+END_EXPORT
+#+BEGIN_EXPORT html
+<br>
+#+END_EXPORT
+
+
+<<EXP3 instruction reference>>
+** EXP3 instructions :noexport:
+
+#+BEGIN_EXPORT html
+<div style="overflow-x: auto">
+#+END_EXPORT
+#+CAPTION: EXP3 instruction reference
+#+ATTR_LATEX: :environment longtable :align l|l|l
+| *Assembly*                                              | *Code*         | *Effect*         |
+|---------------------------------------------------------+----------------+------------------|
+| *S32* <<xjumpc0-t>> [[xjumpc0-d][xjumpc0]] m,disp[Ra]   | eD40 EFGH pqrs | if Rd==0         |
+| [e,40] iEXP3/amX                                        |                | then pc := ea    |
+| xjumpc0 25,$0ea3a[R14]                                  | eD00 37f2 pqrs |                  |
+|---------------------------------------------------------+----------------+------------------|
+| *S32* <<xjumpc1-t>> [[xjumpc1-d][xjumpc1]] m,disp[Ra]   | Ed00 abcd aabc | if Rd==0         |
+| [e,41] iEXP3/amX                                        |                | then pc := ea    |
+| xjumpc1 25,$0ea3a[R14]                                  | e900 37f2      |                  |
+|---------------------------------------------------------+----------------+------------------|
+| *S32* <<xlogicf-t>> [[xlogicf-d][xlogicf]] Rd,Rb,m,n,h  | FdbD abcd efgh | Rd.m:n :=        |
+| [e,42] iEXP3/aRRmmk                                     |                | h(Rd.m:n,Rb.m:n) |
+| xlogicf R9,R3,7,25,20                                   | e900 37f2      |                  |
+|---------------------------------------------------------+----------------+------------------|
+| *S32* <<xlogicb-t>> [[xlogicb-d][xlogicb]] Rd,Rb,m,n,h  | FdbE efgh pqrd | Rd.f :=          |
+| [e,43] iEXP3/aRRmmk                                     |                | h(Rd.f,Re.g)     |
+| xlogicb R9,R3,7,25,20                                   | e900 37f2 abcd |                  |
+|---------------------------------------------------------+----------------+------------------|
+| *S32* <<xshiftl-t>> [[xshiftl-d][xshiftl]] Rd,Re,m      | FdvF EFGH PQRS | Rd.f~g :=        |
+| [e,44] iEXP3/aRRmmk                                     |                |                  |
+| xshiftl R6,R7,17                                        | e900 37f2 abcd |                  |
+|---------------------------------------------------------+----------------+------------------|
+| *S32* <<xshiftr-t>> [[xshiftr-d][xshiftr]] Rd,Re,m      | FdvF abcd abcd | Rd.f~g :=        |
+| [e,45] iEXP3/aRRmmk                                     |                |                  |
+| xshiftr R6,R7,27                                        | e900 37f2 abcd |                  |
+|---------------------------------------------------------+----------------+------------------|
+| *S32* <<xextract-t>> [[xextract-d][xextract]] Rd,Re,m,n | FdvF ABCD ABCD | Rd.f~g :=        |
+| [e,46] iEXP3/aRRmmk                                     |                |                  |
+| xextract R6,R7,18,20,16                                 | e900 37f2 abcd |                  |
+|---------------------------------------------------------+----------------+------------------|
+#+BEGIN_EXPORT html
+</div>
+#+END_EXPORT
+#+BEGIN_EXPORT html
+<br>
+#+END_EXPORT
+
+
+# The 32 bit pseudoinstructions are similar to their 16 bit
+# counterparts.  Note that xorw is a 16-bit exclusive or, while
+# xxorw is a 32-bit exclusive or.
+
+|-----------------------------+---------------------+-----------+----------------------|
+| <<xinvw-t>> [[xinvw-d][xinvw]] Rd        | logicf Rd,Re,0,15,1 | Ed01,e0F1 | invert Rd            |
+| <<xandw-t>> [[xandw-d][xandw]] Rd,Re     | logicf Rd,Re,0,15,1 | Ed01,e0F1 | Rd := Rd $\wedge$ Re |
+| <<xorw-t>> [[xorw-d][xorw]] Rd,Re       | logicf Rd,Re,0,15,1 | Ed01,e0F1 | Rd := Rd $\vee$ Re   |
+| <<xorw-t>> [[xorw-d][xxorw]] Rd,Re      | logicf Rd,Re,0,15,1 | Ed01,e0F1 | Rd := Rd xor Re      |
+| <<xinvf-t>> [[xinvf-d][xinvf]]n Rd,f,g   | logicf Rd,Re,0,15,1 | Ed01,e0F1 | invert field         |
+| <<xandf-t>> [[xandf-d][xandf]] Rd,Re,f,g | logicf Rd,Re,0,15,1 | Ed01,e0F1 | and field            |
+| <<xorf-t>> [[xorf-d][xorf]] Rd,Re,f,g   | logicf Rd,Re,0,15,1 | Ed01,e0F1 | or field             |
+| <<xxorf-t>> [[xxorf-d][xxorf]] Rd,Re,f,g | logicf Rd,Re,0,15,1 | Ed01,e0F1 | xor field            |
+| <<xinvb-t>> [[xinvb-d][xinvb]] Rd,Re,f,g | logicb Rd,Re,f,g,1  | Ed01,e0F1 | invert bit           |
+| <<xandb-t>> [[xandb-d][xandb]] Rd,Re,f,g | logicb Rd,Re,f,g,1  | Ed01,e0F1 | and bit              |
+| <<xorb-t>> [[xorb-d][xorb]] Rd,Re,f,g   | logicb Rd,Re,f,g,1  | Ed01,e0F1 | or bit               |
+| <<xxorb-t>> [[xxorb-d][xxorb]] Rd,Re,f,g | logicb Rd,Re,f,g,1  | Ed01,e0F1 | xor bit              |
+|-----------------------------+---------------------+-----------+----------------------|
+
+** Representation of 32-hit instructions
+*** S32 RX instructions
+
+Three key 32-bit instructions have RX format: xlea, xload, xstore.
+Three Rx instructions, with opcodes from F,D through F,F, are
+reserved for experimentation and projects.  In the standard
+architecture, these are all nop (no operation).
+    
+*** S32 EXP instructions
+
+Most of the 32-bit instructions are represented in EXP format.
+
+*** EXP3 format
+
+Several 32-bit instructions require some 5-bit fields in order to
+index an arbitrary bit in a 32 bit register.  These use a variant
+of the EXP format, called EXP32.
+
+*** S32 EXP3 instructions
+
+EXP3 is a subformat of EXP.
+
+** Sigma32 instructions
+
+<<xlea-d>>
+*** Accessing memory
+**** xlea
+
+[[xlea-t][xlea]]
+
+
+<<xload-d>>
+**** xload
+[[xload-t][xload]]
+
+<<xstore-d>>
+**** xstore
+[[xstore-t][xtore]]
+
+<<xadd-d>>
+**** xsave
+[[xsave-t][xsave]]
+
+<<xrestore-d>>
+**** xrestore
+[[xrestore-t][xrestore]]
+
+<<xpush-d>>
+**** xpush
+[[xpush-t][xpush]]
+
+<<xpop-d>>
+**** xpop
+[[xpop-t][xpop]]
+
+<<xtop-d>>
+**** xtop
+[[xtop-t][xtop]]
+
+
+<<xtrap-d>>
+*** Arithmetic
+**** xadd
+[[xadd-t][xadd]]
+
+<<xsub-d>>
+**** xsub
+[[xsub-t][xsub]]
+
+<<xmul-d>>
+**** xmul
+[[xmul-t][xmul]]
+
+
+<<xdiv-d>>
+**** xdiv
+[[xdiv-t][xdiv]]
+
+<<xcmp-d>>
+**** xcmp
+[[xcmp-t][xcmp]]
+
+<<xaddc-d>>
+**** xaddc
+[[xaddc-t][xaddc]]
+
+<<xmuln-d>>
+**** xmuln
+[[xmuln-t][xmuln]]
+
+<<xdivn-d>>
+**** xdivn
+[[xdivn-t][xdivn]]
+
+<<xjumpz-d>>
+*** Flow of control
+**** xjumpz
+[[xjumpz-t][xjumpz]]
+
+<<xjumpnz-d>>
+**** xjumpnz
+[[xjumpnz-t][xjumpnz]]
+
+<<xjal-d>>
+**** xjal
+[[xjal-t][xjal]]
+
+<<xjump-d>>
+**** xjump
+[[xjump-t][xjump]]
+
+<<xsave-d>>
+**** xtrap
+[[xtrap-t][xtrap]]
+
+|------------------------------------------------------+-----------+-------------------------------|
+| <<xtrap-t>> [[xtrap-d][xtrap]] Rd,Re,Rf              |           | Rd.f~g :=                     |
+| [e,28] iEXP/aRRR *S32*                               |           |                               |
+| xtrap R4,R13,R8                                      | e900 37f2 |                               |
+
+
+<<xlogicf-d>>
+**** xjumpc0
+[[xjumpc0-t][xjumpc0]]
+
+<<xjumpc1-d>>
+**** xjumpc10
+[[xjumpc1-t][xjumpc1]]
+
+*** Logic
+**** xlogicf
+[[xlogicf-t][xlogicf]]
+
+<<xlogicb-d>>
+**** xlogicb
+[[xlogicb-t][xlogicb]]
+
+<<xshiftl-d>>
+**** xshiftl
+[[xshiftl-t][xshiftl]]
+
+<<xshiftr-d>>
+**** xshiftr
+[[xshiftr-t][xshiftr]]
+
+<<xextract-d>>
+**** xextract
+[[xextract-t][xextract]]
+
+<<xjumpc0-d>>
+
+
+**** Sigma32                                                       :noexport:
+
+/Sigma32 is experimental and under development.  It is only
+partially implemented, and many details in this section are
+likely to change in the future./
+
+Sigma32 is a backward-compatible extension of Sigma16 to use 32
+bit words.  It provides 32 bit arithmetic, and addresses are 32
+bits so it has a much larger memory address space.
+
+Sigma32 is backward compatible with Sigma16: every Sigma16 program
+executes on Sigma32 exactly the same as on Sigma16.  Sigma32
+extends the Sigma16 registers to 32 bits; the Sigma16 instructions
+operate on the rightmost 16 bits of the registers.  The Sigma32
+instructions are similar to their 16 bit counterparts, so learning
+how to use them is straightforward.  Programs can mix 16 bit and
+32 bit instructions freely.
+
+In Sigma32, addresses are 32 bits.  Instructions from the Sigma16
+instruction set, such as lea and load, generate 16-bit addresses
+which are extended to 32 bits by padding on the left.
+
+The Sigma16 memory has $2^{16}$ words (i.e. 65,536 words).
+Sigma32 can address $2^{32}$ words (i.e 4,294,967,296 words).  In
+practice, the actual memory size supported by an implementation of
+Sigma32 will normally be much smaller than that, as it depends on
+the platform running the emulator and the primary memory size of
+your computer.
+
+The Sigma16 app supports both architectures.  It runs in two
+modes:
+- In 16 bit mode, the registers are 16 bits.  Execting a 32 bit
+  instruction triggers an invalid instruction interrupt.
+- In 32 bit mode, the registers are 32 bits and all instructions
+  can be used.
+
+When launched, the app starts out in 16 bit mode.
+- To switch the system to 32 bit mode, open the browser console.
+  In Edge, Chrome, Opera, and some other browsers, enter *Ctrl
+  Shift J*.  In the console, enter *setArch(32)*.
+- To go back to the default 16 bit mode, enter *setArch(16)*.
+- In the future, the GUI will provide buttons to switch
+  modes.
+
+Sigma32 instructions are represented using three formats:
+- Some use RX format.
+- Most 32 bit instructions are represented in EXP format
+- Some Sigma32 instructions need several 5-bit fields, in order to
+  index a bit within a 32 bit register. These instructions use
+  EXP32 format.
+
+
+
+Sigma32 extends the Sigma16 architecture to support 32-bit words.  
+
+Most 16-bit instructions have a 32-bit counterpart: add/xadd,
+sub/xsub, and so on.  These instructions are exceptions, as they
+have no corresponding 32 bit instruction.
+- testset - no need for 32 bit operands
+- dispatch - no need for 32-bit operands
+- getctl, putctl, resume - can use 32 bit registers; they just
+  operate on 32 bits
+- timeron, timeroff -  want to reconsider these anyway.  Use just
+  one instruction with an operand
+- jump (should it exist for 32?  can use xjumpc0 R0,...)
+- br family
+
+The entire system, including the app which runs
+in a browser or in a shell using node, is called Sigma16.
+
+- *EXP3*
+  - There are up to 64 EXP3 instructions: E,C0--E,FF
+  - 3 words
+  - Not used for 16 bit instructions.  In Sigma32, used to provide
+    5-bit fields for indexing a bit in a register.
+  - op field is always E; secondary operation code is ab (8 bits)
+    where F6 < ab <= FF
+  - op,d,ab ; e,f,g,h
+  - op,d,ab ; e,f,g,h ; p,q,r,s
+  - first word is same as for EXP
+  - second word is same as for EXP
+  - third word: p,q,r,s
+  - p: bits 15-11 (5 bits)
+  - q: bits 10-6 (5 bits)
+  - r: bits 5-1 (5 bits)
+  - s: bit 0 (1 bit)
+
+
+# S32 hidden...
+<<xlea-t>> <<xload-t>> <<xstore-t>>
+# |-------------------------------------------------------+-----------+--------------------------------|
+# | *S32* <<xlea-t>> [[xlea-d][_xlea_]] RD,DISP[RA]       | fDAa DISP | R_d,R_{d+1} :=                 |
+# | [f,a] iRX/aRX                                         |           | disp \oplus R_a                |
+# | xlea R4,$0e3a[R14]                                    | f4ea 0e3a |                                |
+# |-------------------------------------------------------+-----------+--------------------------------|
+# | *S32* <<xload-t>> [[xload-d][_xload_]] RD,DISP[RA]    | fDAb DISP | R_d,R_{d+1} :=                 |
+# | [f,b] iRX/aRX                                         |           | M[ea],mem[ea+1]                |
+# | xload R4,$0e3a[R14]                                   | f4eb 0e3a |                                |
+# |-------------------------------------------------------+-----------+--------------------------------|
+# | *S32* <<xstore-t>> [[xstore-d][_xstore_]] RD,DISP[RA] | fDAc DISP | M[ea],M[ea+1] := R_d,R_{d+1}$' |
+# | [f,c] iRX/aRX                                         |           |                                |
+# | xstore R4,$0e3a[R14]                                  | f4ec 0e3a |                                |
+# |-------------------------------------------------------+-----------+--------------------------------|
+
+#+BEGIN_EXPORT latex
+\clearpage
+#+END_EXPORT
+#+BEGIN_EXPORT html
+<br>
+#+END_EXPORT
+
+
+<<xinvw-d>>
+<<xandw-d>>
+<<xorw-d>>
+<<xxorw-d>>
+<<xinvf-d>>
+<<xandf-d>>
+<<xorf-d>>
+<<xxorf-d>>
+<<xinvb-d>>
+<<xandb-d>>
+<<xorb-d>>
+<<xxorb-d>>
+# Descriptions for 32-bit pseudoinstructions
+
+# In EXP32 format the second instruction word is organized as four
+# fields:
+# 
+# - m: 5 bits, indices 15-11
+# - n: 5 bits, indices 10-6
+# - h: 5 bits, indices 5-1
+# - z: 1 bit, index 0
+# 
+# 
+

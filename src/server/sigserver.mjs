@@ -124,7 +124,7 @@ let S16_BUILD_DIR
 // relative to build/release and the server translates them all to
 // build/3.4.2 (or whatever the current release version is).
 
-console.log ('311');
+// console.log ('311');
 
 //------------------------------------------------------------------
 // Packages
@@ -203,12 +203,9 @@ const S16_DEV_VERSION = process.env.S16_DEV_VERSION
 // 'Local', 'Render', or 'Heroku'.
 // Set S16_RUN_ENV to If environmen variable set use that else 'Local'
 
-console.log (`process.env.S16_RUN_ENV = ${process.env.S16_RUN_ENV}`)
 
 const S16_platform = process.env.S16_platform ? process.env.S16_platform : 'Local'
 const S16_RUN_ENV = process.env.S16_RUN_ENV ? process.env.S16_RUN_ENV : 'Local'
-console.log (`S16_RUN_ENV = ${S16_RUN_ENV}`)
-console.log (`S16_platform = ${S16_platform}`)
 
 const S16_LOCAL_PORT = process.env.S16_LOCAL_PORT
 // Which http port to use (for local server only)
@@ -245,17 +242,17 @@ app.set('trust proxy', true); // get real ip, not proxy ip
 
 const PORT = process.env.PORT || S16_LOCAL_PORT
 
-console.log (`platform=${S16_RUN_ENV} appRoot=${appRoot}`);
+// console.log (`platform=${S16_RUN_ENV} appRoot=${appRoot}`);
 
 if (S16_RUN_ENV === 'Render') {    
-    console.log ('Configure Render')
-    console.log (`Render appRoot=${appRoot}`);
+//    console.log ('Configure Render')
+//    console.log (`Render appRoot=${appRoot}`);
     //    S16_BUILD_DIR = path.join (appRoot, 'data', 'Sigma16', 'build')
     S16_BUILD_DIR = path.join (appRoot)
-    console.log (`Render S16_BUILD_DIR = ${S16_BUILD_DIR}`)
+//    console.log (`Render S16_BUILD_DIR = ${S16_BUILD_DIR}`)
 
 } else if (S16_RUN_ENV === 'Local') {
-    console.log ('Configure Local')
+//    console.log ('Configure Local')
     S16_BUILD_DIR = S16_RUN_ENV;
 } else {
     console.log (`Unknown platform ${S16_RUN_ENV}`)
@@ -276,16 +273,24 @@ if (S16_RUN_ENV === 'Render') {
 
 // if run env is Local, arg is the BUILD_DIR to use
 
-console.log ('Configuration')
-console.log (`  S16_LATEST_RELEASE = ${S16_LATEST_RELEASE}`)
-console.log (`  S16_RELEASE_VERSION = ${S16_RELEASE_VERSION}`)
-console.log (`  S16_DEV_VERSION = ${S16_DEV_VERSION}`)
-console.log (`  platform = ${S16_RUN_ENV}`)
-console.log (`  sigserver.mjs: PORT = ${PORT}`)
-console.log (`  appRoot = ${appRoot}`);
-console.log (`  S16_BUILD_DIR = ${S16_BUILD_DIR}`)
-console.log (`  Render persistent file path = ${pfp}`);
+function ShowConfiguration () {
+    console.log ('Server configuration')
+    console.log (`  process.env.S16_RUN_ENV = ${process.env.S16_RUN_ENV}`)
+    console.log (`  S16_RUN_ENV = ${S16_RUN_ENV}`)
+    console.log (`  S16_platform = ${S16_platform}`)
+    console.log (`  S16_LATEST_RELEASE = ${S16_LATEST_RELEASE}`)
+    console.log (`  S16_RELEASE_VERSION = ${S16_RELEASE_VERSION}`)
+    console.log (`  S16_DEV_VERSION = ${S16_DEV_VERSION}`)
+    console.log (`  platform = ${S16_RUN_ENV}`)
+    console.log (`  sigserver.mjs: PORT = ${PORT}`)
+    console.log (`  appRoot = ${appRoot}`);
+    console.log (`  S16_BUILD_DIR = ${S16_BUILD_DIR}`)
+    console.log (`  Render persistent file path = ${pfp}`);
+}
 
+// ShowConfiguration ();
+
+// console.log (`appRoot = ${appRoot}`);
 app.listen(PORT, '0.0.0.0', () => console.log
            (`Server is listening on port ${PORT}`));
 
@@ -735,10 +740,10 @@ app.get ('/world.html', (req,res) => {
 
 const sillydata = 'Hello, this is a file created with Node.js! (2)\n';
 
-console.log ('start file test')
 
 // Testing... Write file asynchronously
 function testWrite (txt) {
+    console.log ('start testWrite')
     fs.writeFile(pfp, txt, 'utf8', (err) => {
         if (err) {
             console.error('Error writing file:', err);
@@ -809,7 +814,7 @@ async function appendToFile(filePath, data) {
     }
 }
 
-console.log ('*** Finished loading sigserver.mjs')
+// console.log ('*** Finished loading sigserver.mjs')
 
 
 //------------------------------------------------------------------
