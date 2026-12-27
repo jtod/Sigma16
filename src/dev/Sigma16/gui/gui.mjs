@@ -1415,12 +1415,11 @@ function handleTextBufferKeyDown (e) {
 // The index for the examples directory is ../../examples/index.html
 
 function examplesHome() {
-    com.mode.devlog ("examplesHome");
-    console.log ("examplesHome");
+    console.log ("Examples page selected");
     document.getElementById("ExamplesIframeId").src =
-        //	"./examples/index.html";
-    "<h1>Testing examples index</h1><p>hello</p>"
+	"./examples/index.html";
 }
+//    "<h1>Testing examples index</h1><p>hello</p>"
 
 function examplesBack () {
     com.mode.devlog (`examplesBack`)
@@ -1433,6 +1432,7 @@ export function prepareExampleText () {
 }
 
 function checkExample () {
+    console.log ('checkExample');
     const htmlDetector = /\s*<pre\sstyle=/
     const elt = document.getElementById("ExamplesIframeId")
     const xs = elt.contentWindow.document.body.innerHTML;
