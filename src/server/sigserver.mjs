@@ -288,7 +288,7 @@ function ShowConfiguration () {
     console.log (`  Render persistent file path = ${pfp}`);
 }
 
-// ShowConfiguration ();
+ShowConfiguration ();
 app.listen(PORT, '0.0.0.0', () => console.log
            (`Server is listening on port ${PORT}`));
 
