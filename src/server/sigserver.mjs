@@ -429,7 +429,7 @@ function findBuild (v) {
     let loc;
     if (S16_RUN_ENV === 'Render') { // Render Internet server
         // Render launches with appRoot in Sigma16 directory
-        loc = `${appRoot}/src/${v}/Sigma16`;
+        loc = `${appRoot}/Sigma16/${v}`;
     } else if (S16_RUN_ENV === 'Local') { // Source on local machine: localhost
         // Run node in Sigma16 directory: node src/server/sigserver.mjs
         loc = `${appRoot}/src/${v}/Sigma16`;
@@ -437,7 +437,7 @@ function findBuild (v) {
         console.log (`findBuild error ${S16_RUN_ENV}`)
     }
     //     console.log (`findBuild RUN_ENV=${S16_RUN_ENV} appRoot=${appRoot} v={v} -> loc=${loc}`)
-//    console.log (`findBuild loc=${loc}`)
+    console.log (`findBuild loc=${loc}`)
     return loc;
 }
 
