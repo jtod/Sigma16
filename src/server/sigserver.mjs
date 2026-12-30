@@ -149,7 +149,7 @@ import * as mime from 'mime';
 //------------------------------------------------------------------
 
 // Configure persistent files
-const diskMountPath = '/usr/data';  // for Render server
+const diskMountPath = '/var/data';  // for Render server
 const persistentFileName = 'sigserver.log'
 // The filename on the Render S16_platform for logging events.  I'm
 // using just one file on that S16_platform.  pfp is persistent file

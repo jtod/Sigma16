@@ -8187,7 +8187,73 @@ assembly listing file (=ArrayMax.lst.txt=), and a metadata file
 * FAQ: Frequently Asked Questions
 
 
-* Installation
+* Installation and maintenance
+
+** Running Sigma16
+
+*** Easiest: Running on the Internet
+
+This is the easiest way to run Sigma16: you don't need to download
+or install anything.  Just click on a link and it will run:
+
+1. Visit the Sigma16 Home Page at
+  [[https://jtod.github.io/home/Sigma16]]
+2. Click the prominent *Click to Run Sigma16* link.
+
+The Sigma16 Home Page contains a link to the actual internet
+server, which may change from time to time.  Currently it runs on
+Render, and it can be launched directly using the following link.
+But warning: this is not a "permalink" - it will change if the
+internet host is changed.
+- https://sigma16.onrender.com/Sigma16/release/Sigma16.html  
+
+*** Running on local machine
+
+To run on local machine (without internet)
+-   download Sigma16 from .. and
+-   cd Sigma16
+-   bash runlocal.bash
+-   visit 
+
+
+** Installation for running locally
+
+** Command line tools
+
+Required:
+- download Sigma16 source from github
+- install node.js
+  
+It is convenient to define this alias in in .bashrc
+
+Suppose you have downloaded the source, unzipped it, and placed it
+at a convenient place in your file space, say "...path...".  Then
+you can define =sigma16= as a command by adding this to your
+.bashrc file:
+
+#+BEGIN_EXAMPLE
+alias sigma16="node C:/Users/johnt/OneDrive/home/docs/Sigma/src/Sigma16/src/Sigma16/dev/cli/sigma16.mjs"
+alias sigma16="...path.../Sigma16/src/Sigma16/release/cli/sigma16.mjs"
+#+END_EXAMPLE
+
+The =sigma16= command takes an argument that tells it what to do,
+and further arguments.  Thus =sigma116 assemble foo= means to
+assemble the source code file =foo.asm.txt= and produce the object
+code file =foo.obj.tst=, as well as a couple of other files.
+
+Suppose you have an assembly language source program foo.asm.txt.
+To assemble it, enter
+
+#+BEGIN_EXAMPLE
+sigma16 assemble foo
+#+END_EXAMPLE
+
+Just give the base name of the source file (foo), don't include
+the .asm.txt.  This command will assemble the program and produce
+an object code file foo.obj.txt, an assembly listing foo.lst.txt,
+and a medtadat file foo.md.txt.
+
+** Running
 
 You can run Sigma16 in a web browser -- there's nothing to
 download, nothing to install.  Visit the Sigma16 Home Page in your
@@ -8261,6 +8327,76 @@ $ wat2wasm emcore.wat --enable-threads
 *** Files
 
 
+** Maintenance and development
+
+*** Directories and files
+
+*** Software tools
+
+- node
+- npm
+
+*** Workflow
+
+- edit sources in Sigma16/src/Sigma16/dev (code, docs, etc.)
+- edit new version in Sigma16/src/Sigma16/dev
+- edit Sigma16/src/package.json and edit the "version" line
+- cd src; make SetVersion (updates version number in dev)
+- make install-release (copies dev to release)
+- edit src/package.json to give new version number (for dev)
+- git status
+- git add .
+- git commit -m 'dev v x.y.z'
+- git push (uploads to github and also to Render; triggers Render
+  recompile and deploy)
+
+On development machine:
+
+1. Save and tag the current version, e.g. 3.6.3
+   - git add .
+   - git commit -m 'what is new here'
+   - git push
+   - git tag -a v3.6.3 -m 'v3.6.3'
+   - git push --tags   (not recommended)
+   - git push origin tag v3.8.1
+2. Start new version, e.g. 3.6.4
+   - edit .bashrc: export S16_DEV_VERSION=3.6.4
+   - edit src/package.json, update "version": "3.6.4"
+   - make SetVersion
+   - edit ../docs/UserGuide/Sigma16UserGuide.org,
+
+Building documents
+   - make SetVersion
+   - edit README.org
+   - github renders README.org, README.html is only for previewing
+   - edit ../docs/welcome/welcome.org
+   - edit ../docs/UserGuide/Sigma16UserGuide.org
+   - Use emacs to build html and pdf
+   - build html: ctl-c ctl-e h h
+   - build pdf: ctl-c ctl-e l l,
+   - then pdflatex Sigma16UserGuide
+
+Resources on the Internet
+
+You can run Sigma16 online, without downloading or installing
+anything: visit the Sigma16 home page and click the link:
+
+https://jtod.github.io/home/Sigma16/
+
+The app won't run directly in the github source repository page:
+that will display the source code but won't render it.  Therefore,
+to run Sigma16 from the web, you need to use the homepage above.
+
+For additional tools, including the command line interface and
+circuit simulator, download from the source repositories and build
+the software.  See the Installation section in the User Guide
+
+-  https://github.com/jtod/Sigma16
+-  https://github.com/jtod/Hydra
+
+- $ git tag -a v3.4.3 -m "version 3.4.3"
+- $ git push --tags
+
 ** In case of problems
 
 If you encounter a problem with the app, please file a bug
@@ -8291,6 +8427,8 @@ following information.
 
 
 
+
+* Implementation
 
 * Projects with Sigma16
 
@@ -8573,7 +8711,7 @@ following information.
 
 #+BEGIN_BUILD_ID
 #+BEGIN: update-build-id :format "%Y-%m-%d at %H:%M"
-Build: 2026-12-28 at 07:46
+Build: 2026-12-30 at 07:29
 #+END
 #+END_BUILD_ID
 

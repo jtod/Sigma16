@@ -33,7 +33,7 @@ and assembly language, as well as intermediate and advanced
 programming techniques.
 
 For full documentation, see
-[[file:src/release/Sigma16/docs/UserGuide/Sigma16UserGuide.html]].
+[[file:src/Sigma16/release/docs/UserGuide/Sigma16UserGuide.html]].
 This describes the architecture and instruction set and shows how
 to use the software tools.  For an explanation of the
 implementation, directory and file structure, see the Installation
@@ -71,7 +71,7 @@ Installation section in the User Guide).
    *Code* link, select *Download ZIP* from the dropdown, and unzip
    it in your file space.
 3. In your shell, go to the Sigma16 directory and enter *bash
-   localserver.bash*
+   runlocal.bash*
 4. In your browser, visit
    [[http://localhost:3000/Sigma16/release/Sigma16.html]].
 
@@ -81,7 +81,7 @@ The running app displays the User Guide, which shows how to get
 started step by step.  Just launch the app and follow the
 tutorials.  You can also access the User Guide directly, without
 launching the app at
-[[file:src/release/Sigma16/docs/UserGuide/Sigma16UserGuide.html]].
+[[file:src/Sigma16/release/docs/UserGuide/Sigma16UserGuide.html]].
 
 The app contains a collection of example programs.  The User Guide
 begins with tutorials that introduce the system step by step,
@@ -90,7 +90,7 @@ specification of the architecture, instruction set, and assembly
 language.
 
 You can find the example programs at
-[[file:src/release/Sigma16/Examples]].
+[[file:src/Sigma16/release/Examples]].
 
 The examples include basic programming, compilation patterns,
 conditionals, loops, arrays, logic, bit manipulation, records,
