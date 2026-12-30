@@ -767,6 +767,7 @@ function logPersistent (txt) {
 //            console.log (txt4)
             const txtHtml = '<pre><code>' + txt4 + '</code></pre>'
             fs.appendFileSync (pfp, txtHtml, {encoding: 'utf8', flag: 'a'});
+            console.log (`appended to pfp: ${txtHtml}`);
         } catch (err) {
             console.error (`logPersistent failed: ${txt}`)
         }
@@ -790,16 +791,18 @@ function clearPersistent () {
 // Console messages and logging
 //------------------------------------------------------------------
 
+// logMsg: If running on Render, save txt to persistent file.
+// Otherwise just send it to the console.
+
 export function logMsg (txt) {
     console.log (`logMsg ${txt}`);
-    
-    //    console.log (logPrefix + txt);
-//     if (S16_RUN_ENV === 'Render') {
-//         logPersistent (txt);
-//     } else {
-//         console.log (txt);
-//    }
+    if (S16_RUN_ENV === 'Render') {
+        logPersistent (txt);
+    } else {
+        console.log (txt);
+    }
 }
+    //    console.log (logPrefix + txt);
 
 async function appendToFile(filePath, data) {
     try {
