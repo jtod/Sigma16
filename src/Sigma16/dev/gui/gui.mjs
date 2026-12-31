@@ -577,9 +577,11 @@ function findLatestRelease (gst) {
     console.log (`gui.findLatestRelease: querying ${serverAddressLoc}`)
     fetch (serverAddressLoc)
         .then (repositoryResponse => {
+            console.log (`findLatestRelease: repositoryResponse = ${repositoryResponse.text()}`)
             return repositoryResponse.text()
         }).then (serverURL => {
             let S16_RUN_ENV = process.env.S16_RUN_ENV
+            console.log (`gui.findLatestRelease: serverURL = ${serverURL}`)
             console.log (`gui.findLatestRelease: S16_RUN_ENV = ${S16_RUN_ENV}`)
             const latestURL = `${serverURL}/sigma16/status/latest/${ver.s16version}/${S16_RUN_ENV}`
             console.log (`gui.findLatestRelease: version=${ver.s16version}`)

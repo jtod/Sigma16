@@ -394,6 +394,7 @@ app.get ('/docstyle.css', (req,res) => {
 
 // Older versions use this form; keep for backward compatibility
 app.get ('/sigma16/status/latest/:callerversion/:callerplatform', (req,res) => {
+    console.log (`responding to status/latest`);
     const reqInfo = {
         date: new Date (),
         app: 'Sigma16',
