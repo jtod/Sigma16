@@ -585,18 +585,20 @@ function findLatestRelease (gst) {
             return txt;
         }).then (serverURL => {
             console.log (`findLatestRelease: received serverURL = ${serverURL}`);
-            let S16_RUN_ENV = process.env.S16_RUN_ENV
-            console.log (`gui.findLatestRelease: serverURL = ${serverURL}`)
-            console.log (`gui.findLatestRelease: S16_RUN_ENV = ${S16_RUN_ENV}`)
-            const latestURL = `${serverURL}/sigma16/status/latest/${ver.s16version}/${S16_RUN_ENV}`
-            console.log (`gui.findLatestRelease: version=${ver.s16version}`)
-            console.log (`gui.findLatestRelease: S16_RUN_ENV=${S16_RUN_ENV}`)
-            console.log (`gui.findLatestRelease: serverURL=${serverURL}`)
-            console.log (`gui.findLatestRelease: latestURL=${latestURL}`)
-            com.mode.devlog (`*** findLatestRelease server= ${serverURL}`)
-            com.mode.devlog (`*** findLatestRelease latestURL= ${latestURL}`)
-            return fetch (latestURL)
+            console.log ('findLatestRelease: second');
+            let S16_RUN_ENV = process.env.S16_RUN_ENV;
+            console.log (`findLatestRelease: serverURL = ${serverURL}`);
+            console.log (`findLatestRelease: S16_RUN_ENV = ${S16_RUN_ENV}`);
+            const latestURL = `${serverURL}/sigma16/status/latest/${ver.s16version}/${S16_RUN_ENV}`;
+            console.log (`gui.findLatestRelease: version=${ver.s16version}`);
+            console.log (`gui.findLatestRelease: S16_RUN_ENV=${S16_RUN_ENV}`);
+            console.log (`gui.findLatestRelease: serverURL=${serverURL}`);
+            console.log (`gui.findLatestRelease: latestURL=${latestURL}`);
+            com.mode.devlog (`*** findLatestRelease server= ${serverURL}`);
+            com.mode.devlog (`*** findLatestRelease latestURL= ${latestURL}`);
+            return fetch (latestURL);
         }).then (serverResponse => {
+            console.log ('findLatestRelease: received respons from server');
             console.log (`gui.findLatestRelease serverResponse=${serverResponse}`)
             return serverResponse.text()
         }).then (latest => {
