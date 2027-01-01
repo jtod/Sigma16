@@ -579,8 +579,10 @@ function findLatestRelease (gst) {
         .then (repositoryResponse => {
             console.log ('findLatestRelease: received repository response');
             let xs = repositoryResponse.text();
-            console.log (`findLatestRelease: repositoryResponse = ${xs}`);
             return xs;
+        }).then (txt => {
+            console.log (`findLatestRelease: repositoryResponse = ${txt}`);
+            return txt;
         }).then (serverURL => {
             let S16_RUN_ENV = process.env.S16_RUN_ENV
             console.log (`gui.findLatestRelease: serverURL = ${serverURL}`)
