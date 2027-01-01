@@ -588,7 +588,7 @@ function findLatestRelease (gst) {
             console.log (`findLatestRelease: serverURL = ${serverURL}`);
             console.log ('findLatestRelease: second');
             //            let S16_RUN_ENV = process.env.S16_RUN_ENV;
-//            let S16_RUN_ENV = "-test findLatestRelease run env-";
+            let S16_RUN_ENV = "-test findLatestRelease run env-";
             console.log (`findLatestRelease: S16_RUN_ENV = ${S16_RUN_ENV}`);
             const latestURL = `${serverURL}/sigma16/status/latest/${ver.s16version}/${S16_RUN_ENV}`;
             console.log (`findLatestRelease: version=${ver.s16version}`);
@@ -3250,7 +3250,7 @@ function initializeTracing (gst) {
     com.mode.devlog (`Thread ${gst.es.mode} initialization complete`)
 }
 
-let S16_RUN_ENV = "host is unknown";
+// let S16_RUN_ENV = "host is unknown";
 
 function initializeSystem () {
     //    com.mode.devlog ('Initializing system')
@@ -3265,7 +3265,7 @@ function initializeSystem () {
     initializeGuiLayout (gst)   // Initialize gui layout
       refreshSettingsDisplay ();
     //    setArch16()
-    S16_RUN_ENV = process.env.S16_RUN_ENV
+//    S16_RUN_ENV = process.env.S16_RUN_ENV
     console.log ('calling findLatestRelease')
       findLatestRelease (gst);
     //    console.log ("System is initialized")
