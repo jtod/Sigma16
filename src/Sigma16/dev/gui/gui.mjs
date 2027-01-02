@@ -589,10 +589,11 @@ function findLatestRelease (gst) {
             console.log ('findLatestRelease: second');
             //            let S16_RUN_ENV = process.env.S16_RUN_ENV;
             let S16_RUN_ENV = "-test findLatestRelease run env-";
-            console.log (`findLatestRelease: S16_RUN_ENV = ${S16_RUN_ENV}`);
-            const latestURL = `${serverURL}/sigma16/status/latest/${ver.s16version}/${S16_RUN_ENV}`;
+            let runningHost = "-test findLatestRelease host env-";
+            console.log (`findLatestRelease: runningHost = ${runningHost}`);
+            const latestURL = `${serverURL}/sigma16/status/latest/${ver.s16version}/${runningHost}`;
             console.log (`findLatestRelease: version=${ver.s16version}`);
-            console.log (`findLatestRelease: S16_RUN_ENV=${S16_RUN_ENV}`);
+//            console.log (`findLatestRelease: S16_RUN_ENV=${S16_RUN_ENV}`);
             console.log (`findLatestRelease: serverURL=${serverURL}`);
             console.log (`findLatestRelease: latestURL=${latestURL}`);
             console.log (`*** findLatestRelease server= ${serverURL}`);

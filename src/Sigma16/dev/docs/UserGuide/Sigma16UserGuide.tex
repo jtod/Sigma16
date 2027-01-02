@@ -1,4 +1,4 @@
-% Created 2026-12-31 Thu 07:26
+% Created 2027-01-01 Fri 20:49
 % Intended LaTeX compiler: pdflatex
 \documentclass[letterpaper,12pt]{article}
 \usepackage[latin1]{inputenc}
@@ -37,7 +37,7 @@
 
 \renewcommand{\paragraph}[1]{\medskip\noindent\textbf{\large#1}\smallskip}
 \section{Introduction}
-\label{sec:org87a2833}
+\label{sec:org518936b}
 
 601
 
@@ -49,7 +49,7 @@ collection of examples, an integrated development environment
 (IDE) with a graphical user interface, and a user guide with
 tutorials.
 \subsection{Running Sigma16}
-\label{sec:org5f37f50}
+\label{sec:org7cd967b}
 
 Sigma16 runs in a web browser: you don't need to download or
 install anything.
@@ -73,7 +73,7 @@ the circuit.
 This is free software, and the source code is available at\\
 \url{https://github.com/jtod/Sigma16}.
 \subsection{Browser compatibility}
-\label{sec:orga581560}
+\label{sec:org5117c35}
 
 \begin{majornote}
 This version of Sigma16 runs on up-to-date versions of
@@ -82,7 +82,7 @@ DuckDuckGo.  Currently, it does not work on Safari or
 Firefox.
 \end{majornote}
 \subsection{Copyright and license}
-\label{sec:org7b4d985}
+\label{sec:org1879a25}
 
 The architecture, software tools, and documentation were designed,
 implemented, and written by John O'Donnell.  Copyright (C)
@@ -109,7 +109,7 @@ details.  You should have received a copy of the GNU General
 Public License along with Sigma16.  If not, see
 \href{https://www.gnu.org/licenses/}{www. gnu. org/ licenses}.
 \subsection{Organization}
-\label{sec:orgd883998}
+\label{sec:orge2f10de}
 
 The architecture is organized into subsets to make it easier
 to learn and to use:
@@ -143,14 +143,14 @@ extensions, and eventually become encrusted with complications
 that help support backward compatibility but that lead to
 complexity.
 \section{Core architecture tutorials}
-\label{sec:org04980c4}
+\label{sec:org16cb3c6}
 
 The following short tutorials introduce the system; full
 details appear in later sections.  You can keep the tutorials
 visible in the right panel while following along with the
 examples in the main panel.
 \subsection{Hello, world!}
-\label{sec:orga41cc1d}
+\label{sec:orgfbb1d3d}
 
 Let's begin by running a simple example program.  For now, we
 focus only on how to use the software tools.  You don't need
@@ -246,7 +246,7 @@ To exit the app, just close the browser window or tab.  This
 may put up a dialogue box warning that any unsaved data may
 be lost and asking you to confirm.
 \subsection{A quick tour}
-\label{sec:org16b78d7}
+\label{sec:orgde8f165}
 
 This tutorial introduces the main components of the
 architecture as well as the graphical user interface.
@@ -319,7 +319,7 @@ the version.
 working area.  It is a toggle that changes to \textbf{Show User Guide}.
 \end{itemize}
 \subsection{Registers, constants, and arithmetic}
-\label{sec:orga48c374}
+\label{sec:org0c901b4}
 
 Programs do most of their work using the \textbf{register file}, which is
 an array of 16 registers named R0, R1, R2, \ldots{}, R15.  The Register
@@ -558,7 +558,7 @@ Here is a complete program named ConstArith.  It consists of
     trap  R0,R0,R0    ; halt
 \end{verbatim}
 \subsubsection{Running an example program}
-\label{sec:orgbadcd42}
+\label{sec:org27c8fe0}
 
 You can go to the Editor, and type it in (or copy and paste it
 in), but this program is part of the collection of examples built
@@ -658,7 +658,7 @@ The meaning is \textbf{R\textsubscript{d} := R\textsubscript{a} op R\textsubscri
 \end{itemize}
 \end{itemize}
 \subsection{Keeping variables in memory}
-\label{sec:org9cec7ab}
+\label{sec:org8615ae0}
 
 So far we have used registers in the register file to hold
 variables.  However, there are only 16 of these, and two have
@@ -698,7 +698,7 @@ for the \emph{address} of the location that contains the variable.
 This allows you to refer to a variable by a name (x, sum, count)
 rather than an address (003c, 0104, 00d7).
 \subsubsection{load and store}
-\label{sec:orge189903}
+\label{sec:org5149449}
 
 Since we need a lot of variables, they need to be kept in memory.
 But since we need to do arithmetic, and arithmetic can be
@@ -744,7 +744,7 @@ Solution:
     store  R5,x[R0]      ; x := a+b+c
 \end{verbatim}
 \subsubsection{The data statement}
-\label{sec:org98519ae}
+\label{sec:org92d4706}
 
 The variables used in a program need to be defined and given an
 initial value.  This is done with the \textbf{data} statement.  The
@@ -831,7 +831,7 @@ activation records) it's essential to be able to view two
 different areas of memory.  Despite the two views, there is
 just one memory.
 \subsubsection{Relationship between arrays, registers, memory}
-\label{sec:orgdcc695f}
+\label{sec:org65dddf5}
 
 The register file and the memory are similar in many ways,
 and they are also similar to ordinary arrays in some
@@ -871,7 +871,7 @@ So nearly all modern computers do arithmetic in registers,
 and use instructions like load and store to copy data back
 and forth between registers and memory.
 \subsection{Assembly language}
-\label{sec:org69c07a2}
+\label{sec:org88eb51e}
 
 The programs we have seen so far are written in \textbf{assembly
 language}.  The machine itself executes programs in \textbf{machine
@@ -1112,7 +1112,7 @@ another system.  Even worse, it could compile but give
 different results as the program structure has changed.
 (Wrong results are worse than error messages.)
 \subsection{The Editor}
-\label{sec:orgee2b7e8}
+\label{sec:orgb784330}
 
 To run an assembly language program, you first need to put it
 into the editor window.  Then you can go to the Assembler
@@ -1192,7 +1192,7 @@ similar to a minus sign (minus, hyphen, en-dash, em-dash) and
 the assembly language only accepts the minus sign.  If you
 get bad characters, the assembler will give an error message.
 \subsection{Jumps and conditionals}
-\label{sec:org6d7c6aa}
+\label{sec:orgde1ea73}
 
 Conditionals allow a program to decide which statements to
 execute based on Boolean expressions.  One example is the
@@ -1420,7 +1420,7 @@ L2: S2
 L3: S3
 \end{verbatim}
 \subsection{Loops}
-\label{sec:org3df1703}
+\label{sec:org8655c40}
 
 Loops are implemented using compilation patterns based on
 comparisons and jumps.  The fundamental form is the \textbf{while
@@ -1531,7 +1531,7 @@ patterns will "just work", no matter how deeply nested they
 are.  If you violate the block structure, you will find it
 difficult to get the program to work.
 \subsection{Machine language}
-\label{sec:org9ea7988}
+\label{sec:org0da20b4}
 
 The bits representing an instruction (written in hex) (e.g
 0d69) are \textbf{machine language}.  The hardware runs the machine
@@ -1577,7 +1577,7 @@ is a string of bits).
 \item An RX instruction is represented in two words.
 \end{itemize}
 \subsubsection{RRR instructions}
-\label{sec:orgf4def67}
+\label{sec:orgbdb178b}
 
 Every RRR instruction is represented in one word (16 bits),
 which is organised as four 4-bit fields.  When describing a
@@ -1648,7 +1648,7 @@ Every RRR instruction is assembled the same way.  The numbers
 in the fields will be different, but the procedure is always
 exactly the same.
 \subsubsection{RX instructions}
-\label{sec:orge9dfc1a}
+\label{sec:org4af3611}
 
 We have seen several RX instructions so far:
 
@@ -1757,7 +1757,7 @@ but the machine ignores that register when the program runs,
 and the assembler just sets it to R0 in the machine code.
 This is called a "don't care" operand.
 \subsubsection{Pseudoinstructions}
-\label{sec:orgfbd7735}
+\label{sec:org9933490}
 
 We have seen conditional jump instructions like \textbf{jumplt
 loop}.  Technically, jumplt, jumpeq and the rest are called
@@ -1786,7 +1786,7 @@ integer comparison:
     jumpgt  someLabel[R0]  ; if >  then goto someLabel
 \end{verbatim}
 \subsection{A strange program}
-\label{sec:org16ce0b8}
+\label{sec:org7da4c59}
 
 Consider "Program Strange" below.  You can find the program
 on the Examples page (go to the Core/Instructions section),
@@ -1807,7 +1807,7 @@ how it works, and to do so for several specific values of y.  A
 solution is given below, but please try first to work it out for
 yourself.
 \subsubsection{The problem}
-\label{sec:org6a42028}
+\label{sec:org453e937}
 
 Run the program with several different initial values of the
 variable y.  These values are given below.  For each run,
@@ -1855,7 +1855,7 @@ x       add    R5,R3,R3
 y       data   0
 \end{verbatim}
 \subsubsection{Solution}
-\label{sec:orgde4d182}
+\label{sec:org83b0dfa}
 
 It's best to try answering the questions on your own first,
 and then to check by running the program on the emulator,
@@ -1975,7 +1975,7 @@ Modern computers use a technique called \textbf{segmentation} that
 prevents a program from modifying itself.  This leads to
 increased reliability and security.
 
-\label{org81791f8}
+\label{org7685115}
 Some computers have a facility that allows you to gain the
 power of self modifying code without actually modifying the
 code in memory.  The idea is to have an instruction \textbf{execute
@@ -1989,7 +1989,7 @@ addresses has become more sophisticated, the execute
 instruction is rarely needed, and most modern computers don't
 provide it.
 \subsection{Breakpoints}
-\label{sec:orgb8ad198}
+\label{sec:org6bd883c}
 
 When you are testing or debugging a program, you may need to
 execute many instructions before reaching the point you're
@@ -2028,7 +2028,7 @@ reassemble it, or if you realise that you need a breakpoint
 after execution has already started, then an external break
 is better.
 \subsubsection{Trap break}
-\label{sec:org73ed0b5}
+\label{sec:orgfe03f8b}
 
 A trap break is a trap instruction whose first operand
 register contains the value 4.  The other operand registers
@@ -2079,7 +2079,7 @@ loop iterations.
 For an example of a long running program with a trap break,
 see Examples / Core / Testing / Looper.
 \subsubsection{External break}
-\label{sec:orgd5b24d8}
+\label{sec:orgd4ecb28}
 
 An external break tells the emulator to perform a breakpoint
 without modifying the program.  Use these steps to set an
@@ -2113,7 +2113,7 @@ As long as the breakpoint is enabled, execution will stop
 every time that location is encountered.  To prevent this,
 open the breakpoint popup again and click Disable.
 \subsection{Review of Core instructions}
-\label{sec:orgaec0694}
+\label{sec:org30b96bc}
 
 \begin{table}[htbp]
 \caption{Core Instruction Set}
@@ -2162,7 +2162,7 @@ jumpgt loop[R0] & if \(>\) then goto loop\\
 \end{tabular}
 \end{table}
 \section{Standard architecture tutorials}
-\label{sec:orge75a139}
+\label{sec:orgcc0032c}
 
 The standard architecture provides additional instructions that
 support logic and bit manipulation.  There are also instructions
@@ -2176,7 +2176,7 @@ modules, linking, and relocation.
 \emph{Some of the instructions in the standard architecture are
 under development and may be changed in future versions.}
 \subsection{Common logic operations}
-\label{sec:org0b974b6}
+\label{sec:orgf292976}
 
 The Sigma16 architecture provides two general logic
 instructions: logicf operates on fields within a word, and
@@ -2192,7 +2192,7 @@ sufficient for many applications.  For each
 pseudoinstruction, the assembler generates an equivalent
 logicf or logicb instruction.
 \subsubsection{Word logic}
-\label{sec:orgf48bfb4}
+\label{sec:orgb47c0ed}
 
 Word logic operations are "bitwise": bit \(i\) of the result
 depends on bit \(i\) of each operand, and does not depend on
@@ -2232,12 +2232,12 @@ orw   R1,R2          ; R1 := f0ff
 xorw  R1,R2          ; R1 := f000
 \end{verbatim}
 \subsubsection{Bit logic}
-\label{sec:org55d6a9b}
+\label{sec:orge3a3a52}
 
 \paragraph{Bit logic}
-\label{sec:orgf769c3d}
+\label{sec:org67b17fa}
 
-\hyperref[org7cf2ff3]{logicb}
+\hyperref[orge87cb83]{logicb}
 
 There are also pseudoinstructions that perform logic on two
 individual bits, which may be at any index in any register.
@@ -2256,14 +2256,14 @@ R1.3.  Here are some examples:
 ;       (R1.4 := R1.4 xor R2.6 = 1 xor 1 = 0)
 \end{verbatim}
 \subsection{Bit manipulation}
-\label{sec:orgf6f740d}
+\label{sec:orgab89466}
 
 There are several instructions that treat a word as just a
 string of bits, not as a number.  Some of these operate on
 individual bits in a word, some operate on fields within a
 word, and some operate on the entire word.
 \subsubsection{Accessing individual bits}
-\label{sec:org50cce4d}
+\label{sec:org74c23d0}
 
 You can set an individual bit in a register at a specified
 index to 0 using clearb.  The first operand is a register,
@@ -2285,10 +2285,10 @@ add     R4,R0,R0      ; R4 := 0000
 setb    R4,6          ; R4 := 0040  (R4.6 := 1)
 \end{verbatim}
 \subsubsection{Shifting}
-\label{sec:orgcfea546}
+\label{sec:orgfc636e6}
 
 There are two shift instructions:
-\hyperref[org7e57363]{shiftl} and \hyperref[orgd6cbfe8]{shiftr}.
+\hyperref[org0e23a99]{shiftl} and \hyperref[org585aec5]{shiftr}.
 They shift the word in Re
 by f bits (to left or right) and place the result into Rd.
 These are logical shifts: the bits that are shifted out are
@@ -2310,7 +2310,7 @@ shiftr R7,R6,3   ; R7 = 0800   0000 1000 0000 0000
 shiftr R7,R7,11  ; R7 = 0001   0000 0000 0000 0001
 \end{verbatim}
 \subsubsection{Extracting fields}
-\label{sec:orgc6699cc}
+\label{sec:org101183c}
 
 A common situation, especially in systems programming, is
 that you have a word that contains several fields.  A machine
@@ -2329,7 +2329,7 @@ hard to read, and they execute frequently in the inner loop
 of many systems programs.
 
 
-Sigma16 provides an instruction \hyperref[org4a09996]{extract} which solves this
+Sigma16 provides an instruction \hyperref[org4e83f5e]{extract} which solves this
 problem with just one instruction.  It allows you to extract
 an arbitrary field from a register and put it into an
 arbitrary location in another register.
@@ -2370,7 +2370,7 @@ R2.10 :=  R1.6
 R2.11 :=  R1.7 
 \end{verbatim}
 
-The \hyperref[org4a09996]{extract} instruction modifies only the specified bits in
+The \hyperref[org4e83f5e]{extract} instruction modifies only the specified bits in
 the destination register; the other bits remain unchanged.
 Here is an example:
 
@@ -2380,7 +2380,7 @@ add      R2,R0,R0      ; R2 = 0000
 extract  R2,R1,8,4,7   ; R2 = 0f00  R2.8:11 := R1.4:7
 \end{verbatim}
 \subsection{Saving and restoring contiguous registers}
-\label{sec:orgae86ea7}
+\label{sec:org9d0b60c}
 
 
 \begin{verbatim}
@@ -2439,7 +2439,7 @@ Using save and restore makes the code shorter and more
 readable, and it's easier to check that the save an restore
 match each other.
 \subsection{Defining symbols with equ}
-\label{sec:orgc9fd5eb}
+\label{sec:org1b7a564}
 
 \begin{verbatim}
 Testing aardvark
@@ -2522,7 +2522,7 @@ register, use lea:
 lea    R3,nand[R0]  ; R3 := code for nand logic function
 \end{verbatim}
 \subsection{Some notations for convenience}
-\label{sec:org2f98b6a}
+\label{sec:org00c6523}
 
 \begin{verbatim}
 Testing aardvark
@@ -2533,7 +2533,7 @@ experienced programmers, especially when working on large
 programs.  But when you're starting out, it's better not to
 use these techniques.
 \subsubsection{; before comment is optional if operand field exists}
-\label{sec:org9be1188}
+\label{sec:org577bb71}
 
 It isn't required to have a semicolon ; before every comment.
 If an assembly language statement has an operation field and
@@ -2557,7 +2557,7 @@ comment, even where it wouldn't be required.
 Testing aardvark
 \end{verbatim}
 \subsubsection{{[}R0] is assumed if it's omitted}
-\label{sec:orgd3a5cd7}
+\label{sec:org99bc4e2}
 
 In an RX instruction, if you omit the [Reg] after the
 displacement, the assembler will automatically use [R0].
@@ -2579,8 +2579,49 @@ exactly the same way.  These are also equivalent:
      jumplt loop[R0]  ; if < then goto loop
      jumplt loop      ; if < then goto loop
 \end{verbatim}
+\subsection{Branching to pc-relative address (???)}
+\label{sec:orga86e48c}
+
+\begin{verbatim}
+Testing aardvark
+\end{verbatim}
+
+A branch instruction transfers control to a specified
+location, similar to a jump.  The difference is in how the
+location to jump to is specified: in a jump, the address of
+the destination is specified as the effective address, while
+in a branch the destination is specifed as an offset to be
+added to (or subtracted from) the value in the pc register.
+
+There are advantages for both jumps and branches, and many
+computers have both.  One big advantage of a branch is that
+it makes the machine language code independent of the
+position of the program in memory.  See the section on the
+Linker.
+
+A branch can either go forward, to a higher address, or
+backward, to a lower address.  Furthermore, a branch can be
+unconditional or conditional.
+
+\begin{itemize}
+\item brf branch forward unconditional
+\item brb branch backward unconditional
+\item brfc0 branch forward if Rd = 0
+\item brfc1 branch forward if Rd /= 0
+\item brbc0 branch backward if Rd = 0
+\item brbc1 branch backward if Rd /= 0
+\end{itemize}
+
+
+The unconditional branches take one operand, which is a
+constant called the offset.
+\subsection{Stack instructions  (???)}
+\label{sec:orgf7593dd}
+\subsection{Arithmetic on natural numbers (???)}
+\label{sec:orgc1f7bb4}
+
 \subsection{Modules and linking}
-\label{sec:orgf808ee5}
+\label{sec:orgf270fd2}
 
 A \textbf{module} is a section of a program; it may be the complete
 program or just a part of it.  A module may be saved in a
@@ -2663,7 +2704,7 @@ in the list contains an extra \textbf{Refresh} button.  Clicking
 this will reread the file and you won't need to use the file
 chooser dialogue box again.
 \section{The Sigma16 processor architecture}
-\label{sec:orgb76ca14}
+\label{sec:orgdab9098}
 
 Sigma16 contains a set of registers, an arithmetic logic unit
 (ALU) and functional units for arithmetic calculations, a
@@ -2671,11 +2712,11 @@ memory, a memory management unit that provides virtual
 memory, an interrupt system, and an Input/Output controller
 using direct memory access (DMA).
 \subsection{System control registers}
-\label{sec:orgbe36e57}
+\label{sec:orge7695a1}
 
 
 \subsection{Implementations}
-\label{sec:org0ac5045}
+\label{sec:orgb292c8a}
 
 The Sigma16 software application contains a complete
 programming environment, using emulation to implement the
@@ -2698,7 +2739,7 @@ or a custom VLSI design.  In simulation, the simulation
 driver provides Input/Output, and in a hardware realisation
 these would be provided by I/O hardware.
 \subsection{Subsystems}
-\label{sec:org7829838}
+\label{sec:orgd63cec7}
 
 A \textbf{register} is a digital circuit that can retain one word of
 data.  A new value can be loaded into a register, and the
@@ -2734,7 +2775,7 @@ provided by functional units.
 The \textbf{Input/Output} system can transfer data between the
 computer and the outside world.
 \subsection{Words}
-\label{sec:org2dd73e1}
+\label{sec:org2877fb8}
 
 In Sigma16, a \textbf{word} is a sequence of 16 bits.  Occasionally
 we will also refer to a \textbf{double word} (a sequence of 32
@@ -2791,7 +2832,7 @@ contents as hexadecimal without the leading \$.  However, the
 \$ is always required for hex constants in assembly language
 programs.
 \subsubsection{Bits and fields}
-\label{sec:org53a64ce}
+\label{sec:orgea83423}
 
 
 
@@ -2823,7 +2864,7 @@ A bit field is a contiguous sequence of bits in a word.  It
 is specified by two numbers: the indices of the rightmost and
 leftmost bits in the field.
 \subsubsection{Natural numbers}
-\label{sec:org4da6ae3}
+\label{sec:org4fc7d82}
 
 The natural numbers are \(0, 1, 2, \ldots\), so all natural
 numbers are nonnegative.  Sigma16 represents natural numbers
@@ -2844,7 +2885,7 @@ positive, you must use an integer.  The arithmetic
 instructions in Sigma16 operate on integers, but address
 arithmetic is performed in binary.
 \subsubsection{Integers}
-\label{sec:org96323aa}
+\label{sec:org0fb4468}
 
 Integers are represented using two's complement notation.  If
 the leftmost (most significant) bit of a word is 0, its two's
@@ -2864,7 +2905,7 @@ bit is 1, we know that \(x < 0\).  We can negate \(x\) by
 inverting the bits, obtaining 0000 0101.  Adding 1 gives 0000
 0110 which is 6.  Since \(-x = 6\), we conclude that \(x = -6\).
 \subsection{Memory}
-\label{sec:org1e48898}
+\label{sec:org1f82e36}
 
 The memory is a hardware array of words that are accessed by
 address.  A memory address is 16 bits wide, and there is one
@@ -2906,13 +2947,13 @@ ok
 Testing aardvark
 \end{verbatim}
 \subsection{Registers}
-\label{sec:org2d64667}
+\label{sec:orgf66338a}
 
 \begin{verbatim}
 Testing aardvark
 \end{verbatim}
 \subsubsection{Register file}
-\label{sec:org4c71930}
+\label{sec:orgaa4936a}
 
 \begin{verbatim}
 Testing aardvark
@@ -3198,7 +3239,7 @@ test explicity for division by 0 by using jumpz specifying
 the register containing the divisor before executing the div
 instruction.
 \paragraph{The ordinary general registers: R1 through R14}
-\label{sec:org8744e3f}
+\label{sec:org7213a1e}
 
 Registers R1 through R14 have no special properties defined
 by the machine.  A program can use them for any purpose.
@@ -3212,7 +3253,7 @@ use the standard software libraries in your program.  See the
 section on Programming for a discussion of these standard
 usage conventions.
 \subsubsection{Instruction control registers}
-\label{sec:org68651e1}
+\label{sec:org1ae30cb}
 
 The instruction control registers enable the processor to
 keep track of the state of the running program.  These
@@ -3221,7 +3262,7 @@ program, but they are essential for keeping track of the
 execution of the program, and some instructions use them
 directly.
 \paragraph{pc -- program counter}
-\label{sec:orgddd9c5b}
+\label{sec:org201cb4f}
 
 The PC (program counter) register contains the address of the
 next instruction to be executed (\emph{not} the address of the
@@ -3229,7 +3270,7 @@ instruction currently being executed).  The name is
 illogical, but "program counter" is the traditional name and
 Sigma16 sticks with standard terminology.
 \paragraph{ir -- instruction register}
-\label{sec:orgd600e76}
+\label{sec:org87ea037}
 
 The IR contains the instruction that is currently executing.
 If the instruction is RRR format, the entire instruction is
@@ -3237,7 +3278,7 @@ in the IR.  The other instruction formats require two words;
 the first word is in the IR and the second word is in the ADR
 register.
 \paragraph{adr -- address register}
-\label{sec:orgc2cfc16}
+\label{sec:org2b5d07c}
 
 If the instruction currently executing is RRR format, the ADR
 register is not used, and its content is just whatever was
@@ -3248,7 +3289,7 @@ the ADR register contains the second word of the instruction.
 Furthermore, for RX instructions the effective address is
 calculated and replaces the second word of the instruction.
 \paragraph{status -- system status register}
-\label{sec:org58fcaaf}
+\label{sec:orgac61c69}
 
 The status register contains flags that specify the current
 execution mode of the processor.
@@ -3279,7 +3320,7 @@ an interrupt occurs when the current instruction is
 completed.  If interrupts are not enabled, then interrupt
 requests are ignored.
 \subsection{Interrupts}
-\label{sec:orgf36a628}
+\label{sec:org1408cce}
 
 An interrupt is a jump performed automatically by the machine
 in response to an event, not by executing a jump instruction.
@@ -3366,7 +3407,7 @@ the check is minimal (less than one clock cycle), so checking
 for interrupts does not signicantly slow down the processor
 speed.
 \subsubsection{mask - interrupt mask register}
-\label{sec:org76462f4}
+\label{sec:org26091ac}
 
 The mask register specifies which types of interrupt are
 allowed to occur.  It contains a flag for each type of
@@ -3374,34 +3415,34 @@ interrupt; if the flag is 1 then the corresponding type of
 interrupt can take place.  If the mask flag is 0, then that
 type of interrupt will not occur even if it is requested.
 \subsubsection{request - interrupt request register}
-\label{sec:org62d6848}
+\label{sec:orgbe1d045}
 
 When an interrupt is requested, the corresponding bit is set
 in the request register.  When the next instruction is
 executed, the interrupt occurs if interrupts are enabled and
 the corresponding mask bit is 1.
 \subsubsection{rstat register}
-\label{sec:org8a268a5}
+\label{sec:org0ed0ef5}
 
 When an interrupt occurs, the value of the status register is
 copied into rstat.
 \subsubsection{rpc register}
-\label{sec:org6c3ba0e}
+\label{sec:org95a23d4}
 
 When an interrupt occurs, the value of pc is copied into rpc.
 This is necessary to enable the operating system to resume
 the interrupted program.
 \subsubsection{vect register}
-\label{sec:orgb1e07f5}
+\label{sec:org9679138}
 
 The interrupt vector register contains the address of a jump
 table.  This is an array of jumps to interrupt handlers.
 \subsection{Memory management registers}
-\label{sec:org753e9f4}
+\label{sec:orgb5699fd}
 
 (Will be implemented in future version)
 \section{Sigma16 Instruction set}
-\label{sec:org0650e16}
+\label{sec:org0d24358}
 
 The Sigma16 system contains a full 16-bit Standard architecture
 which supports advanced programming techniques.  This section
@@ -3414,19 +3455,19 @@ and Standard parts.
 
 There are 12 Core instructions:
 \begin{itemize}
-\item \hyperref[org59fa470]{add}, \hyperref[orgcb312e5]{sub}, \hyperref[orgb43fa51]{mul}, \hyperref[org856257e]{div}
-\item \hyperref[org701c6a4]{lea}, \hyperref[orgb54b441]{load}, \hyperref[org9a95277]{store}
-\item \hyperref[org4bc7ad0]{cmp}, \hyperref[org9c90dcb]{jump}, \hyperref[orgaaec436]{jumpc0},
-\hyperref[org2552d68]{jumpc1}
-\item \hyperref[orga587d65]{trap}
+\item \hyperref[orgad7ed2c]{add}, \hyperref[org3d98bc3]{sub}, \hyperref[org92fe4c6]{mul}, \hyperref[orgcda0be8]{div}
+\item \hyperref[orgd298e0d]{lea}, \hyperref[orgceac83a]{load}, \hyperref[orga5c66d3]{store}
+\item \hyperref[orgde3fa2b]{cmp}, \hyperref[org2aca662]{jump}, \hyperref[orgbc43f8f]{jumpc0},
+\hyperref[orgdba0b40]{jumpc1}
+\item \hyperref[orgfe4bc20]{trap}
 \end{itemize}
 There are also 6 Core pseudoinstructions to make conditionals
 easier:
 
 \begin{itemize}
-\item \hyperref[org2d4d8dc]{jumplt}, \hyperref[org3c5e808]{jumple},
-\hyperref[org79dd202]{jumpeq}, \hyperref[org4f21353]{jumpne},
-\hyperref[orgfcda97d]{jumpge}, \hyperref[org27330ae]{jumpgt}
+\item \hyperref[org484f211]{jumplt}, \hyperref[org391ae68]{jumple},
+\hyperref[orgfb65149]{jumpeq}, \hyperref[org2834fd7]{jumpne},
+\hyperref[org6fb3f57]{jumpge}, \hyperref[org5e13617]{jumpgt}
 \end{itemize}
 
 The system hardware doesn't treat the Core differently; the
@@ -3438,7 +3479,7 @@ and don't require knowing about the reset of the system.
 All the other instructions described below are in the Standard
 architecture.
 \subsection{Instruction representation}
-\label{sec:orgf03e584}
+\label{sec:org814bab5}
 
 Instructions are represented in the memory of the computer using
 words, just like all other kinds of data.  From the programmer's
@@ -3663,7 +3704,7 @@ format: the machine \emph{instruction formats}, and the assembly
 language instruction \emph{statement formats}.  The assembly language
 formats are described later.
 \subsubsection{Notation for machine language}
-\label{sec:org48be28b}
+\label{sec:orgf2bedcb}
 
 We usually write instructions in assembly language (sub
 R3,R12,R9) but the computer executes machine language (13c9).
@@ -3741,7 +3782,7 @@ logicu  R7,5,R2,13,xor ; R7.5 := R7.5 xor R2.13
 e714 52d6
 \end{verbatim}
 \subsubsection{put later and edit - Summary of Sigma16 instruction set}
-\label{sec:orgf7bd6c4}
+\label{sec:orgdf01fb0}
 
 \begin{itemize}
 \item The Mnemonic gives the symbolic name of the instruction
@@ -3861,7 +3902,7 @@ Assembly directives
 \item data
 \end{itemize}
 \subsubsection{RRR format}
-\label{sec:org3a89f7f}
+\label{sec:orgebbc11e}
 
 The RRR format is used for instructions that perform calculations
 in the registers, without using memory.
@@ -3919,7 +3960,7 @@ indicates RX format.  For these three cases, the op field merely
 indicates the instruction format, and there is a secondary
 operation code that specifies which instruction it is.
 \subsubsection{RX format}
-\label{sec:org1672b6b}
+\label{sec:org03d21ac}
 
 The RX format is used for instructions that refer to a memory
 address.  There are two operands: one is a register and the other
@@ -4055,7 +4096,7 @@ number, and that can often be useful.  For example, \texttt{lea
 R5,-2[R0]} will put hex fffe, the two's complement representatin
 of -2, into R5.
 \subsubsection{EXP format}
-\label{sec:orga9aefad}
+\label{sec:org7334950}
 
 The EXP instructions provide more complex operations, and they
 belong to the Standard architecture.  (The Core architecture uses
@@ -4084,13 +4125,36 @@ depending on the instruction.
 \item J  (bits 3-0)   4-bit operand
 \end{itemize}
 \subsection{Arithmetic}
-\label{sec:org594db86}
+\label{sec:org016b7ff}
 
+
+\subsubsection{br}
+\label{sec:orgbe3431e}
+The \hyperref[org1e39be9]{brc0} instruction\ldots{}
+The \hyperref[org1940c9d]{brc0} instruction\ldots{}
+The \hyperref[org93712de]{brz} instruction\ldots{}
+The \hyperref[org1c91021]{brnz} instruction\ldots{}
+
+\label{org32fe92e} \hyperref[org1600042]{\uline{brc0}} brc0 Rd,e,fgh
+\begin{center}
+\begin{tabular}{ll}
+eD0aA & if R[d].e=0\\
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{lll}
+\label{orgfa2cbcc} \hyperref[org8aa87f5]{\uline{brc1}} Rd,e,fgh & eD0b & if R[d].e=1\\
+\label{orgdcc0d7f} \hyperref[org6570af8]{\uline{brz}} Rd,efgh & eD0c & if R[d]=0000\\
+\label{org08772ec} \hyperref[orgc78ff4d]{\uline{brnz}} Rd,efgh & eD0d & if R[d]!=0000\\
+\end{tabular}
+\end{center}
 \subsubsection{Addition and subtraction}
-\label{sec:orgefc6c09}
+\label{sec:org313f19a}
+
 
 \begin{itemize}
-\item Instructions: \hyperref[org59fa470]{add}, \hyperref[orgcb312e5]{sub}
+\item Instructions: \hyperref[orgad7ed2c]{add}, \hyperref[org3d98bc3]{sub}
 \end{itemize}
 
 The addition and subtraction instructions can be used on both
@@ -4100,11 +4164,11 @@ operands are natural numbers (binary) then the result is also a
 natural number.  The condition code has separate flags to indicate
 overflow for integers and natural numbers.
 
-\label{org59fa470}
+\label{orgad7ed2c}
 \paragraph{add}
-\label{sec:org100f661}
+\label{sec:orga5e8514}
 
-The instruction \hyperref[org71c79ff]{\uline{add}}  has operands \texttt{Ra} and \texttt{Rb}
+The instruction \hyperref[org49a283a]{\uline{add}}  has operands \texttt{Ra} and \texttt{Rb}
 and destination \texttt{Rd}.  It fetches the operands \texttt{Ra} and \texttt{Rb},
 calculates the sum \texttt{Ra} + \texttt{Rb}, and loads the result into the
 destination \texttt{Rd}.  The effect is \texttt{Rd := Ra + Rb}.  For example,
@@ -4220,11 +4284,11 @@ mask register, then an interrupt will occur immediatelhy
 after the add instruction executes.
 \end{itemize}
 
-\label{orgcb312e5}
+\label{org3d98bc3}
 \paragraph{sub}
-\label{sec:org525dd40}
+\label{sec:orgb53b44a}
 
-The \hyperref[orga556017]{\uline{sub}} instruction is similar to add; it calculates R2-R3
+The \hyperref[org67e06d1]{\uline{sub}} instruction is similar to add; it calculates R2-R3
 and places the result in R1.  The effect on the condition code is
 the same as for add.
 
@@ -4259,21 +4323,21 @@ In addition to setting the destination register, the sub
 instruction sets several bits in the condition code R15 and
 may set a bit in the req register.
 \subsubsection{Multiplication and division}
-\label{sec:org8fe22e6}
+\label{sec:org81d7967}
 
 \begin{itemize}
-\item Instructions: \hyperref[orgb43fa51]{mul}, \hyperref[org856257e]{div}
+\item Instructions: \hyperref[org92fe4c6]{mul}, \hyperref[orgcda0be8]{div}
 \end{itemize}
 
 The mul and div instructions operate on integer operands.  For
-multiplication and division of natural numbers, use the \hyperref[orgeac6e6e]{muln} and
-\hyperref[org0d820c2]{divn}.
+multiplication and division of natural numbers, use the \hyperref[org19d45c8]{muln} and
+\hyperref[org6cc00e5]{divn}.
 
-\label{orgb43fa51}
+\label{org92fe4c6}
 \paragraph{mul}
-\label{sec:org2cef425}
+\label{sec:org4ce1cea}
 
-The \hyperref[org87c4293]{\uline{mul}} instruction multiplies two integers.  mul Rd,Ra,Rb
+The \hyperref[org5a567c5]{\uline{mul}} instruction multiplies two integers.  mul Rd,Ra,Rb
 calculates the integer (two's complement) product of the operands
 Ra and Rb, and places the result in the destination register Rd.
 The mul instruction does not produce the natural (binary) product.
@@ -4298,11 +4362,11 @@ set in the condition code (F15) and the integer overflow bit
 is also set in the interrupt request register (req), and the
 lower order 16 bits of the product are loaded into Rd.
 
-\label{org856257e}
+\label{orgcda0be8}
 \paragraph{div}
-\label{sec:org06b8bd0}
+\label{sec:orgf5cf48a}
 
-The \hyperref[orge7bfb66]{\uline{div}} instruction performs a division and produces the
+The \hyperref[orgd6c9194]{\uline{div}} instruction performs a division and produces the
 
 quotient and remainder.
 
@@ -4357,17 +4421,17 @@ Interrupts.  This approach does not require a compare or
 jump instruction for each division.
 \end{itemize}
 \subsubsection{Comparison}
-\label{sec:orge9b2c70}
+\label{sec:orga9ca9f8}
 
 \begin{itemize}
-\item Instruction: \hyperref[org4bc7ad0]{cmp}
+\item Instruction: \hyperref[orgde3fa2b]{cmp}
 \end{itemize}
 
-\label{org4bc7ad0}
+\label{orgde3fa2b}
 \paragraph{cmp}
-\label{sec:org3fe7d8f}
+\label{sec:orge8a5a22}
 
-The \hyperref[org49bc1c4]{\uline{cmp}} instruction \texttt{cmp Ra,Rb} compares the values
+The \hyperref[org84847c7]{\uline{cmp}} instruction \texttt{cmp Ra,Rb} compares the values
 in the operand registers \texttt{Ra} and \texttt{Rb}, and then sets flags in the
 condition code (R15) to indicate the result. The notation R15.i
 means bit \emph{i} in R15; thus R15.0 is the leftmost bit of R15.  The
@@ -4409,28 +4473,28 @@ cmp     R4,R9      ; compare R4 with R9
 jumpgt  abc]R0]    ; if R4 > R9 then goto abc
 \end{verbatim}
 \subsubsection{Extensible natural arithmetic}
-\label{sec:org44aed73}
+\label{sec:orga013df2}
 
 \begin{itemize}
-\item Instructions: \hyperref[org397203e]{addc}, \hyperref[orgeac6e6e]{muln}, \hyperref[org0d820c2]{divn}
+\item Instructions: \hyperref[org94443a6]{addc}, \hyperref[org19d45c8]{muln}, \hyperref[org6cc00e5]{divn}
 \end{itemize}
 
-\label{org397203e}
+\label{org94443a6}
 \paragraph{addc}
-\label{sec:org45dc84b}
+\label{sec:org96f6c09}
 
-The \hyperref[orgcf4f482]{\uline{addc}} instruction performs a binary addition with
+The \hyperref[org2b261f0]{\uline{addc}} instruction performs a binary addition with
 carry propagation.  It adds the two operand registers and the
 carry bit in the condition code register, R15.  The sum is loaded
 into the destination register Rd and the carry output is written
 back into the carry bit, overwriting its previous value.  Overflow
 is not possible with this instruction.
 
-\label{orgeac6e6e}
+\label{org19d45c8}
 \paragraph{muln}
-\label{sec:org67bde6e}
+\label{sec:org7447fd5}
 
-The \hyperref[org2752bdd]{\uline{muln}} instruction calculates the product of two
+The \hyperref[org489485e]{\uline{muln}} instruction calculates the product of two
 natural numbers in Ra and Rb.  The result is 32 bits; the leftmost
 16 bits (the most significant part) is loaded into R15, and the
 rightmost 16 bits (the least significant part) is loaded into Rd.
@@ -4451,11 +4515,11 @@ assembly language & cmp Rd,Ra,Rb\\
 \hline
 \end{tabular}
 \end{center}
-\label{org0d820c2}
+\label{org6cc00e5}
 \paragraph{divn}
-\label{sec:org21db701}
+\label{sec:org9128640}
 
-The \hyperref[org694e35a]{\uline{divn}} instruction divides two natural numbers:
+The \hyperref[org487ddc4]{\uline{divn}} instruction divides two natural numbers:
 dividend / divisor.  All the numbers -- numerator, denominator,
 quotient, remainder -- are natural numbers represented in binary.
 
@@ -4486,7 +4550,7 @@ rightmost16 bits of the quotient are placed in Rd.
 significant half of the dividend operand
 \end{itemize}
 \subsection{Accessing memory}
-\label{sec:org9368ab3}
+\label{sec:orgb77afaf}
 
 A memory address is a 16-bit binary number.  Instructions
 don't specify addresses directly; they specify an address
@@ -4508,17 +4572,17 @@ If you just want to specify an address \textbf{a} in an instruction,
 this can be written as "a[R0]".  Since R0 contains the
 constant 0, the effective address is just \textbf{a}.
 \subsubsection{Effective address}
-\label{sec:org45ffd2a}
+\label{sec:org28394cb}
 
 \begin{itemize}
-\item Instruction: \hyperref[org701c6a4]{lea}
+\item Instruction: \hyperref[orgd298e0d]{lea}
 \end{itemize}
 
-\label{org701c6a4}
+\label{orgd298e0d}
 \paragraph{lea}
-\label{sec:org9a8061e}
+\label{sec:org56dea07}
 
-The \hyperref[org860ccb9]{lea} instruction stands for "load effective
+The \hyperref[orgf224d26]{lea} instruction stands for "load effective
 address".   \textbf{lea Rd,disp[Ra]}
 calculates the effective address of the operand disp[Ra] and
 places the result in the destination register Rd.  The effective
@@ -4536,17 +4600,17 @@ effect & reg[d] := disp+reg[a]\\
 \end{tabular}
 \end{center}
 \subsubsection{Copying between register and memory}
-\label{sec:orgdbcbc9d}
+\label{sec:org462387d}
 
 \begin{itemize}
-\item Instructions: \hyperref[orgb54b441]{load}, \hyperref[org9a95277]{store}
+\item Instructions: \hyperref[orgceac83a]{load}, \hyperref[orga5c66d3]{store}
 \end{itemize}
 
-\label{orgb54b441}
+\label{orgceac83a}
 \paragraph{load}
-\label{sec:org5934ec7}
+\label{sec:orgc6f5221}
 
-The \hyperref[org64034d6]{load} instruction \textbf{load Rd,disp[Rx]} calculates the
+The \hyperref[org6d8b6b1]{load} instruction \textbf{load Rd,disp[Rx]} calculates the
 effective address of the operand disp[Rx] and copies the word in
 memory at the effective address into the destination register Rd.
 The effective address is the binary sum disp+Rx.
@@ -4570,11 +4634,11 @@ load  R6,arrayX[R2]   ; R6 := arrayX[R2]
 load  R3,$2b8e[R5]    ; R3 := mem[2b8e+R5]
 \end{verbatim}
 
-\label{org9a95277}
+\label{orga5c66d3}
 \paragraph{store}
-\label{sec:orgd01a8be}
+\label{sec:orgcc9ec9b}
 
-The \hyperref[org7f6ddc4]{store} instruction \textbf{store Rd,disp[Rx]} calculates
+The \hyperref[org7d5c1a9]{store} instruction \textbf{store Rd,disp[Rx]} calculates
 the effective address of the operand disp[Rx].  The value of the
 destination register Rd is stored into memory at the effective
 address.
@@ -4614,10 +4678,10 @@ store  R12,count[R0]
 store  R6,arrayX[R2]
 \end{verbatim}
 \subsubsection{Stack frames}
-\label{sec:org8d2d979}
+\label{sec:orgd46164f}
 
 \begin{itemize}
-\item Instructions: \hyperref[orgadd315a]{save}, \hyperref[orgda99dbd]{restore}
+\item Instructions: \hyperref[org20d8e99]{save}, \hyperref[org53d7803]{restore}
 \end{itemize}
 
 When a program calls a procedure it is usually necessary to
@@ -4674,11 +4738,11 @@ rightmost 8 bits of the second word of the instruction.  The
 secondary opcode is 9, which is in the ab field of the first
 word of the instruction.
 
-\label{orgadd315a}
+\label{org20d8e99}
 \paragraph{save}
-\label{sec:org054cdee}
+\label{sec:orged0452b}
 
-The \hyperref[org5d1f8e7]{save} instruction performs a sequence of stores, which
+The \hyperref[org756576e]{save} instruction performs a sequence of stores, which
 copy the contents of a sequence of registers into consecutive
 memory locations.  It is useful for saving registers on a
 procedure call or interrupt, as well as storing a record from
@@ -4725,11 +4789,11 @@ concise and readable.  Even more importantly, they are less
 error prone: it's easy to make a typo in sequences of store
 instructions as in the example.
 
-\label{orgda99dbd}
+\label{org53d7803}
 \paragraph{restore}
-\label{sec:org0d44d54}
+\label{sec:org55b0c01}
 
-This \hyperref[org65c6158]{restore} instruction has the same operands as
+This \hyperref[orgffc7361]{restore} instruction has the same operands as
 \texttt{save}, and it performs a sequence of loads corresponding to the
 stores performed by save.
 
@@ -4812,28 +4876,28 @@ The instruction \textbf{restore Re,Rf,gh[Rd]} copies the contents of
 memory at consecutive locations beginning with mem[gh+Rf]
 into registers Re, Re+1, \ldots{}, Rf.
 \subsection{Control flow}
-\label{sec:orgbbdad68}
+\label{sec:orgf334f35}
 \subsubsection{Jumps}
-\label{sec:org481ac1a}
+\label{sec:org1a42ca3}
 
 \begin{itemize}
 \item Instructions
 \begin{itemize}
-\item Unconditional: \hyperref[org9c90dcb]{jump}
-\item Conditional: \hyperref[orgaaec436]{jumpc0}, \hyperref[org2552d68]{jumpc1},
-\hyperref[orgb1dce07]{jumpz}, \hyperref[org975cd4f]{jumpnz}
+\item Unconditional: \hyperref[org2aca662]{jump}
+\item Conditional: \hyperref[orgbc43f8f]{jumpc0}, \hyperref[orgdba0b40]{jumpc1},
+\hyperref[org8ca5487]{jumpz}, \hyperref[org5c25520]{jumpnz}
 \end{itemize}
 \item Pseudoinstructions:
 
-\item \hyperref[org2d4d8dc]{jumplt}, \hyperref[org3c5e808]{jumple}, \hyperref[org79dd202]{jumpeq},
-\hyperref[org4f21353]{jumpne}, \hyperref[orgfcda97d]{jumpge}, \hyperref[org27330ae]{jumpgt}
+\item \hyperref[org484f211]{jumplt}, \hyperref[org391ae68]{jumple}, \hyperref[orgfb65149]{jumpeq},
+\hyperref[org2834fd7]{jumpne}, \hyperref[org6fb3f57]{jumpge}, \hyperref[org5e13617]{jumpgt}
 \end{itemize}
 
-\label{org9c90dcb}
+\label{org2aca662}
 \paragraph{jump}
-\label{sec:orgf671dbf}
+\label{sec:org2cd01c0}
 
-A \hyperref[orgb854b2c]{jump} is a transfer control to another address, rather
+A \hyperref[org298deb0]{jump} is a transfer control to another address, rather
 than to the following instruction. The destination address is
 specified as the effective address in the jump instruction.  A
 jump can be used to implement a goto statement.
@@ -4852,11 +4916,11 @@ A conditional jump goes to a destination if a condition is true;
 otherwise it does nothing.  The condition can either be a specified bit
 in the condition code is 0 (for jumpc0) or 1 (for jumpc1), or the value
 
-\label{orgaaec436}
+\label{orgbc43f8f}
 \paragraph{jumpc0}
-\label{sec:org9679158}
+\label{sec:org112325d}
 
-\hyperref[org8a18b9f]{jumpc0} jumps if a specified bit in R15 is 0.  The first
+\hyperref[orgeb5f3ad]{jumpc0} jumps if a specified bit in R15 is 0.  The first
 operand is the index of that bit.  Don't specify R15; the
 condition code bit is always in R15.  The index of the condition
 bit must be specified in the d field of the instruction.  Since
@@ -4893,11 +4957,11 @@ effect & if R[15].d=0\\
 \end{center}
 \end{InstructionTable}
 
-\label{org2552d68}
+\label{orgdba0b40}
 \paragraph{jumpc1}
-\label{sec:org289b2dc}
+\label{sec:orgfda1609}
 
-\hyperref[org8f8c018]{jumpc1} is similar to jumpc0: it jumps if the specified bit is 1.
+\hyperref[org9462fc9]{jumpc1} is similar to jumpc0: it jumps if the specified bit is 1.
 
 \begin{center}
 \begin{tabular}{ll}
@@ -4912,15 +4976,15 @@ effect & then R15.d=1\\
 \hline
 \end{tabular}
 \end{center}
-\label{orgb1dce07}
-\label{org975cd4f}
+\label{org8ca5487}
+\label{org5c25520}
 \paragraph{jumpz, jumpnz}
-\label{sec:orgb7a8db1}
+\label{sec:org621281f}
 
-The \hyperref[org5c676cb]{jumpz} instruction jumps to the destination if a specified
+The \hyperref[orgae1cb3a]{jumpz} instruction jumps to the destination if a specified
 register is 0 (i.e. all the bits in that register are 0).
 
-\hyperref[org0d6ef4a]{jumpnz} is similar, but it jumps if the register does
+\hyperref[orgf32d2d0]{jumpnz} is similar, but it jumps if the register does
 not contain 0.
 
 \begin{center}
@@ -4949,10 +5013,10 @@ effect & R[15].d=1 \texttt{> pc :} disp+R[a]\\
 \hline
 \end{tabular}
 \end{center}
-\label{org2d4d8dc} \label{org3c5e808} \label{org79dd202} \label{org4f21353} \label{orgfcda97d}
-\label{org27330ae}
+\label{org484f211} \label{org391ae68} \label{orgfb65149} \label{org2834fd7} \label{org6fb3f57}
+\label{org5e13617}
 \paragraph{Conditional jump after comparisons}
-\label{sec:orgfd2b135}
+\label{sec:org13a5326}
 
 There are pseudoinstructions for common cases of conditional
 jumps, after a comparison between two integers has been made.
@@ -4977,13 +5041,13 @@ numbers, presence of overflow, and more).  A conditional jump
 based on these other bits requires using the appropriate jumpc0 or
 jumpc1.
 \paragraph{Jump and link}
-\label{sec:org03d18f4}
+\label{sec:org4a1173c}
 
-\label{org2d6e8f2}
+\label{orgaca9f42}
 \paragraph{jal}
-\label{sec:org6b0f69a}
+\label{sec:org61f0a76}
 
-The \hyperref[orgd53bd4c]{jal} instruction jumps to a destination, and also
+The \hyperref[orgec53888]{jal} instruction jumps to a destination, and also
 records the location it jumped from.  This is needed for most
 function and procedure calls.
 
@@ -4998,13 +5062,184 @@ effect & R[d]:=pc, pc:=disp+R[a]\\
 \hline
 \end{tabular}
 \end{center}
-\label{org475af4b}
+\label{org358568f}
 \paragraph{dispatch}
-\label{sec:orge00a5b8}
+\label{sec:org8f6accd}
 
-The \hyperref[orgd189e1a]{dispatch} instruction
+The \hyperref[org7c22437]{dispatch} instruction
+\subsubsection{Branches}
+\label{sec:org9234fc6}
+
+A branch instruction transfers control to another address, rather
+than to the following instruction.  The destination address is
+specified as an offset relative to the value of the pc (after the
+pc has been incremented).  A branch can be used to implement a
+goto statement.  (See also \hyperref[sec:org1a42ca3]{Jumps}.)
+
+The operand is a 16-bit natural number called the \emph{offset}.
+This is added to (brf) or subtracted from (brb) the current
+value of the pc register.  Since the pc is incremented as the
+instruction is fetched, an offset of 0 refers to the
+instruction after the brf/brb.
+
+\begin{verbatim}
+a    brf  3
+     add  R0,R0,R0  ; brf 0 would go here
+     add  R0,R0,R0  ; brf 1 would go here
+     add  R0,R0,R0  ; brf 2 would go here
+b    add  R0,R0,R0  ; the instruction a actually goes here
+\end{verbatim}
+
+Normally the operand is expressed as a label rather than a
+constant.
+
+\begin{verbatim}
+a    brf  b
+     add  R0,R0,R0
+     add  R0,R0,R0
+     add  R0,R0,R0
+b    add  R0,R0,R0  ; the instruction a goes here
+\end{verbatim}
+
+If the operand is expressed as a number (brf 3), the
+assembler uses the number in the machine instruction.
+However, if the operand is expressed as a lable (brf b), the
+assembler calculates the correct offset value and inserts
+that into the machine instruction.
+
+In order to implement \emph{goto xyz}, use \texttt{brf xyz} (branch
+forward) if \texttt{xyz} occurs after the branch instruction, and
+use \texttt{brb xyz} (branch backward) if \texttt{xyz} occurs before the
+branch.
+
+
+\label{org1600042} \label{org8aa87f5}
+\paragraph{brc0, brc1}
+\label{sec:org2879cbe}
+
+\hyperref[org1e39be9]{brc0} and \hyperref[org1940c9d]{brc1} There are two conditional
+branch instructions that perform a branch based on the value of a
+bit in a register.  For example, brc0 R7,3,xyz means "if bit 3 of
+R7 is 0 then go to xyz".
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+assembly language & brc0 Rd,e,fgh\\
+instruction format & EXP\\
+opcode & e,00\\
+machine language & \{\$e d \$00\} \{e fgh\}\\
+effect & R[d].e=0 -> pc:=pc+fgh\\
+\hline
+\end{tabular}
+\end{center}
+brc1 is similar to brc0, but it branches if the specified bit
+is 1.
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+assembly language & brc1 Rd,e,fgh\\
+instruction format & EXP\\
+opcode & e,01\\
+machine language & \{\$e d \$01\} \{e fgh\}\\
+effect & R[d].e=1 -> pc:=pc+fgh\\
+\hline
+\end{tabular}
+\end{center}
+These instructions are somewhat similar to jumpc0 and jumpc1,
+but there are two key differences:
+
+\begin{itemize}
+\item The branch instructions can use any bit in any register of
+the register file to determine whether the branch will take
+place, but the jump instructions can use only a bit in the
+condition code R15.
+\item The branch instructions are pc-relative, but the jump
+instructions give the absolute address of the destination.
+\end{itemize}
+
+\label{org6570af8}
+\label{orgc78ff4d}
+\paragraph{brz, brnz}
+\label{sec:orge31425c}
+
+These \hyperref[org93712de]{brz} and \hyperref[org1c91021]{brnz} instructions perform a branch if a specified register
+is either equal to 0 (z), or not equal to 0 (nz).  Equal to 0
+means every bit in the register is 0; not equal to 0 means
+some bit in the register is 1.
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+assembly language & brz Rd,efgh\\
+instruction format & EXP\\
+opcode & e,02\\
+machine language & \{\$e d \$02\} \{efgh\}\\
+effect & R[d]=0000 -> pc:=pc+efgh\\
+\hline
+\end{tabular}
+\end{center}
+brnz is similar, but it branches if the register is not zero
+(i.e. any bit in Rd is 1).  For example, brnz R3,dest means
+"if R3 !=0 then goto dest".
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+assembly language & brnz Rd,efgh\\
+instruction format & EXP\\
+opcode & e,03\\
+machine language & \{\$e d \$03\} \{efgh\}\\
+effect & R[d]!=0000 -> pc:=pc+efgh\\
+\hline
+\end{tabular}
+\end{center}
+\label{org3c8ba47}
+\subsubsection{dispatch}
+\label{sec:orgaf3d58f}
+
+The \hyperref[org7c22437]{dispatch} instruction implements a branch table.  It
+provides an efficient way to implement a case statement using
+a binary code.
+
+Suppose \texttt{code} is a variable that contains a natural number, such
+that \(0 \leq code < 8\).  The following set of instructions will
+branch to a specific destination depending on the value of the
+code.
+
+\begin{verbatim}
+dispatch R8,3,0       ; 38 dispatch 3-bit code
+brf    caseA        ; if code=0 then goto caseA
+brf    caseB        ; if code=1 then goto caseB
+brf    caseC        ; if code=2 then goto caseC
+brf    caseD        ; if code=3 then goto caseD
+brf    caseE        ; if code=4 then goto caseE
+brf    caseF        ; if code=5 then goto caseF
+brf    caseG        ; if code=6 then goto caseG
+brf    caseH        ; if code=7 then goto caseH
+\end{verbatim}
+
+The \texttt{dispatch} instruction has three operands: a register
+\emph{code} that specifies a binary code, an integer constant
+\emph{size} that gives the number of bits in the code, and a fixed
+\emph{offset} (which is usually 0).
+
+\begin{itemize}
+\item The instruction automatically uses \emph{size} to mask the code,
+by performing a logical and.  For example, if \emph{size} is 3,
+it calculates \emph{code} AND fff7.  This ensures that the
+resulting code is not out of range: it is guaranteed to lie
+between 0 and \(2 ^ size - 1\).
+\item The instruction then performs a pc relative branch forward
+by a distance of 2 * code + offset.  The multiplication by
+2 ensures that a 2-word instruction can be placed in each
+position in the branch table.
+\item The branch table is normally a sequence of unconditional
+branch instructions, either brf or brb.
+\end{itemize}
 \subsection{Logic}
-\label{sec:orgae978fd}
+\label{sec:orgf923eaf}
 
 Sigma16 provides two logic instructions that can evaluate
 arbitrary Boolean expressions.  They implement all possible
@@ -5045,7 +5280,7 @@ The next section explains how logic functions are
 represented, and the following sections describe each logic
 instruction followed by its pseudoinstructions.
 \subsubsection{General logic functions}
-\label{sec:org8fef38f}
+\label{sec:org03804c1}
 
 The commonest Boolean operators are \texttt{inv}, \texttt{and2}, \texttt{or2}, and
 \texttt{xor2}.  The \texttt{inv} function (also called invert, not, logical
@@ -5149,11 +5384,11 @@ xor  equ     6
 Now, instead of specifying a logic function as (for example)
 6, we can write it as \texttt{xor}.
 
-\label{org4a12ca6}
+\label{orge9d555e}
 \paragraph{Field logic}
-\label{sec:orga0f828c}
+\label{sec:org8371988}
 
-The \hyperref[orgce2f530]{logicf} instruction performs a bitwise logic
+The \hyperref[orge9defc6]{logicf} instruction performs a bitwise logic
 operation on fields within two words.  The fields may be in
 different registers, but each field must be at the same position:
 their start and end indices must be the same.  Each bit of the
@@ -5195,12 +5430,12 @@ logicf  R1,R2,4,7,or   ; R1 := 3371
 logicf  R1,R2,8,11,xor ; R1 := 3671
 \end{verbatim}
 
-\label{orgac90aaf}
-\label{orgfb80388}
-\label{org69f1fda}
-\label{org09cf27d}
+\label{org528e329}
+\label{org5de0805}
+\label{org22838cd}
+\label{orga9f4c04}
 \subsubsection{Word logic}
-\label{sec:orgdb3a4f1}
+\label{sec:org27ec66c}
 
 A field can comprise all the bits in a word, so logic on words can
 be performed using the field logic instruction.  Several special
@@ -5277,11 +5512,11 @@ xor  equ   6
      logicf R5,R7,R2,xor   ; R5 := R7 xor R2
 \end{verbatim}
 
-\label{org9dc1f2e}
+\label{orgb72d998}
 \subsubsection{Bit logic}
-\label{sec:orgbda78b2}
+\label{sec:org28e1f52}
 
-The bit logic instruction \hyperref[org7cf2ff3]{logicb} specifies two
+The bit logic instruction \hyperref[orge87cb83]{logicb} specifies two
 operand bits, which may be in any register at any index.  It
 applies a specified logic function to these bits and puts the
 result bit back into the first operand, overwriting the previous
@@ -5319,12 +5554,12 @@ logicb R2,R7,9,13,xor ; R2 := 0b00
                       ; (R2.9 := R2.9 xor R7.13 = 0)
 \end{verbatim}
 
-\label{orgcc4dec7}
-\label{orgf77e92d}
-\label{org0636867}
-\label{orga21c1c9}
+\label{orga48e50e}
+\label{org0cad978}
+\label{org509b392}
+\label{org6f21dd2}
 
-\label{orgcf99e6c}
+\label{org9f9ccd6}
 There are pseudoinstructions for the commonest logic functions:
 
 \begin{verbatim}
@@ -5340,16 +5575,16 @@ operate on fields of any size, including 1-bit fields.  However,
 a 1-bit field, because \texttt{logicb} allows the operands to have different
 bit indices.
 \subsection{Operations on bits}
-\label{sec:orgeeb4f2a}
+\label{sec:orgecef5df}
 
 \subsubsection{Shifting}
-\label{sec:orgb826f2e}
+\label{sec:org46f5057}
 
 The shift instructions treat the operand as a string of bits,
 and move each bit a fixed distance to the left or right.
 
-\label{org289fdbc}
-The instruction \hyperref[org7e57363]{shiftl} \texttt{Rd,Re,h} shifts the value in the
+\label{org8a117e8}
+The instruction \hyperref[org0e23a99]{shiftl} \texttt{Rd,Re,h} shifts the value in the
 operand register Ra by h bits to the left, and the result is
 placed in the destination register Rd.  The operand Re is not
 modified.  The leftmost h bits of the operand are discarded
@@ -5370,8 +5605,8 @@ form is
  shiftl R5,R1,4  ; E503 1004 R5 = 0020  0000 0000 0010 0000
 \end{verbatim}
 
-\label{orge8bb153}
-The instruction \hyperref[orgd6cbfe8]{shiftr} \texttt{Rd,Re,h} shifts the value in the
+\label{org2513a36}
+The instruction \hyperref[org585aec5]{shiftr} \texttt{Rd,Re,h} shifts the value in the
 operand register Re by h bits to the right, and the result is
 placed in the destination register Rd.  The operand Re is not
 modified.  During the shift, the rightmost k bits of the
@@ -5398,13 +5633,13 @@ R3 is not changed.
 shiftr  R2,R3,5
 \end{verbatim}
 \subsubsection{Bit fields}
-\label{sec:orgae78215}
+\label{sec:org52c051e}
 
-\label{orge74f541}
+\label{org416ce13}
 \paragraph{extract}
-\label{sec:org845e389}
+\label{sec:orgac36481}
 
-The \hyperref[org4a09996]{extract} instruction copies a field within a register to
+The \hyperref[org4e83f5e]{extract} instruction copies a field within a register to
 another register.  The extract instruction copies an
 arbitrary field of bits from a source register and inserts
 them into an arbitrary position in a destination
@@ -5605,12 +5840,12 @@ digital circuit and this implementation is an interesting
 design problem.
 \end{itemize}
 
-\label{org170aeac}
-\label{orgba4e494}
-\label{orgb681569}
-\label{org6b09798}
+\label{org29f75b9}
+\label{org33a4355}
+\label{orgc3cc5cb}
+\label{orgcb52185}
 \subsubsection{Bit manipulation}
-\label{sec:org3cb12e6}
+\label{sec:org4e0f767}
 
 The bit logic instructions have some useful special cases that don't
 appear to involve logic at all.  These are supported by
@@ -5634,10 +5869,10 @@ copyb  R4,R12,7,5   ; R4.7 := R12.5
 copybi R4,R12,7,5   ; R4.7 := inv R12.5
 \end{verbatim}
 \subsection{Stacks}
-\label{sec:orgf756bd5}
+\label{sec:orgdcd6ead}
 
 \begin{itemize}
-\item Instructions: \hyperref[org6823fe0]{push}, \hyperref[org3eea6f0]{pop}, \hyperref[orgf780e9c]{top}
+\item Instructions: \hyperref[org9db2740]{push}, \hyperref[orgf18b73c]{pop}, \hyperref[org4600c16]{top}
 \end{itemize}
 
 Three instructions (push, pop, top) support operations on a
@@ -5682,11 +5917,13 @@ of memory, setting \emph{stack base} to the first word and \emph{stack
 limit} to the last word, and setting \emph{stack top} to \emph{stack
 base} - 1.
 
-\label{org6823fe0}
+\label{org9db2740}
 \paragraph{push}
-\label{sec:org8c2a813}
+\label{sec:org8cdb0a1}
 
-The \hyperref[orgb33ac5d]{push} instruction pushes an element onto a stack.  It is
+
+
+The \hyperref[org78fe52e]{push} instruction pushes an element onto a stack.  It is
 RRR format, and its general form is:
 
 \begin{verbatim}
@@ -5731,11 +5968,11 @@ completes.  There will be no interrupt if interrupts are
 disabled, or the stack fault bit is not set in the mask
 register.
 
-\label{org3eea6f0}
+\label{orgf18b73c}
 \paragraph{pop}
-\label{sec:org9a293f0}
+\label{sec:org99b8750}
 
-The \hyperref[orga8cafc1]{pop} instruction removes an element onto a stack and
+The \hyperref[org1e68f53]{pop} instruction removes an element onto a stack and
 returns it.  The instruction is RRR format, and its general
 form is:
 
@@ -5767,11 +6004,11 @@ if Ra >= Rb
   else R15.suvfl := 1, req.suvfl := 1
 \end{verbatim}
 
-\label{orgf780e9c}
+\label{org4600c16}
 \paragraph{top}
-\label{sec:orgf596528}
+\label{sec:org2575272}
 
-The \hyperref[org2fac79a]{top} instruction returns the top element on a stack but
+The \hyperref[org1ed6b3b]{top} instruction returns the top element on a stack but
 does not remove it.  The instruction is RRR format, and its
 general form is:
 
@@ -5808,43 +6045,43 @@ aRK & brz\\
 \end{tabular}
 \end{center}
 \subsection{System control}
-\label{sec:org09c7806}
+\label{sec:org12b0e1b}
 
 \begin{itemize}
-\item Instructions: \hyperref[orga587d65]{trap}, \hyperref[org11cba81]{getctl},
-\hyperref[org02e686b]{putctl}
+\item Instructions: \hyperref[orgfe4bc20]{trap}, \hyperref[org37696d4]{getctl},
+\hyperref[orged81f3e]{putctl}
 \end{itemize}
 
-\label{orga587d65}
+\label{orgfe4bc20}
 \paragraph{trap}
-\label{sec:org889424e}
+\label{sec:orgce6051b}
 
-The \hyperref[orgae6b714]{\uline{trap}} instruction provides a way for a user program
+The \hyperref[orgd829ff3]{\uline{trap}} instruction provides a way for a user program
 to make a request to the operating system.
 
-\label{orge6a6db1}
+\label{org22359c2}
 \paragraph{getctl}
-\label{sec:org81f8ed0}
+\label{sec:org57967bf}
 
-The \hyperref[org076dd88]{getctl} instruction
+The \hyperref[org2287193]{getctl} instruction
 
-\label{orgcd115d7}
+\label{org192b773}
 \paragraph{putctl}
-\label{sec:orgf0a1c97}
+\label{sec:org7908ef9}
 
-The \hyperref[org350bfd0]{putctl} instruction
+The \hyperref[org5b10ef6]{putctl} instruction
 \subsubsection{Mutual exclusion}
-\label{sec:org620139f}
+\label{sec:orgf571ce2}
 
 \begin{itemize}
-\item Instruction \hyperref[org5d0a88d]{testset}
+\item Instruction \hyperref[org494785e]{testset}
 \end{itemize}
 
-\label{org5d0a88d}
+\label{org494785e}
 \paragraph{testset}
-\label{sec:orgcb8d21a}
+\label{sec:org401c3aa}
 
-The \hyperref[org96b235f]{testset} instruction supports mutual exclusion.
+The \hyperref[org0471d8a]{testset} instruction supports mutual exclusion.
 
 \begin{center}
 \begin{tabular}{ll}
@@ -5858,49 +6095,49 @@ effect & R[d]:=M[disp+R[a], M[disp+R[a]]:=0001\\
 \end{tabular}
 \end{center}
 \subsubsection{Accessing control registers}
-\label{sec:orga8d4ea3}
+\label{sec:org6e06f05}
 
 \begin{itemize}
-\item \hyperref[sec:org81f8ed0]{getctl}, \hyperref[sec:orgf0a1c97]{putctl}
+\item \hyperref[sec:org57967bf]{getctl}, \hyperref[sec:org7908ef9]{putctl}
 \end{itemize}
 
-\label{org11cba81}
-\label{org02e686b}
+\label{org37696d4}
+\label{orged81f3e}
 \paragraph{getctl, putctl}
-\label{sec:org283bd8d}
+\label{sec:org169a1cc}
 
-The \hyperref[org076dd88]{getctl} instruction
+The \hyperref[org2287193]{getctl} instruction
 
-The \hyperref[org350bfd0]{putctl} instruction
+The \hyperref[org5b10ef6]{putctl} instruction
 \subsubsection{Context switching}
-\label{sec:org6665e64}
+\label{sec:orgb0436e6}
 
 \begin{itemize}
-\item Instruction: \hyperref[orgc81b7c8]{resume}
+\item Instruction: \hyperref[org6c99ae8]{resume}
 \end{itemize}
 
-\label{orgc81b7c8}
+\label{org6c99ae8}
 \paragraph{resume}
-\label{sec:orgcc81f55}
+\label{sec:org24a0779}
 
-The \hyperref[orgc42996b]{resume} instruction
+The \hyperref[orgb47d021]{resume} instruction
 \subsubsection{Timer}
-\label{sec:org3ee06d2}
+\label{sec:orgb8950c9}
 
 \begin{itemize}
-\item Instructions \hyperref[org29acc39]{timeron}, \hyperref[orgb59be9e]{timeroff}
+\item Instructions \hyperref[orgd922e00]{timeron}, \hyperref[orgb643e56]{timeroff}
 \end{itemize}
 
-\label{org29acc39}
-\label{orgb59be9e}
+\label{orgd922e00}
+\label{orgb643e56}
 \paragraph{timeron, timeroff}
-\label{sec:org84e7a54}
+\label{sec:orgc4c9953}
 
-The \hyperref[orga4598ec]{timeron} instruction
+The \hyperref[org7b1609d]{timeron} instruction
 
-The \hyperref[org33c67f8]{timeroff} instruction
+The \hyperref[org8efbe37]{timeroff} instruction
 \section{Instruction reference tables}
-\label{sec:orgecc46d0}
+\label{sec:org7e1ca7b}
 
 This section gives the complete instruction set.  There are
 separate tables for each instruction format.  Each instruction
@@ -5953,7 +6190,7 @@ source program you can write either \texttt{store R2,\$abcd[R0]} or
 language.
 \end{itemize}
 \subsection{Assembly language statement formats}
-\label{sec:orgc717949}
+\label{sec:org542c446}
 
 \begin{center}
 \begin{tabular}{ll}
@@ -5974,9 +6211,9 @@ dispatch, getctl & \\
 \end{center}
 
 
-\label{orgd03515b}
+\label{org9d7075f}
 \subsection{RRR instruction reference}
-\label{sec:org5cc0cf7}
+\label{sec:orge6afbac}
 
 \begin{longtable}{l|l|l}
 \caption{RRR instructions}
@@ -5995,35 +6232,35 @@ dispatch, getctl & \\
 \endfoot
 \endlastfoot
 \hline
-\textbf{\label{org71c79ff}\hyperref[org59fa470]{\uline{add}} Rd,Ra,Rb} & 0dab & R[d] := R[a]+R[b]\\
+\textbf{\label{org49a283a}\hyperref[orgad7ed2c]{\uline{add}} Rd,Ra,Rb} & 0dab & R[d] := R[a]+R[b]\\
 {[}0] iRRR/aRRR &  & R15 := (cc flags)\\
 \texttt{add R8,R12,R5} & \texttt{08C5} & \\
 \hline
-\textbf{\label{orga556017}\hyperref[orgcb312e5]{\uline{sub}} Rd,Ra,Rb} & 1dab & R[d] := R[a]-R[b]\\
+\textbf{\label{org67e06d1}\hyperref[org3d98bc3]{\uline{sub}} Rd,Ra,Rb} & 1dab & R[d] := R[a]-R[b]\\
 {[}1] iRRR/aRRR &  & R15 := (cc flags)\\
 \texttt{sub R8,R12,R5} & \texttt{18C5} & \\
 \hline
-\textbf{\label{org87c4293} \hyperref[orgb43fa51]{\uline{mul}} d,a,b} & 2dab & R[d] := R[a]*R[b]\\
+\textbf{\label{org5a567c5} \hyperref[org92fe4c6]{\uline{mul}} d,a,b} & 2dab & R[d] := R[a]*R[b]\\
 {[}2] iRRR/aRRR &  & R15 := (cc flags)\\
 \texttt{mul R8,R12,R5} & \texttt{28C5} & \\
 \hline
-\textbf{\label{orge7bfb66} \hyperref[org856257e]{\uline{div}} d,a,b} & 3dab & R[d] := Ra / Rb,\\
+\textbf{\label{orgd6c9194} \hyperref[orgcda0be8]{\uline{div}} d,a,b} & 3dab & R[d] := Ra / Rb,\\
 {[}3] iRRR/aRRR &  & R[15] := Ra \% Rb\\
 \texttt{div R8,R12,R5} & \texttt{38C5} & \\
 \hline
-\textbf{\label{org49bc1c4} \hyperref[org4bc7ad0]{\uline{cmp}} a,b} & 4?ab & R[15] := R[a] cp R[b]\\
+\textbf{\label{org84847c7} \hyperref[orgde3fa2b]{\uline{cmp}} a,b} & 4?ab & R[15] := R[a] cp R[b]\\
 {[}4] iRRR/aRR &  & R15 := (cc flags)\\
 \texttt{cmp R12,R5} & \texttt{48C5} & \\
 \hline
-\textbf{\label{orgcf4f482} \hyperref[org397203e]{\uline{addc}} d,a,b} & 5dab & Rd := Ra + Rb + R15.C)\\
+\textbf{\label{org2b261f0} \hyperref[org94443a6]{\uline{addc}} d,a,b} & 5dab & Rd := Ra + Rb + R15.C)\\
 {[}5] iRRR/aRRR &  & R15 := (cc flags)\\
 \texttt{addc R8,R12,R5} & \texttt{58C5} & \\
 \hline
-\textbf{\label{org2752bdd} \hyperref[orgeac6e6e]{\uline{muln}} d,a,b} & 6dab & Rd := Ra :*: Rb, R15 :=\\
+\textbf{\label{org489485e} \hyperref[org19d45c8]{\uline{muln}} d,a,b} & 6dab & Rd := Ra :*: Rb, R15 :=\\
 {[}6] iRRR/aRRR &  & \\
 \texttt{muln R8,R12,R5} & \texttt{68C5} & \\
 \hline
-\textbf{\label{org694e35a} \hyperref[org0d820c2]{\uline{divn}} d,a,b} & 7dab & R15++Rd := R15++Ra :/: Rb\\
+\textbf{\label{org487ddc4} \hyperref[org6cc00e5]{\uline{divn}} d,a,b} & 7dab & R15++Rd := R15++Ra :/: Rb\\
 {[}7] iRRR/aRRR &  & \\
 \texttt{divn R8,R12,R5} & \texttt{78c5} & \\
 \hline
@@ -6035,7 +6272,7 @@ dispatch, getctl & \\
 \hline
 {[}b] & b\_\_\_ & nop -- available\\
 \hline
-\textbf{\label{orgae6b714}\hyperref[orga587d65]{\uline{trap}} d,a,b} & Cdab & interrupt\\
+\textbf{\label{orgd829ff3}\hyperref[orgfe4bc20]{\uline{trap}} d,a,b} & Cdab & interrupt\\
 {[}c] iRRR/aRRR &  & \\
 \texttt{trap R8,R12,R5} & \texttt{C8C5} & \\
 \hline
@@ -6048,9 +6285,9 @@ dispatch, getctl & \\
 f / (RX) &  & secondary opcode = b\\
 \hline
 \end{longtable}
-\label{org5bc2c49}
+\label{org4ae6e0a}
 \subsection{RX instruction reference}
-\label{sec:org9d86fa9}
+\label{sec:org6a196f6}
 
 The RX instructions with opcodes from 0 through 7 are essential
 Core instructions.  A few more are part of the Standard
@@ -6073,43 +6310,43 @@ instruction set.
 \endfoot
 \endlastfoot
 \hline
-\textbf{\label{org860ccb9}\hyperref[org701c6a4]{\uline{lea}} Rd,disp[Ra]} & Fda0 disp & Rd := disp+Ra\\
+\textbf{\label{orgf224d26}\hyperref[orgd298e0d]{\uline{lea}} Rd,disp[Ra]} & Fda0 disp & Rd := disp+Ra\\
 {[}F,0] iRX/aRX &  & \\
 \texttt{lea R4,\$0e3a[R14]} & \texttt{F4E0 0E3A} & \\
 \hline
-\textbf{\label{org64034d6}\hyperref[orgb54b441]{\uline{load}} Rd,disp[Ra]} & Fda1 disp & Rd := M[disp+Ra]\\
+\textbf{\label{org6d8b6b1}\hyperref[orgceac83a]{\uline{load}} Rd,disp[Ra]} & Fda1 disp & Rd := M[disp+Ra]\\
 {[}F,1] iRX/aRX* &  & \\
 \texttt{load R4,\$0e3a[R14]} & \texttt{F4E1 0E3A} & \\
 \hline
-\textbf{\label{org7f6ddc4}\hyperref[org9a95277]{\uline{store}} Rd,disp[Ra]} & Fda2 disp & M[disp+Ra] := Rd\\
+\textbf{\label{org7d5c1a9}\hyperref[orga5c66d3]{\uline{store}} Rd,disp[Ra]} & Fda2 disp & M[disp+Ra] := Rd\\
 {[}F,2[ iRX/aRX &  & \\
 \texttt{store R4,\$0e3a[R14]} & \texttt{F4E2 0E3A} & \\
 \hline
-\textbf{\label{orgb854b2c}\hyperref[org9c90dcb]{\uline{jump}} disp[Ra]} & Fda3 disp & pc := disp+Ra\\
+\textbf{\label{org298deb0}\hyperref[org2aca662]{\uline{jump}} disp[Ra]} & Fda3 disp & pc := disp+Ra\\
 {[}F,3] iRX/aX &  & \\
 \texttt{jump \$0e3a[R14]} & \texttt{F0E3 0E3A} & \\
 \hline
-\textbf{\label{org8a18b9f}\hyperref[orgaaec436]{\uline{jumpc0}} d,disp[Ra]} & Fda4 disp & \textbf{if} R15.d=0\\
+\textbf{\label{orgeb5f3ad}\hyperref[orgbc43f8f]{\uline{jumpc0}} d,disp[Ra]} & Fda4 disp & \textbf{if} R15.d=0\\
 {[}F,4] iRX/akX &  & \textbf{then} pc := disp+Ra\\
 \texttt{jumpc0 4,\$0e3a[R14]} & \texttt{F4E4 0E3A} & \\
 \hline
-\textbf{\label{org8f8c018}\hyperref[org2552d68]{\uline{jumpc1}} d,disp[Ra]} & Fda5 disp & if R15.d=1\\
+\textbf{\label{org9462fc9}\hyperref[orgdba0b40]{\uline{jumpc1}} d,disp[Ra]} & Fda5 disp & if R15.d=1\\
 {[}F,5] iRX/akX &  & then pc := disp+Ra\\
 \texttt{jumpc1 4,\$0e3a[R14]} & \texttt{F4E5 0E3A} & \\
 \hline
-\textbf{\label{orgd53bd4c}\hyperref[org2d6e8f2]{\uline{jal}} Rd,disp[Ra]} & Fda6 disp & Rd:=pc,\\
+\textbf{\label{orgec53888}\hyperref[orgaca9f42]{\uline{jal}} Rd,disp[Ra]} & Fda6 disp & Rd:=pc,\\
 {[}F,6] iRX/aRX &  & pc:=disp+Ra\\
 \texttt{jal R4,\$0e3a[R14]} & \texttt{F4E6 0E3A} & \\
 \hline
-\textbf{\label{org5c676cb} \hyperref[orgb1dce07]{\uline{jumpz}} Rd,disp[Ra]} & Fda7 disp & if R15.d=0\\
+\textbf{\label{orgae1cb3a} \hyperref[org8ca5487]{\uline{jumpz}} Rd,disp[Ra]} & Fda7 disp & if R15.d=0\\
 {[}F,7] iRX/aRX &  & then pc := disp+Ra\\
 \texttt{jumpz R4,\$0e3a[R14]} & \texttt{F4E7 0E3A} & \\
 \hline
-\textbf{\label{org0d6ef4a} \hyperref[org975cd4f]{\uline{jumpnz}} Rd,disp[Ra]} & Fda8 disp & if R15.d=1\\
+\textbf{\label{orgf32d2d0} \hyperref[org5c25520]{\uline{jumpnz}} Rd,disp[Ra]} & Fda8 disp & if R15.d=1\\
 {[}F,8] iRX/aRX &  & then pc := disp+Ra\\
 \texttt{jumpnz R4,\$0e3a[R14]} & \texttt{F4E8 0E3A} & \\
 \hline
-\textbf{\label{org96b235f} \hyperref[org5d0a88d]{\uline{testset}} Rd,disp[Ra]} & Fda9 disp & Rd:=M[disp+Ra],\\
+\textbf{\label{org0471d8a} \hyperref[org494785e]{\uline{testset}} Rd,disp[Ra]} & Fda9 disp & Rd:=M[disp+Ra],\\
 {[}F,9] iRX/aRX &  & M[disp+Ra]:=0001\\
 \texttt{testset R4,\$0e3a[R14]} & \texttt{F4E9 0E3A} & \\
 \hline
@@ -6132,9 +6369,9 @@ nop & FdaF disp & nop -- available\\
 {[}F,F] iRX/ &  & for experimentation\\
 \hline
 \end{longtable}
-\label{org2bb93c4}
+\label{org39153e3}
 \subsection{EXP instructions}
-\label{sec:org496fed3}
+\label{sec:orgb84116b}
 
 \begin{longtable}{l|c|l}
 \caption{EXP instruction reference}
@@ -6154,78 +6391,96 @@ nop & FdaF disp & nop -- available\\
 \endfoot
 \endlastfoot
 \hline
-\textbf{\label{orgce2f530} \hyperref[org4a12ca6]{\uline{logicf}} Rd,Re,f,f,h} & Ed00 efgh & Rd.f:g :=\\
+\textbf{\label{orge9defc6} \hyperref[orge9d555e]{\uline{logicf}} Rd,Re,f,f,h} & Ed00 efgh & Rd.f:g :=\\
 {[}E,00] iEXP/aRRkkk &  & h(Rd.f:g,Re.f:g)\\
 \texttt{logicf R9,R3,7,15,2} & \texttt{E900 37F2} & \\
 \hline
-\textbf{\label{org7cf2ff3} \hyperref[org9dc1f2e]{\uline{logicb}} Rd,Re,f,g,h} & Ed01 efgh & Rd.f := h(Rd.f,Re.g)\\
+\textbf{\label{orge87cb83} \hyperref[orgb72d998]{\uline{logicb}} Rd,Re,f,g,h} & Ed01 efgh & Rd.f := h(Rd.f,Re.g)\\
 {[}E,01] iEXP/aRRkkk &  & \\
 \texttt{logicb R9,R3,7,15,2} & \texttt{E900 37F2} & \\
 \hline
-\textbf{\label{org7e57363} \hyperref[org289fdbc]{\uline{shiftl}} Rd,Re,h} & Ed02 e??h & Rd := Re shl h\\
+\textbf{\label{org0e23a99} \hyperref[org8a117e8]{\uline{shiftl}} Rd,Re,h} & Ed02 e??h & Rd := Re shl h\\
 {[}E,02] iEXP/aRRk &  & \\
 \texttt{shiftl R6,R7,2} & \texttt{E602 7002} & \\
 \hline
-\textbf{\label{orgd6cbfe8} \hyperref[orge8bb153]{\uline{shiftr}} Rd,Re,h} & Ed03 e??h & Rd := Re shr h\\
+\textbf{\label{org585aec5} \hyperref[org2513a36]{\uline{shiftr}} Rd,Re,h} & Ed03 e??h & Rd := Re shr h\\
 {[}E,03] iEXP/aRRk &  & \\
 \texttt{shiftr R6,R7,2} & \texttt{E603 7002} & \\
 \hline
-\textbf{\label{org4a09996} \hyperref[orge74f541]{\uline{extract}} Rd,Re,f,g,h} & Ed04 efgh & Rd.f\textasciitilde{}g :=\\
+\textbf{\label{org4e83f5e} \hyperref[org416ce13]{\uline{extract}} Rd,Re,f,g,h} & Ed04 efgh & Rd.f\textasciitilde{}g :=\\
 {[}E,04] iEXP/aRRkkk &  & \\
 \texttt{extract R6,R7,5,15,2} & \texttt{ED04 37F2} & \\
 \hline
-\label{org5d1f8e7} \hyperref[orgadd315a]{\uline{save}} Rd,Re,gh[Rf] &  & M[Rf+gh] := Rd,\\
+\label{org756576e} \hyperref[org20d8e99]{\uline{save}} Rd,Re,gh[Rf] &  & M[Rf+gh] := Rd,\\
 {[}e,05] iEXP/aRRX &  & M[Rf+gh+1] := R\{d+1\}\\
  &  & M[Rf+gh+e-d] := Re\\
 save R3,R9,50[R13] & eD05 37f2 & \\
 \hline
-\label{org65c6158} \hyperref[orgda99dbd]{\uline{restore}} Rd,Re,gh[Rf] &  & Rd := M[Rf+gh],\\
+\label{orgffc7361} \hyperref[org53d7803]{\uline{restore}} Rd,Re,gh[Rf] &  & Rd := M[Rf+gh],\\
 {[}e,06] iEXP/aRRX &  & \ldots{},\\
 restore R3,R9,50[R13] & eD06 37f2 & \\
  &  & Re := M[Rf+gh+e-d]\\
 \hline
-\label{orgb33ac5d} \hyperref[org6823fe0]{\uline{push}} Rd,Re,Rf &  & M[ea] := Rd, Rb++\\
+\label{org78fe52e} \hyperref[org9db2740]{\uline{push}} Rd,Re,Rf &  & M[ea] := Rd, Rb++\\
 {[}e,07] iEXP/aRRR &  & \\
 push R4,R13,R8 & eD07 37f2 & \\
 \hline
-\label{orga8cafc1} \hyperref[org3eea6f0]{\uline{pop}} Rd,Re,Rf &  & Rb--, Rd := M[ea]\\
+\label{org1e68f53} \hyperref[orgf18b73c]{\uline{pop}} Rd,Re,Rf &  & Rb--, Rd := M[ea]\\
 {[}e,08] /aRRR &  & \\
 pop R4,R13,R8 & eD08 37f2 & \\
 \hline
-\label{org2fac79a} \hyperref[orgf780e9c]{\uline{top}} Rd,Re,Rf &  & Rb--, Rd := M[ea]\\
+\label{org1ed6b3b} \hyperref[org4600c16]{\uline{top}} Rd,Re,Rf &  & Rb--, Rd := M[ea]\\
 {[}e,09] iEXP/aRRR &  & \\
 top R4,R13,R8 & eD09 37f2 & \\
 \hline
-\label{orgd189e1a} \hyperref[org475af4b]{\uline{dispatch}} Rd,efgh & eD0e & pc :=\\
+\label{org1e39be9} \hyperref[org1600042]{\uline{brc0}} brc0 Rd,e,fgh & eD0aA & if R[d].e=0\\
+{[}e,0a] iEXP/ ?? &  & then pc:=pc+fgh\\
+logicf R9,R3,7,15,2 & eD0a 37f2 & \\
+\hline
+\label{org1940c9d} \hyperref[org8aa87f5]{\uline{brc1}} Rd,e,fgh & eD0b & if R[d].e=1\\
+{[}e,0b] ??? &  & then pc:=pc+fgh\\
+logicf R9,R3,7,15,2 & eD0b 37f2 & \\
+\hline
+\hline
+\label{org93712de} \hyperref[org6570af8]{\uline{brz}} Rd,efgh & eD0c & if R[d]=0000\\
+{[}e,0c] ??? &  & then pc:=pc+efgh\\
+logicf R9,R3,7,15,2 & e900 37f2 & \\
+\hline
+\label{org1c91021} \hyperref[orgc78ff4d]{\uline{brnz}} Rd,efgh & eD0d & if R[d]!=0000\\
+{[}e,0d] ??? &  & then pc:=pc+efgh\\
+logicf R9,R3,7,15,2 & e900 37f2 & \\
+\hline
+\hline
+\label{org7c22437} \hyperref[org3c8ba47]{\uline{dispatch}} Rd,efgh & eD0e & pc :=\\
 {[}e,0e] iEXP/????? & efgh & M[pc+min(Rd,efgh)]]\\
 dispatch bla & e900 37f2 & \\
 \hline
-\textbf{PRIV} \label{org076dd88} \hyperref[org11cba81]{\uline{getctl}} Rd,e & eD0f & Rd := Sc privileged\\
+\textbf{PRIV} \label{org2287193} \hyperref[org37696d4]{\uline{getctl}} Rd,e & eD0f & Rd := Sc privileged\\
 {[}e,0f] iEXP/axxxxx & e\ldots{} & \\
 getctl bla & e900 37f2 & \\
 \hline
-\textbf{PRIV} \label{org350bfd0} \hyperref[org02e686b]{\uline{putctl}} Rd,e & eD10 & Sc := Rd privileged\\
+\textbf{PRIV} \label{org5b10ef6} \hyperref[orged81f3e]{\uline{putctl}} Rd,e & eD10 & Sc := Rd privileged\\
 {[}e,10] iEXP/axxxx & e\ldots{} & \\
 putctl bla & e900 37f2 & \\
 \hline
-\textbf{PRIV} \label{orgc42996b} \hyperref[orgc81b7c8]{\uline{resume}} & eD11 & pc := ipc,\\
+\textbf{PRIV} \label{orgb47d021} \hyperref[org6c99ae8]{\uline{resume}} & eD11 & pc := ipc,\\
 {[}e,11] iEXP/axxxx &  & status := istatus\\
 resume bla & e900 37f2 & \\
 \hline
-\textbf{PRIV} \label{orga4598ec} \hyperref[org29acc39]{\uline{timeron}} Rd,efgh & eD12 & timer := efgh,\\
+\textbf{PRIV} \label{org7b1609d} \hyperref[orgd922e00]{\uline{timeron}} Rd,efgh & eD12 & timer := efgh,\\
 {[}e,12] & efgh & start timer\\
 timeron bla & e900 37f2 & \\
 \hline
-\textbf{PRIV} \label{org33c67f8} \hyperref[orgb59be9e]{\uline{timeroff}} Rd,efgh & eD13 & stop timer\\
+\textbf{PRIV} \label{org8efbe37} \hyperref[orgb643e56]{\uline{timeroff}} Rd,efgh & eD13 & stop timer\\
 {[}e,13] & efgh & \\
 timeroff bla & e900 37f2 & \\
 \hline
 {[}e,14]\ldots{}[e,1f] reserved &  & \\
 \hline
 \end{longtable}
-\label{org6c12602}
+\label{org85dd132}
 \subsection{Pseudoinstructions}
-\label{sec:org63366b6}
+\label{sec:orgeff31d2}
 
 The pseudoinstructions provide operations commonly used in
 programming, although they are implemented using more general
@@ -6266,7 +6521,7 @@ xorb Rd,Re,f,g & logicb Rd,Re,f,g,1 & Ed01,e0F1 & xor bit\\
 
 \noindent\rule{\textwidth}{0.5pt}
 \section{Assembly language}
-\label{sec:org0e8f693}
+\label{sec:org931fbf7}
 
 A computer is a digital circuit that executes programs in
 machine language, which is hard for humans to read because it
@@ -6325,9 +6580,9 @@ Machine language
 219a
 \end{verbatim}
 
-\label{org96be88e}
+\label{orgccdf5d6}
 \subsection{Assembly language statement format}
-\label{sec:orgecb641e}
+\label{sec:org1b1cbca}
 
 There are four machine language formats: RRR, RX, EXP, and EXP3.
 However, there is a larger number of assembly language statement
@@ -6378,7 +6633,7 @@ aBlock & \\
 \end{tabular}
 \end{table}
 \subsection{Programs, modules, and files}
-\label{sec:org53bb09a}
+\label{sec:org57456dd}
 
 Sigma16 has the flexibility required for "programming in the
 large".  It provides modules, separate assembly, import and
@@ -6411,7 +6666,7 @@ including one main program.  This requires use of the
 \emph{linker} to combine the collection of object modules into a
 single executable program.
 \subsubsection{Standalone programs}
-\label{sec:org7c93410}
+\label{sec:orgea0e020}
 
 If a program consists of just one source module that does not
 import any names, it is \emph{standalone}.  There are several ways
@@ -6424,7 +6679,7 @@ Processor pane (you can skip the Linker) and click Boot.
 This will read the machine language into the memory, and now
 you can run the program.
 \subsubsection{Modules}
-\label{sec:orga6f7cd4}
+\label{sec:orgf06439b}
 
 Large programs are easier to develop if you break them into
 separate modules which can be assembled separately.  One of
@@ -6492,7 +6747,7 @@ directly by the user.
 \item (after assembly) the metadata
 \end{itemize}
 \paragraph{Creating a module}
-\label{sec:orgfcf5228}
+\label{sec:orgf8d351a}
 
 \begin{itemize}
 \item \emph{Launch.} When the Sigma16 app is launched, it creates the
@@ -6522,24 +6777,24 @@ lost; it remains in the module that had previous been
 selected.
 \end{itemize}
 \paragraph{Selecting a module}
-\label{sec:org823c382}
+\label{sec:org9ac6a90}
 
 The Modules page shows which module is currently selected,
 and its source text is visible if you go to the Editor page.
 \paragraph{Changing a module}
-\label{sec:org8748c14}
+\label{sec:org574d927}
 \begin{itemize}
 \item \emph{Edit text.}
 \item \emph{Save.}
 \item \emph{Select.}
 \end{itemize}
 \paragraph{Closing a module}
-\label{sec:org606c053}
+\label{sec:orgbf0d14c}
 \begin{itemize}
 \item \emph{Close.}
 \end{itemize}
 \subsubsection{Modules page}
-\label{sec:orgec17df6}
+\label{sec:orgb6ba354}
 
 \begin{itemize}
 \item In Modules tab, click Choose Files
@@ -6552,7 +6807,7 @@ modified, \ldots{}"
 \end{itemize}
 \end{itemize}
 \subsubsection{Editor page}
-\label{sec:org6d0a6bc}
+\label{sec:org3e0b7fe}
 
 Editor operations on files and modules
 
@@ -6615,7 +6870,7 @@ accessible through Editor: Open.
 Select is for switching among the existing modules, while New
 and Open are for introducing a new module.
 \subsubsection{Files}
-\label{sec:org502b261}
+\label{sec:org995a8de}
 
 A source module may be stored in a file, although this is not
 required.  The assembler will produce several objects, which
@@ -6668,7 +6923,7 @@ file, and it will be read into the source code for a newly
 created module record.
 \end{itemize}
 \subsection{Fixed and relocatable values}
-\label{sec:org2dee7af}
+\label{sec:orge8ae99b}
 
 A value is a 16-bit word.  An assembly language program uses
 expressions to denote values, but the actual underlying
@@ -6692,7 +6947,7 @@ relocation
 \end{itemize}
 \end{itemize}
 \subsubsection{Expressions}
-\label{sec:org39f937b}
+\label{sec:orge226db8}
 
 An expression is syntax that denotes a value.
 
@@ -6760,7 +7015,7 @@ evaluated, denotes a value (i.e. a 16-bit word).  Evaluation
 takes place entirely at assembly time.  Expressions may be
 labels, constants, or may be calculated.
 \subsubsection{Location counter}
-\label{sec:orgff767e5}
+\label{sec:org1e3b772}
 The assembler maintains a variable called the location
 counter, which is the address where the next word of object
 code will be loaded.  The location counter is a local value.
@@ -6776,7 +7031,7 @@ evaluated.  This value must be local (it is an error if the
 value is external).  The location counter and its movability
 are set to the value and movability of the operand.
 \subsubsection{Attributes}
-\label{sec:org68f581f}
+\label{sec:orgef1f1b1}
 
 A machine language program consists of words stored in memory
 at particular addresses.  A word is just a collection of 16
@@ -6799,7 +7054,7 @@ Every value is either \textbf{fixed} or \textbf{relocatable}.  If a module
 is linked, then its relocatable values may be translated, but
 the fixed values remain unchanged.
 \subsection{Code generators}
-\label{sec:org4508154}
+\label{sec:orga6d6561}
 Each line of source code is an assembly language statement.
 Unlike higher level languages, assembly language statements
 are not nested.  There are three kinds of assembly language
@@ -6850,7 +7105,7 @@ operands, then all text after the operation field is a comment.
 It is good practice always to begin a comment with a semicolon.
 \end{itemize}
 \subsubsection{Instructions}
-\label{sec:orgea44eb0}
+\label{sec:orgfb33977}
 
 Assembly language statements generally correspond to the
 instruction formats, but there is not an exact correspondence
@@ -7038,7 +7293,7 @@ only displacements are placed in the relocation list.
 \end{itemize}
 \end{itemize}
 \paragraph{Instruction set}
-\label{sec:org598bdda}
+\label{sec:org0911740}
 
 The following sections describe the instructions in groups
 organized by their function.  Some of the groups contain
@@ -7048,7 +7303,7 @@ are useful in finding the right instruction to use.  (From
 the perspective of designing a digital circuit to impleemnt
 the architecture, the format is essential.)
 \subsubsection{data}
-\label{sec:org7a7acf5}
+\label{sec:org3820c51}
 
 The data statement specifies a sequence of constants to be
 placed in consecutive memory locations starting at the
@@ -7088,7 +7343,7 @@ statement uses \$ to indicate that a number is a hex constant
 all numbers to be 4-digit hex constants, and does not require
 (or allow) a preceding \$ character
 \subsection{Directive}
-\label{sec:orgdb27ff6}
+\label{sec:org57fb81d}
 
 A directive is an assembly language statement that gives
 further information about how to translate the program to
@@ -7108,7 +7363,7 @@ identifier & import & identifier,identifier & Import  value  from module\\
 \end{tabular}
 \end{center}
 \subsubsection{module}
-\label{sec:orga51a4d3}
+\label{sec:orgb70572c}
 
 A program may be organized as a collection of modules, where
 each module appears in a separate file.  When several modules
@@ -7146,7 +7401,7 @@ the file Heapsort.asm.txt might contain the statement \texttt{Heapsort
 module}.  If there is no module statement, then the basename is
 arbitrary.
 \subsubsection{import}
-\label{sec:org9327205}
+\label{sec:org7b31780}
 
 The import statement states that the value of an identifier
 is defined in another module.  During the assembly of the
@@ -7163,7 +7418,7 @@ says that x is a name that can be used in this module, but it
 is defined in Mod1; y can be used in this module but it is
 defined in Mod1 under the name abc.
 \subsubsection{export}
-\label{sec:orge3b109d}
+\label{sec:org434b0c9}
 
 An export statement says that the module is making the value
 of a symbol available for use in other modules, which may
@@ -7191,7 +7446,7 @@ fcn      add    R1,R1,R1
          jump   0[R12]
 \end{verbatim}
 \subsection{Assembly listing}
-\label{sec:org643f765}
+\label{sec:orgbd62ca2}
 
 The first section of the assembly listing shows each line of
 the source program.  The line number appears first, followed
@@ -7211,7 +7466,7 @@ appears in the program, the address allocated for the symbol,
 the source code line where it was defined, and the source
 code lines where it was used.
 \subsubsection{equ}
-\label{sec:orgf670f5a}
+\label{sec:orgeafe47e}
 
 \begin{verbatim}
 codeWrite  equ  2
@@ -7228,7 +7483,7 @@ aend
 asize      equ  aend-astart
 \end{verbatim}
 \subsubsection{reserve}
-\label{sec:orgc9344a7}
+\label{sec:org898c2b5}
 
 The \texttt{reserve} statement has one operand, which is a numeric
 constant.  The assembler increments the location counter by
@@ -7249,7 +7504,7 @@ calculate the address of each code word, and an \texttt{equ} that
 follows the \texttt{reserve} statement would not become known until
 after the size of the \texttt{reserve} is needed.
 \subsubsection{org}
-\label{sec:orgeccab48}
+\label{sec:orgd8c8ee7}
 
 The org statement sets the location counter to a specified
 address.  Subsequent instructions and data will be placed in
@@ -7263,7 +7518,7 @@ The assembler initializes the location counter to 0 before it
 begins translating an assembly language module.  Every module
 begins implicitly with org 0.
 \section{Object code and linker}
-\label{sec:orgb288c20}
+\label{sec:org6e1d18d}
 
 Small programs often consist of just one module (or file).
 The assembler translates the assembly language source code
@@ -7297,7 +7552,7 @@ executed directly, without linking.  This means you can
 ignore the issues of modules and linking if you just want to
 write a andalone program.
 \subsection{Object language}
-\label{sec:org3b0f862}
+\label{sec:org5760206}
 
 Object code is expressed in a textual language, so the object
 code is readable by a human (at least, by a human who
@@ -7305,7 +7560,7 @@ understands machine language).  For example, binary data is
 specified using four hexadecimal characters rather than a
 word of binary data.
 \subsubsection{Object statement syntax}
-\label{sec:org1489da3}
+\label{sec:orgea235e0}
 
 The object language has a simple syntax and only a few types
 of statement.  Each object statement is written on one line.
@@ -7334,13 +7589,13 @@ are related to corresponding statements in assembly language,
 but their syntax is different and in some cases they may
 contain different information.
 \subsubsection{module}
-\label{sec:org89e0473}
+\label{sec:orgaa0f442}
 
 \subsubsection{org}
-\label{sec:org64a37a2}
+\label{sec:org5c897db}
 
 \subsubsection{data}
-\label{sec:org583e23e}
+\label{sec:orgfb64cd3}
 
 data x0,x1,\ldots{},x\textsubscript{j-1}
 
@@ -7353,7 +7608,7 @@ mem[llc] := x
 llc := llc + 1
 \end{verbatim}
 \subsubsection{import}
-\label{sec:org3b51403}
+\label{sec:org4f72c4f}
 
 General form
 
@@ -7368,10 +7623,10 @@ import  Mod2,abc,03c4,dist
 import  Mod3,ybit,03be,g
 \end{verbatim}
 \subsubsection{export}
-\label{sec:orge7d4a6d}
+\label{sec:org4351667}
 
 \subsubsection{relocate}
-\label{sec:org0363d24}
+\label{sec:org0310aa2}
 
 The relocate statement specifies a list of addresses of words
 that must be relocated.  Suppose the value x is specified in
@@ -7397,7 +7652,7 @@ relocate  addr,addr,...,addr
 
 Each location is relcated.  The word The addresses 
 \subsection{Module metadata}
-\label{sec:org0bb9805}
+\label{sec:org8a2915b}
 
 The assembler and linker create metadata files which enable
 the emulator to show the assembly language statement
@@ -7467,7 +7722,7 @@ source 32
    1 0000           <span class='FIELDLABEL'> ... </span>
 \end{verbatim}
 \subsection{Linker}
-\label{sec:orgc6f7c89}
+\label{sec:org935b086}
 
 \begin{itemize}
 \item GUI: selected module is main program and also receives the
@@ -7479,9 +7734,9 @@ module list, which is essentially arbitrary, except that
 the selected module always comes first in the executable.
 \end{itemize}
 \subsection{Booter}
-\label{sec:orgfe8d7cb}
+\label{sec:orga9d7952}
 \subsubsection{Executable code}
-\label{sec:org018e9f8}
+\label{sec:org1b5038c}
 
 An executable module is written in the same language as
 object modules.  The only difference is that an executable
@@ -7501,10 +7756,10 @@ checks to see whether it is a valid executable module.  If
 so, it loads the code into the memory.  If not, it
 indicates that the program cannot be booted.
 \section{Programming}
-\label{sec:org02dcb93}
+\label{sec:org4fa21e1}
 
 \subsection{Structure of a program}
-\label{sec:org36cffdf}
+\label{sec:orged4e724}
 
 Simple ("static") variabls need to be declared with a data
 statement, which also gives an initial value.
@@ -7524,10 +7779,10 @@ The software conventions are:
 \item R12
 \end{itemize}
 \subsection{How to perform commmon tasks}
-\label{sec:orge7f7d2d}
+\label{sec:org4d1d31c}
 
 \subsubsection{Using extract}
-\label{sec:org324d8cf}
+\label{sec:orgeb9726b}
 A special case is to move a Boolean from one place to
 another.
 \begin{itemize}
@@ -7589,7 +7844,7 @@ Using a field mask
 \item xor R1 with mask to invert bits in the field
 \end{itemize}
 \subsubsection{Copying one register to another}
-\label{sec:org901072a}
+\label{sec:orgcf20d21}
 
 Sometimes you want to copy a value from one register to
 another: R3 := R12.  There isn't an instruction specifically
@@ -7602,7 +7857,7 @@ add R3,R12,R0 ; R3 := R12
 
 Since R12 + 0 = R12, this copies the value in R12 into R3.
 \subsection{Compilation}
-\label{sec:org05e59ce}
+\label{sec:org58148fc}
 
 There are two ways to handle variables:
 
@@ -7696,10 +7951,10 @@ corresponds to the source code.
 have to follow one or the other all the time.
 \end{itemize}
 \subsection{Errors: avoiding, finding, and fixing}
-\label{sec:orge799f58}
+\label{sec:org0820306}
 
 \subsection{Procedure call and return}
-\label{sec:org1de387f}
+\label{sec:org2272709}
 
 A common usage of save and restore is to simplify procedure
 call and return.  When a procedure is called, store the
@@ -7712,7 +7967,7 @@ register called the \emph{stack pointer} gives the address of the
 frame, and the offset for saving the registers is normally a
 small value (such as 3 or similar).
 \subsubsection{Critical regions}
-\label{sec:orgf348844}
+\label{sec:org5934d05}
 
 A testset instruction is not semantically equivalent to a
 load followed by a store.  Consider this example:
@@ -7745,7 +8000,7 @@ the sequence is executed.  Another process could be
 performing a similar sequence of instructions on the same
 mutex variable.
 \subsubsection{Robust programming}
-\label{sec:org440368c}
+\label{sec:org3164efc}
 
 *Use a systematic programming process
 
@@ -7780,10 +8035,10 @@ explain what an instruction does.
 the details of your program.
 \end{itemize}
 \subsubsection{Error messages}
-\label{sec:orge79e9a4}
+\label{sec:orgb5ad72c}
 
 \subsubsection{Runtime debugging}
-\label{sec:org9e848b1}
+\label{sec:orgf6921c2}
 
 \textbf{What if an instruction doesn't do what you expected?}
 
@@ -7808,7 +8063,7 @@ the \textbf{current} contents of the word or words in memory where
 the instruction is located.
 \end{itemize}
 \subsubsection{Breakpoints}
-\label{sec:org4f87f55}
+\label{sec:orga3a40a3}
 
 \textbf{(Note: the breakpoint system is not fully implemented yet;
 the following describes a temporary breakpoint facility.)}
@@ -7844,18 +8099,18 @@ the emulator will run at full speed until the pc reaches the
 specified value; then it will stop so you can examine the
 state of the machine.
 \section{Graphical User Interface}
-\label{sec:org7c33793}
+\label{sec:org005c61f}
 
 \subsection{Assembler}
-\label{sec:orgbcbc09c}
+\label{sec:orgd346a82}
 
 How to use the assembler page.
 \subsection{Settings}
-\label{sec:org7f37bfe}
+\label{sec:orgb97f02b}
 
 About the settings
 \section{Command line tools}
-\label{sec:orga9cd660}
+\label{sec:orga56a32a}
 
 Several components of the app can be used by issuing commands in a
 shell.  To use them, you need to install them (see \emph{Installation}
@@ -7876,18 +8131,397 @@ sigma16 assemble ArrayMax
 This will produce an object code file (\texttt{ArrayMax.obj.txt}), an
 assembly listing file (\texttt{ArrayMax.lst.txt}), and a metadata file
 (\texttt{ArrayMax.md.txt}).
+\section{Sigma32}
+\label{sec:org9983b2f}
+\label{orge928ff3} \label{org8086e67} \label{org660d48f} \label{orgd447b58} \label{orgd7331a7} \label{orgf8bcd6f}
+\label{orgce28c0d} \label{orgab95bc8} \label{orgafd302c} \label{orgcae4dca} \label{orgeb0fdda}
+\label{org38d3e30} \label{org3cb04cd} \label{org97570b3} \label{orga62b15e} \label{orgd77a64d}
+\label{org6dd4ae3}
+
+\clearpage
+\label{org84807a4}
+\subsection{Sigma32}
+\label{sec:org4db3728}
+
+\emph{Sigma32 is experimental and under development.  It is only
+partially implemented, and many details in this section are
+likely to change in the future.}
+
+Sigma32 is a backward-compatible extension of Sigma16 to use 32
+bit words.  It provides 32 bit arithmetic, and addresses are 32
+bits so it has a much larger memory address space.
+
+Sigma32 is backward compatible with Sigma16: every Sigma16 program
+executes on Sigma32 exactly the same as on Sigma16.  Sigma32
+extends the Sigma16 registers to 32 bits; the Sigma16 instructions
+operate on the rightmost 16 bits of the registers.  The Sigma32
+instructions are similar to their 16 bit counterparts, so learning
+how to use them is straightforward.  Programs can mix 16 bit and
+32 bit instructions freely.
+
+In Sigma32, addresses are 32 bits.  Instructions from the Sigma16
+instruction set, such as lea and load, generate 16-bit addresses
+which are extended to 32 bits by padding on the left.
+
+The Sigma16 memory has \(2^{16}\) words (i.e. 65,536 words).
+Sigma32 can address \(2^{32}\) words (i.e 4,294,967,296 words).  In
+practice, the actual memory size supported by an implementation of
+Sigma32 will normally be much smaller than that, as it depends on
+the platform running the emulator and the primary memory size of
+your computer.
+
+The Sigma16 app supports both architectures.  It runs in two
+modes:
+\begin{itemize}
+\item In 16 bit mode, the registers are 16 bits.  Execting a 32 bit
+instruction triggers an invalid instruction interrupt.
+\item In 32 bit mode, the registers are 32 bits and all instructions
+can be used.
+\end{itemize}
+
+When launched, the app starts out in 16 bit mode.
+\begin{itemize}
+\item To switch the system to 32 bit mode, open the browser console.
+In Edge, Chrome, Opera, and some other browsers, enter \textbf{Ctrl
+Shift J}.  In the console, enter \textbf{setArch(32)}.
+\item To go back to the default 16 bit mode, enter \textbf{setArch(16)}.
+\item In the future, the GUI will provide buttons to switch
+modes.
+\end{itemize}
+
+Sigma32 instructions are represented using three formats:
+\begin{itemize}
+\item Some use RX format.
+\item Most 32 bit instructions are represented in EXP format
+\item Some Sigma32 instructions need several 5-bit fields, in order to
+index a bit within a 32 bit register. These instructions use
+EXP32 format.
+\end{itemize}
+
+
+
+Sigma32 extends the Sigma16 architecture to support 32-bit words.  
+
+Most 16-bit instructions have a 32-bit counterpart: add/xadd,
+sub/xsub, and so on.  These instructions are exceptions, as they
+have no corresponding 32 bit instruction.
+\begin{itemize}
+\item testset - no need for 32 bit operands
+\item dispatch - no need for 32-bit operands
+\item getctl, putctl, resume - can use 32 bit registers; they just
+operate on 32 bits
+\item timeron, timeroff -  want to reconsider these anyway.  Use just
+one instruction with an operand
+\item jump (should it exist for 32?  can use xjumpc0 R0,\ldots{})
+\item br family
+\end{itemize}
+
+The entire system, including the app which runs
+in a browser or in a shell using node, is called Sigma16.
+
+\begin{itemize}
+\item \textbf{EXP3}
+\begin{itemize}
+\item There are up to 64 EXP3 instructions: E,C0--E,FF
+\item 3 words
+\item Not used for 16 bit instructions.  In Sigma32, used to provide
+5-bit fields for indexing a bit in a register.
+\item op field is always E; secondary operation code is ab (8 bits)
+where F6 < ab <= FF
+\item op,d,ab ; e,f,g,h
+\item op,d,ab ; e,f,g,h ; p,q,r,s
+\item first word is same as for EXP
+\item second word is same as for EXP
+\item third word: p,q,r,s
+\item p: bits 15-11 (5 bits)
+\item q: bits 10-6 (5 bits)
+\item r: bits 5-1 (5 bits)
+\item s: bit 0 (1 bit)
+\end{itemize}
+\end{itemize}
+
+
+\label{org0058753} \label{org619fa22} \label{orgff9c131}
+
+\clearpage
+\label{orge61266f}
+\label{org97fab47}
+\label{orga0b12a2}
+\label{orgba9c69e}
+\label{orga853b09}
+\label{org2e7e7c7}
+\label{orgd62eca5}
+\label{org8fb68fa}
+\label{org5aebc28}
+\label{orgfbdb82f}
+\label{org5f4521f}
+\label{org3fae53e}
+\subsection{EXP3 instructions}
+\label{sec:org5c71d7d}
+
+\begin{longtable}{l|l|l}
+\caption{EXP3 instruction reference}
+\\
+\textbf{Assembly} & \textbf{Code} & \textbf{Effect}\\
+\hline
+\endfirsthead
+\multicolumn{3}{l}{Continued from previous page} \\
+\hline
+
+\textbf{Assembly} & \textbf{Code} & \textbf{Effect} \\
+
+\hline
+\endhead
+\hline\multicolumn{3}{r}{Continued on next page} \\
+\endfoot
+\endlastfoot
+\hline
+\textbf{S32} \label{org6d87cb3} \hyperref[org5b8b6b7]{xjumpc0} m,disp[Ra] & eD40 EFGH pqrs & if Rd==0\\
+{[}e,40] iEXP3/amX &  & then pc := ea\\
+xjumpc0 25,\$0ea3a[R14] & eD00 37f2 pqrs & \\
+\hline
+\textbf{S32} \label{orgdc7f94a} \hyperref[orge07b5cc]{xjumpc1} m,disp[Ra] & Ed00 abcd aabc & if Rd==0\\
+{[}e,41] iEXP3/amX &  & then pc := ea\\
+xjumpc1 25,\$0ea3a[R14] & e900 37f2 & \\
+\hline
+\textbf{S32} \label{org07bad8d} \hyperref[org2016071]{xlogicf} Rd,Rb,m,n,h & FdbD abcd efgh & Rd.m:n :=\\
+{[}e,42] iEXP3/aRRmmk &  & h(Rd.m:n,Rb.m:n)\\
+xlogicf R9,R3,7,25,20 & e900 37f2 & \\
+\hline
+\textbf{S32} \label{org1077c31} \hyperref[orgb3d46bd]{xlogicb} Rd,Rb,m,n,h & FdbE efgh pqrd & Rd.f :=\\
+{[}e,43] iEXP3/aRRmmk &  & h(Rd.f,Re.g)\\
+xlogicb R9,R3,7,25,20 & e900 37f2 abcd & \\
+\hline
+\textbf{S32} \label{org91229e5} \hyperref[org691ced8]{xshiftl} Rd,Re,m & FdvF EFGH PQRS & Rd.f\textasciitilde{}g :=\\
+{[}e,44] iEXP3/aRRmmk &  & \\
+xshiftl R6,R7,17 & e900 37f2 abcd & \\
+\hline
+\textbf{S32} \label{org148c369} \hyperref[org9fe15c6]{xshiftr} Rd,Re,m & FdvF abcd abcd & Rd.f\textasciitilde{}g :=\\
+{[}e,45] iEXP3/aRRmmk &  & \\
+xshiftr R6,R7,27 & e900 37f2 abcd & \\
+\hline
+\textbf{S32} \label{org4e0e0a1} \hyperref[orge7ee6c9]{xextract} Rd,Re,m,n & FdvF ABCD ABCD & Rd.f\textasciitilde{}g :=\\
+{[}e,46] iEXP3/aRRmmk &  & \\
+xextract R6,R7,18,20,16 & e900 37f2 abcd & \\
+\hline
+\end{longtable}
+\begin{center}
+\begin{tabular}{llll}
+\hline
+\label{org4228ef4} \hyperref[orge61266f]{xinvw} Rd & logicf Rd,Re,0,15,1 & Ed01,e0F1 & invert Rd\\
+\label{org9ab69e8} \hyperref[org97fab47]{xandw} Rd,Re & logicf Rd,Re,0,15,1 & Ed01,e0F1 & Rd := Rd \(\wedge\) Re\\
+\label{org562871a} \hyperref[orga0b12a2]{xorw} Rd,Re & logicf Rd,Re,0,15,1 & Ed01,e0F1 & Rd := Rd \(\vee\) Re\\
+\label{orgd071076} \hyperref[orga0b12a2]{xxorw} Rd,Re & logicf Rd,Re,0,15,1 & Ed01,e0F1 & Rd := Rd xor Re\\
+\label{orga408e5d} \hyperref[orga853b09]{xinvf}n Rd,f,g & logicf Rd,Re,0,15,1 & Ed01,e0F1 & invert field\\
+\label{orgdbdd5aa} \hyperref[org2e7e7c7]{xandf} Rd,Re,f,g & logicf Rd,Re,0,15,1 & Ed01,e0F1 & and field\\
+\label{orgfc6cc26} \hyperref[orgd62eca5]{xorf} Rd,Re,f,g & logicf Rd,Re,0,15,1 & Ed01,e0F1 & or field\\
+\label{orgacf2231} \hyperref[org8fb68fa]{xxorf} Rd,Re,f,g & logicf Rd,Re,0,15,1 & Ed01,e0F1 & xor field\\
+\label{org4a72113} \hyperref[org5aebc28]{xinvb} Rd,Re,f,g & logicb Rd,Re,f,g,1 & Ed01,e0F1 & invert bit\\
+\label{org916ad9b} \hyperref[orgfbdb82f]{xandb} Rd,Re,f,g & logicb Rd,Re,f,g,1 & Ed01,e0F1 & and bit\\
+\label{org42afccd} \hyperref[org5f4521f]{xorb} Rd,Re,f,g & logicb Rd,Re,f,g,1 & Ed01,e0F1 & or bit\\
+\label{orgb29d6d9} \hyperref[org3fae53e]{xxorb} Rd,Re,f,g & logicb Rd,Re,f,g,1 & Ed01,e0F1 & xor bit\\
+\hline
+\end{tabular}
+\end{center}
+\subsection{Representation of 32-hit instructions}
+\label{sec:orgc258b30}
+\subsubsection{S32 RX instructions}
+\label{sec:org29c0340}
+
+Three key 32-bit instructions have RX format: xlea, xload, xstore.
+Three Rx instructions, with opcodes from F,D through F,F, are
+reserved for experimentation and projects.  In the standard
+architecture, these are all nop (no operation).
+\subsubsection{S32 EXP instructions}
+\label{sec:org0f6a257}
+
+Most of the 32-bit instructions are represented in EXP format.
+\subsubsection{EXP3 format}
+\label{sec:org95d90ac}
+
+Several 32-bit instructions require some 5-bit fields in order to
+index an arbitrary bit in a 32 bit register.  These use a variant
+of the EXP format, called EXP32.
+\subsubsection{S32 EXP3 instructions}
+\label{sec:org4633ac4}
+
+EXP3 is a subformat of EXP.
+\subsection{Sigma32 instructions}
+\label{sec:org34a0f87}
+
+\label{org3d83a0b}
+\subsubsection{Accessing memory}
+\label{sec:orgd702940}
+\paragraph{xlea}
+\label{sec:org07ae6ae}
+
+\hyperref[org0058753]{xlea}
+
+
+\label{orgd67fa5f}
+\paragraph{xload}
+\label{sec:orgb2079be}
+\hyperref[org619fa22]{xload}
+
+\label{orgee7a950}
+\paragraph{xstore}
+\label{sec:orgaaeeec3}
+\hyperref[orgff9c131]{xtore}
+
+\label{org79acba9}
+\paragraph{xsave}
+\label{sec:orgbcf1cd6}
+\hyperref[org3cb04cd]{xsave}
+
+\label{orgf51fef7}
+\paragraph{xrestore}
+\label{sec:org0ba7753}
+\hyperref[org97570b3]{xrestore}
+
+\label{org6866491}
+\paragraph{xpush}
+\label{sec:org7da6cac}
+\hyperref[orga62b15e]{xpush}
+
+\label{org25dac44}
+\paragraph{xpop}
+\label{sec:org9c08887}
+\hyperref[orgd77a64d]{xpop}
+
+\label{org305e789}
+\paragraph{xtop}
+\label{sec:orgfc31306}
+\hyperref[org6dd4ae3]{xtop}
+
+
+\label{orgeb304ad}
+\subsubsection{Arithmetic}
+\label{sec:org6927287}
+\paragraph{xadd}
+\label{sec:orgfc3680f}
+\hyperref[orge928ff3]{xadd}
+
+\label{org5d59a1a}
+\paragraph{xsub}
+\label{sec:org7721d04}
+\hyperref[org8086e67]{xsub}
+
+\label{org193946c}
+\paragraph{xmul}
+\label{sec:org856fe15}
+\hyperref[org660d48f]{xmul}
+
+
+\label{org8869a55}
+\paragraph{xdiv}
+\label{sec:org7fc5374}
+\hyperref[orgd447b58]{xdiv}
+
+\label{org68e42c3}
+\paragraph{xcmp}
+\label{sec:orgeb8a133}
+\hyperref[orgd7331a7]{xcmp}
+
+\label{org9ff6ccf}
+\paragraph{xaddc}
+\label{sec:org5cf4db1}
+\hyperref[orgf8bcd6f]{xaddc}
+
+\label{org13d01c1}
+\paragraph{xmuln}
+\label{sec:org6486a02}
+\hyperref[orgce28c0d]{xmuln}
+
+\label{orgb8adb5c}
+\paragraph{xdivn}
+\label{sec:org4eb4211}
+\hyperref[orgab95bc8]{xdivn}
+
+\label{org4ca5b48}
+\subsubsection{Flow of control}
+\label{sec:orgb77d6fa}
+\paragraph{xjumpz}
+\label{sec:orgeef2de4}
+\hyperref[orgeb0fdda]{xjumpz}
+
+\label{orgbda8c29}
+\paragraph{xjumpnz}
+\label{sec:org5dbd0fc}
+\hyperref[org38d3e30]{xjumpnz}
+
+\label{orge054eee}
+\paragraph{xjal}
+\label{sec:org34dfec8}
+\hyperref[orgcae4dca]{xjal}
+
+\label{org23dbddf}
+\paragraph{xjump}
+\label{sec:orgaeceeca}
+\hyperref[orgafd302c]{xjump}
+
+\label{orgaecd600}
+\paragraph{xtrap}
+\label{sec:orgc3bf3f9}
+\hyperref[orge24b025]{xtrap}
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+\label{orge24b025} \hyperref[orgeb304ad]{xtrap} Rd,Re,Rf &  & Rd.f\textasciitilde{}g :=\\
+{[}e,28] iEXP/aRRR \textbf{S32} &  & \\
+xtrap R4,R13,R8 & e900 37f2 & \\
+\end{tabular}
+\end{center}
+
+
+\label{org2016071}
+\paragraph{xjumpc0}
+\label{sec:orge84458d}
+\hyperref[org6d87cb3]{xjumpc0}
+
+\label{orge07b5cc}
+\paragraph{xjumpc10}
+\label{sec:orga6d6d65}
+\hyperref[orgdc7f94a]{xjumpc1}
+\subsubsection{Logic}
+\label{sec:org0382002}
+\paragraph{xlogicf}
+\label{sec:org62258a1}
+\hyperref[org07bad8d]{xlogicf}
+
+\label{orgb3d46bd}
+\paragraph{xlogicb}
+\label{sec:orgad91c78}
+\hyperref[org1077c31]{xlogicb}
+
+\label{org691ced8}
+\paragraph{xshiftl}
+\label{sec:org38b1101}
+\hyperref[org91229e5]{xshiftl}
+
+\label{org9fe15c6}
+\paragraph{xshiftr}
+\label{sec:orgd600542}
+\hyperref[org148c369]{xshiftr}
+
+\label{orge7ee6c9}
+\paragraph{xextract}
+\label{sec:orgcecc351}
+\hyperref[org4e0e0a1]{xextract}
+
+\label{org5b8b6b7}
 \section{FAQ: Frequently Asked Questions}
-\label{sec:orgfb0532b}
+\label{sec:orge6203f0}
 
 
 \section{Installation and maintenance}
-\label{sec:org1767389}
+\label{sec:orgbc53a4f}
 
 \subsection{Running Sigma16}
-\label{sec:org2138eb4}
+\label{sec:org47618e5}
 
 \subsubsection{Easiest: Running on the Internet}
-\label{sec:org63c530f}
+\label{sec:org2f00e6c}
 
 This is the easiest way to run Sigma16: you don't need to download
 or install anything.  Just click on a link and it will run:
@@ -7907,7 +8541,7 @@ internet host is changed.
 \item \url{https://sigma16.onrender.com/Sigma16/release/Sigma16.html}
 \end{itemize}
 \subsubsection{Running on local machine}
-\label{sec:org839050b}
+\label{sec:orged8860e}
 
 To run on local machine (without internet)
 \begin{itemize}
@@ -7917,10 +8551,10 @@ To run on local machine (without internet)
 \item visit
 \end{itemize}
 \subsection{Installation for running locally}
-\label{sec:org5772a25}
+\label{sec:orgfd98d17}
 
 \subsection{Command line tools}
-\label{sec:org806cdbb}
+\label{sec:org9586e6d}
 
 Required:
 \begin{itemize}
@@ -7957,7 +8591,7 @@ the .asm.txt.  This command will assemble the program and produce
 an object code file foo.obj.txt, an assembly listing foo.lst.txt,
 and a medtadat file foo.md.txt.
 \subsection{Running}
-\label{sec:orga1717b4}
+\label{sec:orgb98500d}
 
 You can run Sigma16 in a web browser -- there's nothing to
 download, nothing to install.  Visit the Sigma16 Home Page in your
@@ -7969,7 +8603,7 @@ browser; you don't have to install anything.  The Home page
 also contains links to the source code and further
 information about the project.
 \subsection{Command line tools}
-\label{sec:org38d0611}
+\label{sec:orga00ec08}
 
 Sigma16 also contains some advanced features that use the
 command line in a shell.  These features include text
@@ -7980,10 +8614,10 @@ requires some additional software that must be installed.
 All of the software required is free and open source, and all
 of it runs on Windows, Macintosh, and Gnu/Linux.
 \subsubsection{node and npm}
-\label{sec:org91ae53c}
+\label{sec:orge028c5a}
 
 \subsubsection{Configuring the shell}
-\label{sec:org76260d6}
+\label{sec:orgc16a9d9}
 
 Shell running bash
 
@@ -7997,14 +8631,14 @@ export SIGMA16
 alias helloworld="node ${SIGMA16}/app/helloworld.js"
 \end{verbatim}
 \subsubsection{Testing the installation}
-\label{sec:orgd313b02}
+\label{sec:orgfb8eea0}
 
 \begin{verbatim}
 $ node --version
 v16.5.0
 \end{verbatim}
 \subsubsection{Building Sigma16}
-\label{sec:org2937cdb}
+\label{sec:org5259855}
 
 The Web version of Sigma16 contains several files that need
 to be built from source.  Of course, if you launch the app
@@ -8022,22 +8656,22 @@ $ npm install -g wabt
 $ wat2wasm emcore.wat --enable-threads
 \end{verbatim}
 \subsubsection{Files}
-\label{sec:orgceabafe}
+\label{sec:org1c55978}
 \subsection{Maintenance and development}
-\label{sec:org643761a}
+\label{sec:org364ac93}
 
 \subsubsection{Directories and files}
-\label{sec:org701766a}
+\label{sec:org10fb018}
 
 \subsubsection{Software tools}
-\label{sec:orgbf53688}
+\label{sec:org13b25d0}
 
 \begin{itemize}
 \item node
 \item npm
 \end{itemize}
 \subsubsection{Workflow}
-\label{sec:org1f7ce0f}
+\label{sec:orgdd20bc1}
 
 \begin{itemize}
 \item edit sources in Sigma16/src/Sigma16/dev (code, docs, etc.)
@@ -8110,7 +8744,7 @@ the software.  See the Installation section in the User Guide
 \item \$ git push --tags
 \end{itemize}
 \subsection{In case of problems}
-\label{sec:org1aafeb9}
+\label{sec:org7658a06}
 
 If you encounter a problem with the app, please file a bug
 report.  It is essential in a bug report (for any software,
@@ -8138,12 +8772,12 @@ photos are fine.  Try to show the processor display,
 including the registers.
 \end{itemize}
 
-\label{orgb6b22e0}
+\label{org773883b}
 \section{Implementation}
-\label{sec:org79c03fa}
+\label{sec:org912691e}
 
 \section{Projects with Sigma16}
-\label{sec:org0baefe8}
+\label{sec:org7f5d717}
 
 \begin{itemize}
 \item Sigma16 is intended for use in teaching, self-learning, and
@@ -8201,12 +8835,12 @@ also check that you do.
 \end{itemize}
 \end{itemize}
 \section{About Sigma16}
-\label{sec:orga835c95}
+\label{sec:org5447af5}
 
 \subsection{Copyright and license}
-\label{sec:org4ad8ad5}
+\label{sec:orgbfed7de}
 \subsection{Release notes}
-\label{sec:org06a59f8}
+\label{sec:org83e075c}
 
 \begin{itemize}
 \item \textbf{Permalink to the latest live release}
@@ -8473,6 +9107,224 @@ user interface
 \end{itemize}
 
 \begin{BUILD_ID}
-Build: 2026-12-31 at 07:25
+Build: 2027-01-01 at 08:49
 \end{BUILD_ID}
+\section{Development notes}
+\label{sec:org5962acc}
+
+Software tools for building and maintaining the system are in
+Sigma16/src/tools
+\subsection{Dynamic blocks}
+\label{sec:org16efd98}
+
+Used to insert a timestamp and maintain exercise numbers (for
+csbook).
+
+In global init.el file:
+
+\begin{verbatim}
+;; Sigma16
+(defun Sigma16 ()
+  "Visit Sigma16 source and load elisp tools"
+  (interactive)
+  (find-file "~/docs/Sigma/src/Sigma16/build/dev/Sigma16")
+  (load "~/docs/Sigma/src/Sigma16/build/dev/Sigma16/src/tools/Sigma16.el"))
+\end{verbatim}
+
+In \textasciitilde{}/docs/Sigma/src/Sigma16/build/dev/Sigma16/src/tools/ file:
+
+\begin{verbatim}
+(defun org-dblock-write:update-build-id (params)
+  (let* ((fmt (or (plist-get params :format) "%d")))
+    (insert "Build: " (format-time-string fmt))))
+
+(defun my-preprocessing-function (backend)
+  "Update dynamic blocks, including build id date"
+  (message "Running my-preprocessing-function")
+  (org-update-all-blocks)
+  )
+\end{verbatim}
+\subsection{Files}
+\label{sec:orgb71e74a}
+
+Find size of Sigma16 directory, ignoring .git
+
+\begin{verbatim}
+du -s --exclude "./.*" --exclude "src/node_modules"
+\end{verbatim}
+\subsection{Instructions}
+\label{sec:orgd21c14b}
+
+\subsubsection{{\bfseries\sffamily TODO} save/restore}
+\label{sec:org64253e8}
+\begin{itemize}
+\item both should  wrap around to R0, but restore doesn't
+\end{itemize}
+\subsection{Implementation notes}
+\label{sec:org1ce9cf4}
+
+globalThis.showGen = showGen
+\subsection{Org notations}
+\label{sec:org7646460}
+
+\begin{itemize}
+\item verbatim \texttt{equals}
+\item bold \textbf{stars}
+\item code \texttt{lea R3,\$0b3a[R14]}
+\item math \(\sqrt{\pi}\)
+\item italic \emph{slashes}
+\item underlined \uline{underline}
+\item 2strike-through \sout{strike through}
+\item C-c C-x C-f x put marker around region  \texttt{abcd}
+\end{itemize}
+\subsection{Links}
+\label{sec:org2a0b74a}
+
+See the \hyperref[org92fe4c6]{mul} instruction.  This is an internal reference
+to mul, and the target is defined by \texttt{<{}<{}mul>{}>{}}, which is placed
+immediately before the place you want the link to go to.
+
+Also see \ref{org92fe4c6}.  And there is a section on \hyperref[orgcda0be8]{div}.
+\subsection{Figures}
+\label{sec:org3e7f195}
+
+\subsubsection{png images}
+\label{sec:orgd1d6e7c}
+
+Inserting a png image.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+do eiusmod tempor incididunt ut labore et dolore magna
+aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis
+aute irure dolor in reprehenderit in voluptate velit esse
+cillum dolore eu fugiat nulla pariatur. Excepteur sint
+occaecat cupidatat non proident, sunt in culpa qui officia
+deserunt mollit anim id est laborum.
+
+This png is large.  In html export it's way too big, but for
+latex/pdf it is automatically resized and looks good.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+do eiusmod tempor incididunt ut labore et dolore magna
+aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis
+aute irure dolor in reprehenderit in voluptate velit esse
+cillum dolore eu fugiat nulla pariatur. Excepteur sint
+occaecat cupidatat non proident, sunt in culpa qui officia
+deserunt mollit anim id est laborum.
+
+This figure was resized manually with imagemagick.  It is the
+right size but it's a little fuzzy compared to the original.
+It has a good size in both html and latex export.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+do eiusmod tempor incididunt ut labore et dolore magna
+aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis
+aute irure dolor in reprehenderit in voluptate velit esse
+cillum dolore eu fugiat nulla pariatur. Excepteur sint
+occaecat cupidatat non proident, sunt in culpa qui officia
+deserunt mollit anim id est laborum.
+\subsubsection{pdf figures}
+\label{sec:org3a69bfa}
+
+\noindent\rule{\textwidth}{0.5pt}
+Include pdf figure (skipped)
+
+That was a pdf figure
+
+\noindent\rule{\textwidth}{0.5pt}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+do eiusmod tempor incididunt ut labore et dolore magna
+aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis
+aute irure dolor in reprehenderit in voluptate velit esse
+cillum dolore eu fugiat nulla pariatur. Excepteur sint
+occaecat cupidatat non proident, sunt in culpa qui officia
+deserunt mollit anim id est laborum.
+
+Include pdf as object
+
+The figure below will appear in html but not in pdf (skipped)
+
+\noindent\rule{\textwidth}{0.5pt}
+
+\noindent\rule{\textwidth}{0.5pt}
+
+That was a a pdf object for html
+
+width="100\%" height="500px">
+
+\noindent\rule{\textwidth}{0.5pt}
+Include svg figure skipped
+
+That was an svg figure
+
+\noindent\rule{\textwidth}{0.5pt}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+do eiusmod tempor incididunt ut labore et dolore magna
+aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis
+aute irure dolor in reprehenderit in voluptate velit esse
+cillum dolore eu fugiat nulla pariatur. Excepteur sint
+occaecat cupidatat non proident, sunt in culpa qui officia
+deserunt mollit anim id est laborum.
+
+Include svg figure
+
+Here is an svg figure RRRformat.  ok for html, gives latex
+error slash includesvg undefined
+\subsection{Configuration}
+\label{sec:org816074f}
+\begin{itemize}
+\item setArch(16)
+\item setArch(32)
+\end{itemize}
+\subsection{To do}
+\label{sec:org3fab3d8}
+\begin{itemize}
+\item table and doc: dispatch getctl
+\item 
+
+\item GUI, Arch, ISA, Typesetting
+\item This example has no leading spaces:
+\end{itemize}
+
+\begin{verbatim}
+loop  lea  R3,42     ; R3 := 42
+\end{verbatim}
+
+\begin{itemize}
+\item This example starts with ordinary spaces, and all but one are
+ignored by the exporter, so this instruction won't be properly
+indented:
+\end{itemize}
+
+\begin{verbatim}
+lea  R3,42     ; R3 := 42
+\end{verbatim}
+
+\begin{itemize}
+\item This example has a special space character at the beginning. It
+isn't obtrusive in the text editor, bnt it ensures that the html
+output won't ignore the leading spaces:
+\end{itemize}
+
+\begin{verbatim}
+     lea  R3,42     ; R3 := 42
+\end{verbatim}
+
+\begin{itemize}
+\item AsmStdErrors uses old logicw, old syntax for logicb and extract
+\begin{itemize}
+\item Should include logicf, new syntax for logicb, and new
+pseudoinstructions for logicf and logicb
+\end{itemize}
+\item Branch needs redesign, the test program is no longer consistent
+with the program
+\item Ctl.asm.txt check execution
+\end{itemize}
 \end{document}
